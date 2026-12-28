@@ -1,18 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
+
 import { useEffect, useState } from "react";
 
 import MotivationalVisibility from "../ui/MotivationalVisibility";
 import ResultDetailSanitizer from "../results/ResultDetailSanitizer";
-const BacTopperTrackOrder = dynamic(
-  () => import("../ui/BacTopperTrackOrder"),
-  { ssr: false },
-);
-const ResultSubjectDetailsBridge = dynamic(
-  () => import("../results/ResultSubjectDetailsBridge"),
-  { ssr: false },
-);
+import BacTopperTrackOrder from "../ui/BacTopperTrackOrder";
+import ResultSubjectDetailsBridge from "../results/ResultSubjectDetailsBridge";
 function routeView(detail) {
   if (detail?.view) return detail.view;
   const hash = String(window.location.hash || "").replace(/^#/, "").trim();

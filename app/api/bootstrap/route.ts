@@ -31,7 +31,9 @@ const read = unstable_cache(async () => {
 
 export async function GET() {
   try {
-    return Response.json(await read(),{headers:{
+    const start=Date.parse(process.env.MR_PEAK_START||"");
+    const scheduledPeak=Date.now()>=start-900000 && Date.now()<start+21600000;
+    return Response.json({...await read(),scheduledPeak},{headers:{
       "Cache-Control":"public, max-age=10, must-revalidate",
       "Vercel-CDN-Cache-Control":"public, s-maxage=15, must-revalidate"
     }});

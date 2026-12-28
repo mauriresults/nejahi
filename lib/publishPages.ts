@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { neon } from "@neondatabase/serverless";
+import { sameCatalogue } from "./releaseMatch.mjs";
 import { partition } from "./partition.mjs";
 
 const project="/accounts/a60aa0e4321bdcde83f58320ea828f61/pages/projects/mauri-results";
@@ -94,6 +95,22 @@ async function publish(source:string) {
     if(centre)add(prefix+"centres.json",data.centres);
     probe=prefix+data.files.findIndex(a=>a.length>0)+".json";
     release.exams.push({...exam,static_id:id,stats:data.stats});
+  }
+  delete release.peakHome;
+  // Only publish the public homepage projection, never tokens, storage paths
+  // or raw result columns. A stale or incomplete catalogue disables the shortcut.
+  if (exam && Date.now()-Date.parse(exam.updated_at)<21600000) {
+    try {
+      const home=await getJson("https://mauri-results.vercel.app/api/bootstrap?rev="+encodeURIComponent(String(exam.updated_at)));
+      const matched=sameCatalogue(home.exams,release.exams);
+      if(matched) {
+        release.exams=home.exams.map(e=>({...release.exams.find(r=>r.source_key===e.source_key),...e}));
+        const content=home.content.filter(c=>/^(?:ui_(?:show|label)_\w+|developer_\w+|logo|hero_background|footer_banner|home_banner_image|result_card_image|favicon)$/.test(c.content_key))
+          .map(({content_key,value})=>({content_key,value}));
+        const controls=Object.fromEntries(content.filter(c=>c.content_key.startsWith("ui_")).map(c=>[c.content_key,c.value]));
+        release.peakHome={at:Date.now(),content,controls,count:home.count,online:home.online};
+      }
+    } catch { /* no snapshot is safer than delaying publication */ }
   }
   add("/release.json",release);
   if(Object.keys(files).length>20000)throw Error("Asset capacity reached");

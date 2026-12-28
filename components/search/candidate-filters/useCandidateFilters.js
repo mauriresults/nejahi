@@ -56,6 +56,9 @@ export function useCandidateFilters() {
     const controller = new AbortController();
     activeRequestRef.current = controller;
     const firstLevel = levels[0];
+    const start=()=>{
+    if(controller.signal.aborted || started) return;
+    started=true;
     setLoading(firstLevel);
     fetchCandidateFilterData({ mode: "options", source, level: firstLevel }, controller.signal)
       .then((data) => {
@@ -67,7 +70,18 @@ export function useCandidateFilters() {
       .finally(() => {
         if (!controller.signal.aborted) setLoading("");
       });
-    return () => controller.abort();
+    };
+    let started=false;
+    const intent=e=>{if(e.target.closest?.(".candidate-filter-box"))start()};
+    const timer=setTimeout(start,1800);
+    document.addEventListener("pointerover",intent);
+    document.addEventListener("focusin",intent);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("pointerover",intent);
+      document.removeEventListener("focusin",intent);
+      controller.abort();
+    };
   }, [source, levels]);
 
   const loadCandidates = useCallback(async (nextValues) => {
