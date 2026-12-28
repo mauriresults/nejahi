@@ -59,3 +59,16 @@ test("accept long decimal source scores, retain SQL order and omit decision reas
   assert.deepEqual(data.files[14][0],[14,"11.13",5,6,"LM",""]);
   assert.throws(()=>partition({total_rows:1},[["14","12.3e2","",2]]));
 });
+
+import {announcement,peakHome} from "../lib/traffic.mjs";
+test("announcement guard expires and accepts only a recent complete snapshot",()=>{
+ const now=Date.now(),exams=[{source_key:"upload:exam",updated_at:new Date(now).toISOString()}];
+ const release={version:"v1",exams,peakHome:{at:now,content:[],controls:{}}};
+ assert.equal(announcement(exams,now),true);
+ assert.equal(announcement(exams,now-1),false);
+ assert.equal(announcement(exams,now+21600000),false);
+ assert.equal(peakHome(release,now).peak,true);
+ assert.equal(peakHome(release,now+1800000),null);
+ assert.equal(peakHome({...release,version:"v2"},now),null);
+ assert.equal(peakHome({...release,exams:[]},now),null);
+});

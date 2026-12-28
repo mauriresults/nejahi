@@ -6,6 +6,13 @@ on:
     branches: [main]
     paths: ['cloudflare-pages/**', '.github/workflows/mauriresults-pages-check.yml']
   workflow_dispatch:
+    inputs:
+      expected_visits:
+        description: Expected visits for this announcement
+        required: false
+      remaining:
+        description: Remaining CDN requests from Vercel Usage
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -22,3 +29,22 @@ jobs:
           sparse-checkout: cloudflare-pages
       - name: Verify the official site and static results
         run: node cloudflare-pages/verify.mjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .mr-budget.json
+          key: mr-budget-${{ github.run_id }}
+          restore-keys: mr-budget-
+      - name: Estimate request headroom
+        id: budget
+        env:
+          EXPECTED_VISITS: ${{ inputs.expected_visits }}
+          CDN_REQUESTS_REMAINING: ${{ inputs.remaining }}
+          REQUESTS_PER_VISIT: ${{ vars.MR_REQUESTS_PER_VISIT }}
+        run: node cloudflare-pages/budget.mjs
+      - uses: actions/cache/save@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: .mr-budget.json
+          key: mr-budget-${{ github.run_id }}
+      - if: steps.budget.outputs.warn == 'true'
+        run: echo "::error::Check live Vercel and Neon usage before announcement" && exit 1

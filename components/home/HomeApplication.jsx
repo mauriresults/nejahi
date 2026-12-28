@@ -4,7 +4,7 @@ import { search, locations } from "../../lib/edgeSearch.mjs";
 import { rememberRows } from "../layout/PublicDataFetchBridge";
 
 import PremiumHomeView from "./PremiumHomeView";
-import dynamic from "next/dynamic";
+import DecisionStrip from "../results/DecisionStrip";
 import AnalyticsPage from "../analytics/AnalyticsPage";
 import SearchPanel from "../search/SearchPanel";
 import { frenchExamTitle } from "../../lib/examLabels";
@@ -21,7 +21,7 @@ import { FaFacebookF, FaTelegram, FaWhatsapp } from "react-icons/fa6";
 import * as Select from "@radix-ui/react-select";
 import { Toaster, toast } from "sonner";
 
-const DecisionStrip = dynamic(() => import("../results/DecisionStrip"));
+
 
 
 const PAGE_SIZE = 1000;

@@ -95,6 +95,24 @@ async function publish(source:string) {
     probe=prefix+data.files.findIndex(a=>a.length>0)+".json";
     release.exams.push({...exam,static_id:id,stats:data.stats});
   }
+  delete release.peakHome;
+  // Only publish the public homepage projection, never tokens, storage paths
+  // or raw result columns. A stale or incomplete catalogue disables the shortcut.
+  if (exam && Date.now()-Date.parse(exam.updated_at)<21600000) {
+    try {
+      const home=await getJson("https://mauri-results.vercel.app/api/bootstrap?rev="+encodeURIComponent(String(exam.updated_at)));
+      const matched=home.exams.length===release.exams.length && home.exams.every(e=>
+        release.exams.some(r=>r.source_key===e.source_key && r.year===e.year &&
+          (r.updated_at||"")===(e.updated_at||"") && Number(r.total_rows)===Number(e.total_rows)));
+      if(matched) {
+        release.exams=home.exams.map(e=>({...release.exams.find(r=>r.source_key===e.source_key),...e}));
+        const content=home.content.filter(c=>/^(?:ui_(?:show|label)_\w+|developer_\w+|logo|hero_background|footer_banner|home_banner_image|result_card_image|favicon)$/.test(c.content_key))
+          .map(({content_key,value})=>({content_key,value}));
+        const controls=Object.fromEntries(content.filter(c=>c.content_key.startsWith("ui_")).map(c=>[c.content_key,c.value]));
+        release.peakHome={at:Date.now(),content,controls,count:home.count,online:home.online};
+      }
+    } catch { /* no snapshot is safer than delaying publication */ }
+  }
   add("/release.json",release);
   if(Object.keys(files).length>20000)throw Error("Asset capacity reached");
   const {jwt}=await api(project+"/upload-token");
