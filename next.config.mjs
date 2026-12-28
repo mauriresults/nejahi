@@ -61,7 +61,7 @@ if (publicSupabaseAnonKey) {
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = publicSupabaseAnonKey;
 }
 
-const RESULT_CACHE = "public, max-age=0, s-maxage=120, stale-while-revalidate=30";
+const RESULT_CACHE = "private, no-store, max-age=0";
 const NO_STORE = "no-store, max-age=0";
 const PRIVATE_RESULT_ROBOTS = "noindex, nofollow, noarchive";
 const HOME_COMPONENTS_DIR = path.resolve(process.cwd(), "components/home");
@@ -177,9 +177,14 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: "object-src 'none'; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [{ key:"Cache-Control", value:"private, no-store" },{key:"X-Robots-Tag",value:PRIVATE_RESULT_ROBOTS}],
       },
       {
         source: "/api/:path*",

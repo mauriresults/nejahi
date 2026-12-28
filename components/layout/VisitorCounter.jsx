@@ -1,4 +1,6 @@
 "use client";
+import { homeFetch } from "../../lib/bootstrap.mjs";
+import { hiddenOrBusy } from "../../lib/traffic.mjs";
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -29,12 +31,12 @@ function rememberCount(value) {
 
 function sendPageView() {
   try {
-    if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon("/api/pageviews")) return;
+    if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon("/api/pageviews?sample=16")) return;
   } catch {
     // Fall back to a non-blocking fetch below.
   }
 
-  fetch("/api/pageviews", {
+  fetch("/api/pageviews?sample=16", {
     method: "POST",
     cache: "no-store",
     keepalive: true,
@@ -52,7 +54,10 @@ export default function VisitorCounter({ lang = "ar" }) {
 
   useEffect(() => {
     if (!pathname) return;
-    sendPageView();
+    // Systematic-in-expectation sampling. One bounded sequence advance per sample.
+    if (Math.random()>=1/16) return;
+    const timer=setTimeout(()=>{if(!hiddenOrBusy())sendPageView()},1000);
+    return ()=>clearTimeout(timer);
   }, [pathname]);
 
   useEffect(() => {
@@ -80,7 +85,7 @@ export default function VisitorCounter({ lang = "ar" }) {
     let cancelled = false;
     const controller = new AbortController();
 
-    fetch("/api/visitors", {
+    homeFetch("/api/visitors", {
       method: "GET",
       signal: controller.signal,
       headers: { Accept: "application/json" },

@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -58,6 +59,7 @@ export async function GET(request) {
       order: "content_key.asc",
     });
     const rows = await supabase(`/rest/v1/${TABLE}?${params}`);
+
     return json({ items: rows || [] });
   } catch (error) {
     return json({ error: error.message }, 500);
@@ -91,6 +93,7 @@ export async function PUT(request) {
       },
       body: JSON.stringify(payload),
     });
+    if(request.method!=="GET") { revalidateTag("home-content"); revalidateTag("mauriresults-site-controls-v3-neon"); }
     return json({ items: rows || [] });
   } catch (error) {
     return json({ error: error.message }, 500);
@@ -114,6 +117,7 @@ export async function DELETE(request) {
       },
       body: JSON.stringify({ value: null }),
     });
+    if(request.method!=="GET") { revalidateTag("home-content"); revalidateTag("mauriresults-site-controls-v3-neon"); }
     return json({ items: rows || [] });
   } catch (error) {
     return json({ error: error.message }, 500);

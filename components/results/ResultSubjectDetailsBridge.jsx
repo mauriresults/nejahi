@@ -66,8 +66,6 @@ function rawStudent(student) {
   for (const id of candidateIds(student)) {
     const exact = window.__mauriResultRows.get(`${source}:${id}`);
     if (exact) return exact;
-    const fallback = window.__mauriResultRows.get(`*:${id}`);
-    if (fallback) return fallback;
   }
   return null;
 }

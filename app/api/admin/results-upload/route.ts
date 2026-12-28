@@ -1,3 +1,5 @@
+import { isAuthorizedAdmin } from "../../../../lib/adminAuthorization";
+import { limit } from "../../../../lib/pressure";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -21,10 +23,7 @@ function json(status: number, body: Record<string, unknown>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function isAdmin(request: Request) {
-  const supplied = request.headers.get("x-admin-secret") || "";
-  return Boolean(ADMIN_SECRET) && supplied === ADMIN_SECRET;
-}
+function isAdmin(request: Request) { return isAuthorizedAdmin(request,ADMIN_SECRET); }
 
 function safeTableName(value: string) {
   const table = String(value || "").trim();
@@ -294,6 +293,8 @@ async function handleJsonUpload(payload: JsonUploadPayload) {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "admin", 600);
+  if (denied) return denied;
   if (!isAdmin(request)) return json(401, { ok: false, error: "Unauthorized admin upload" });
 
   try {

@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { NextResponse } from "next/server";
 import { neonRestFetch } from "../../../lib/neon/restCompat.mjs";
 
@@ -29,6 +30,8 @@ const ALLOWED_QUERY_COLUMNS = new Set([
  "Numéro","Noreg","order","offset","limit","select"
 ]);
 export async function GET(request: Request) {
+  const denied = limit(request, "neon-public-query", 100);
+  if (denied) return denied;
   const url = new URL(request.url);
   // Vercel preview share links append a transport-only token; never treat it as a data filter.
   url.searchParams.delete("_vercel_share");

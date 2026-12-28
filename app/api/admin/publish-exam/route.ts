@@ -1,3 +1,5 @@
+import { isAuthorizedAdmin } from "../../../../lib/adminAuthorization";
+import { limit } from "../../../../lib/pressure";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import {
@@ -23,10 +25,7 @@ function json(status: number, body: Record<string, unknown>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function isAdmin(request: Request) {
-  const supplied = request.headers.get("x-admin-secret") || "";
-  return Boolean(ADMIN_SECRET) && supplied === ADMIN_SECRET;
-}
+function isAdmin(request: Request) { return isAuthorizedAdmin(request,ADMIN_SECRET); }
 
 function safeIdentifier(value: unknown) {
   const text = String(value || "").trim();
@@ -252,6 +251,8 @@ async function refreshNumberLookup(sourceKey: string) {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "admin", 600);
+  if (denied) return denied;
   const publishStarted = Date.now();
   if (!isAdmin(request)) return json(401, { ok: false, error: "Unauthorized admin publish" });
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { ok: false, error: "Missing Supabase service role environment variables" });
@@ -385,7 +386,7 @@ export async function POST(request: Request) {
     const activateResponse = await supabaseFetch(activateUrl, {
       method: "PATCH",
       headers: { "Content-Type": "application/json", Prefer: "return=representation" },
-      body: JSON.stringify({ is_active: true }),
+      body: JSON.stringify({ is_active: true, updated_at: new Date().toISOString() }),
     });
     const activateText = await activateResponse.text();
     if (!activateResponse.ok) {

@@ -1,9 +1,10 @@
 "use client";
+import { homeFetch } from "../../lib/bootstrap.mjs";
 
 import { useEffect } from "react";
 
 const CACHE_KEY = "mauriresults-site-controls-v2";
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 30000;
 
 const DEFAULTS = {
   ui_show_search: "true",
@@ -41,7 +42,7 @@ async function loadControls(signal) {
   const cached = cachedControls();
   if (cached) return cached;
   try {
-    const response = await fetch("/api/site-controls", {
+    const response = await homeFetch("/api/site-controls", {
       headers: { Accept: "application/json" },
       signal,
     });

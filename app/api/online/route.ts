@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { createHash } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
@@ -96,6 +97,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "online", 100);
+  if (denied) return denied;
   let body: { sessionId?: string } = {};
   try {
     body = await request.json();

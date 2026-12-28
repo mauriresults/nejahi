@@ -1,3 +1,5 @@
+import { isAuthorizedAdmin } from "../../../../lib/adminAuthorization";
+import { limit } from "../../../../lib/pressure";
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
@@ -10,15 +12,13 @@ const SUPABASE_KEY = (process.env.NEXT_PUBLIC_NEON_MODE === "1" ? "neon-internal
 const ADMIN_SECRET = process.env.ADMIN_SECRET;
 const REQUEST_TIMEOUT_MS = 10_000;
 const LOOKUP_TIMEOUT_MS = 240_000;
-const SEARCH_CACHE_TAG = "mauriresults-number-search-v1";
+import { SEARCH_CACHE_TAG, PUBLIC_EXAMS_CACHE_TAG, dashboardSourceTag, filterSourceTag } from "../../../../lib/cacheTags";
 
 function json(status: number, body: Record<string, unknown>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function isAdmin(request: Request) {
-  return Boolean(ADMIN_SECRET) && request.headers.get("x-admin-secret") === ADMIN_SECRET;
-}
+function isAdmin(request: Request) { return isAuthorizedAdmin(request,ADMIN_SECRET); }
 
 function safeTable(value: unknown) {
   const table = String(value || "").trim();
@@ -57,7 +57,7 @@ async function setExamActive(tableName: string, isActive: boolean) {
   const rows = await requestSupabase(`/rest/v1/published_exams?${params}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json", Prefer: "return=representation" },
-    body: JSON.stringify({ is_active: isActive, description_ar: "", description_fr: "" }),
+    body: JSON.stringify({ is_active: isActive, updated_at: new Date().toISOString() }),
   });
   return rows?.[0] || null;
 }
@@ -95,6 +95,8 @@ async function syncPublicCaches(sourceKey: string, isActive: boolean) {
 }
 
 export async function GET(request: Request) {
+  const denied = limit(request, "admin", 600);
+  if (denied) return denied;
   if (!isAdmin(request)) return json(401, { ok: false, error: "Unauthorized" });
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { ok: false, error: "Missing Supabase service credentials" });
 
@@ -113,6 +115,8 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const denied = limit(request, "admin", 600);
+  if (denied) return denied;
   if (!isAdmin(request)) return json(401, { ok: false, error: "Unauthorized" });
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { ok: false, error: "Missing Supabase service credentials" });
 
@@ -142,6 +146,9 @@ export async function PATCH(request: Request) {
       await syncPublicCaches(String(currentExam.source_key), false);
     }
 
+    revalidateTag(PUBLIC_EXAMS_CACHE_TAG);
+    revalidateTag(dashboardSourceTag(currentExam.source_key));
+    revalidateTag(filterSourceTag(currentExam.source_key));
     return json(200, {
       ok: true,
       exam,
