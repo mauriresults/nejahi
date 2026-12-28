@@ -48,3 +48,14 @@ test("rate limit stays private",()=>{
   assert.equal(limit(req,"smoke",1),null);
   assert.equal(limit(req,"smoke",1).status,429);
 });
+test("accept long decimal source scores, retain SQL order and omit decision reasons",()=>{
+  const data=partition({total_rows:3},[
+    ["12","11,134567891","Annulation de l’examen",8,"LM"],
+    ["13","11.135678912","Examen-Annulé-Téléphone",7,"LM"],
+    ["14","11.134567892","Eliminé",6,"LM"]
+  ]);
+  assert.deepEqual(data.files[12][0],[12,"11.13",5,8,"LM",""]);
+  assert.deepEqual(data.files[13][0],[13,"11.14",5,7,"LM",""]);
+  assert.deepEqual(data.files[14][0],[14,"11.13",5,6,"LM",""]);
+  assert.throws(()=>partition({total_rows:1},[["14","12.3e2","",2]]));
+});
