@@ -1,3 +1,4 @@
+import { limit } from "../../../../lib/pressure";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -24,6 +25,8 @@ function safeColumn(value: unknown) {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "admin", 600);
+  if (denied) return denied;
   if (!ADMIN_SECRET || request.headers.get("x-admin-secret") !== ADMIN_SECRET) {
     return json(401, { ok: false, error: "Unauthorized admin request" });
   }

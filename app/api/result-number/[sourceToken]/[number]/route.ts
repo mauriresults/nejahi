@@ -1,21 +1,18 @@
+import { limit } from "../../../../../lib/pressure";
 import { NextResponse } from "next/server";
 import { isPublicResultSource } from "../../../../../lib/publishedSourceAccess";
 import {
-  candidateShardKey,
   normalizeCandidateNumber,
   tokenToSource,
 } from "../../../../../lib/resultNumberLookup";
-import {
-  cachedLegacyConcoursResult,
-  cachedNumberShard,
-} from "../../../../../lib/resultShardCache";
+import { fetchExactNumberResult } from "../../../../../lib/resultNumberLookup";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 10;
-export const preferredRegion = ["cdg1"];
+export const preferredRegion = ["fra1"];
 
-const CACHE_CONTROL = "public, max-age=0, s-maxage=120, stale-while-revalidate=30";
+const CACHE_CONTROL = "private, no-store, max-age=0";
 
 function publicHeaders() {
   return {
@@ -23,7 +20,7 @@ function publicHeaders() {
     "CDN-Cache-Control": CACHE_CONTROL,
     "Vercel-CDN-Cache-Control": CACHE_CONTROL,
     "Netlify-CDN-Cache-Control": CACHE_CONTROL,
-    "X-Mauri-Search": "NUMBER-LOOKUP-SHARED",
+    "X-Mauri-Search": "PRIVATE-EXACT",
     Vary: "Accept-Encoding",
   };
 }
@@ -32,6 +29,8 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ sourceToken: string; number: string }> },
 ) {
+  const denied = limit(_request, "result-number", 45);
+  if (denied) return denied;
   const { sourceToken, number } = await context.params;
   const source = tokenToSource(sourceToken);
   const candidateKey = normalizeCandidateNumber(number);
@@ -57,10 +56,7 @@ export async function GET(
     );
   }
 
-  const result = source === "concours"
-    ? await cachedLegacyConcoursResult(source, candidateKey)
-    : await cachedNumberShard(source, candidateShardKey(candidateKey));
-
+  const result = await fetchExactNumberResult(source,candidateKey);
   if ("error" in result) {
     return NextResponse.json(
       { rows: [], error: result.error },
@@ -74,9 +70,5 @@ export async function GET(
     );
   }
 
-  const rows = "candidates" in result
-    ? result.candidates[candidateKey] || []
-    : result.rows;
-
-  return NextResponse.json({ rows }, { headers: publicHeaders() });
+  return NextResponse.json({rows:result.rows}, {headers:publicHeaders()});
 }

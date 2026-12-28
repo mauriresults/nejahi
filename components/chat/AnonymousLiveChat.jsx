@@ -1,5 +1,6 @@
 "use client";
 
+import { hiddenOrBusy } from "../../lib/traffic.mjs";
 import { MessageCircle, Send, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -27,10 +28,19 @@ export default function AnonymousLiveChat() {
   }, []);
 
   useEffect(() => {
-    loadMessages();
-    const timer = window.setInterval(loadMessages, 5000);
-    return () => window.clearInterval(timer);
-  }, [loadMessages]);
+    let timer, stopped = false, loading = false;
+    const poll = async () => {
+      if (stopped || loading || document.hidden) return;
+      clearTimeout(timer);
+      loading = true;
+      if (expanded || !hiddenOrBusy()) await loadMessages();
+      loading = false;
+      if (!stopped) timer = setTimeout(poll, expanded ? (hiddenOrBusy()?30000:8000) : 120000);
+    };
+    poll();
+    document.addEventListener("visibilitychange",poll);
+    return () => {stopped=true; clearTimeout(timer); document.removeEventListener("visibilitychange",poll);};
+  }, [expanded,loadMessages]);
 
   useEffect(() => {
     if (expanded && listRef.current) {

@@ -99,7 +99,7 @@ export async function GET(request: Request) {
     const rows = isSiteContent
       ? await cachedSiteContent()
       : await cachedResource(resource);
-    const cacheControl = isSiteContent ? SITE_CONTENT_CACHE : PUBLIC_CACHE;
+    const cacheControl = resource.endsWith("_top_students") ? "private, no-store" : isSiteContent ? SITE_CONTENT_CACHE : PUBLIC_CACHE;
 
     return NextResponse.json(rows, {
       headers: {

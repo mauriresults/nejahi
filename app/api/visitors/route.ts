@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { createHash, randomUUID } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
@@ -71,6 +72,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "visitors", 100);
+  if (denied) return denied;
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
     return NextResponse.json({ count: 0, error: "Missing Supabase server variables" }, { status: 500 });
   }

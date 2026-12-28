@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
 import {
@@ -12,7 +13,7 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABAS
 const SUPABASE_KEY = (process.env.NEXT_PUBLIC_NEON_MODE === "1" ? "neon-internal" : process.env.SUPABASE_SERVICE_ROLE_KEY) || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
 const REQUEST_TIMEOUT_MS = 5_000;
 const OPTIONS_CACHE = "public, max-age=0, s-maxage=180, stale-while-revalidate=30";
-const CANDIDATES_CACHE = "public, max-age=0, s-maxage=90, stale-while-revalidate=30";
+const CANDIDATES_CACHE = "private, no-store";
 
 function clean(value: unknown, maxLength = 160) {
   return String(value || "").replace(/\u0000/g, "").trim().slice(0, maxLength);
@@ -103,6 +104,8 @@ function publicHeaders(cacheControl: string) {
 }
 
 export async function GET(request: Request) {
+  const denied = limit(request, "forgot-number", 30);
+  if (denied) return denied;
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return NextResponse.json({ error: "Missing Supabase variables" }, { status: 500 });
   }

@@ -15,7 +15,7 @@ const SUPABASE_KEY = (process.env.NEXT_PUBLIC_NEON_MODE === "1" ? "neon-internal
 const FRESH_MS = 2 * 60 * 1000;
 const STALE_MS = 15 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 5_000;
-const CACHE_CONTROL = "public, max-age=0, s-maxage=90, stale-while-revalidate=30";
+const CACHE_CONTROL = "private, no-store, max-age=0";
 const REQUIRED_APP_VERSION = "3.0.0";
 
 type Dashboard = Record<string, unknown>;
@@ -223,7 +223,7 @@ export async function GET(request: Request) {
       {
         status: 503,
         headers: {
-          "Cache-Control": "public, s-maxage=30, stale-if-error=300",
+          "Cache-Control": "private, no-store, max-age=0",
           "Retry-After": "30",
         },
       }

@@ -3,10 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const MotivationalVisibility = dynamic(
-  () => import("../ui/MotivationalVisibility"),
-  { ssr: false },
-);
+import MotivationalVisibility from "../ui/MotivationalVisibility";
+import ResultDetailSanitizer from "../results/ResultDetailSanitizer";
 const BacTopperTrackOrder = dynamic(
   () => import("../ui/BacTopperTrackOrder"),
   { ssr: false },
@@ -15,11 +13,6 @@ const ResultSubjectDetailsBridge = dynamic(
   () => import("../results/ResultSubjectDetailsBridge"),
   { ssr: false },
 );
-const ResultDetailSanitizer = dynamic(
-  () => import("../results/ResultDetailSanitizer"),
-  { ssr: false },
-);
-
 function routeView(detail) {
   if (detail?.view) return detail.view;
   const hash = String(window.location.hash || "").replace(/^#/, "").trim();

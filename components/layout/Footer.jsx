@@ -137,13 +137,13 @@ export default function Footer({ content = {}, onNavigate, text }) {
         {isWeb && (
           <div className="mt-4 border-t border-white/15 pt-3 text-center text-xs font-bold text-white/75">
             <nav className="footer-seo-links" aria-label={labels.platformLinks}>
-              <Link href="/about">{labels.about}</Link>
-              <Link href="/toppers">{labels.toppers}</Link>
-              <Link href="/statistics">{labels.statistics}</Link>
-              <Link href="/lessons">{labels.lessons}</Link>
-              <Link href="/calculator">{labels.calculator}</Link>
-              <Link href="/privacy">{labels.privacy}</Link>
-              <Link href="/terms">{labels.terms}</Link>
+              <Link prefetch={false} href="/about">{labels.about}</Link>
+              <Link prefetch={false} href="/toppers">{labels.toppers}</Link>
+              <Link prefetch={false} href="/statistics">{labels.statistics}</Link>
+              <Link prefetch={false} href="/lessons">{labels.lessons}</Link>
+              <Link prefetch={false} href="/calculator">{labels.calculator}</Link>
+              <Link prefetch={false} href="/privacy">{labels.privacy}</Link>
+              <Link prefetch={false} href="/terms">{labels.terms}</Link>
             </nav>
             <span>© {new Date().getFullYear()} MauriResults</span>
           </div>

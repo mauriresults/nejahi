@@ -1,4 +1,6 @@
 "use client";
+import { homeFetch } from "../../lib/bootstrap.mjs";
+import { hiddenOrBusy } from "../../lib/traffic.mjs";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -84,7 +86,7 @@ export default function OnlineUsersCounter({ lang = "ar" }) {
       if (!stopped) setOnline(nextOnline);
     }
 
-    fetch("/api/online", {
+    homeFetch("/api/online", {
       method: "GET",
       signal: countController.signal,
       headers: { Accept: "application/json" },
@@ -105,7 +107,7 @@ export default function OnlineUsersCounter({ lang = "ar" }) {
 
     async function heartbeat() {
       if (stopped) return;
-      if (document.visibilityState !== "visible") {
+      if (hiddenOrBusy()) {
         scheduleHeartbeat(60 * 1000);
         return;
       }

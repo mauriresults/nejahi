@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/next";
+import AnalyticsSample from "../components/layout/AnalyticsSample";
 import "./globals.css";
 import "./app-runtime.css";
 import "./result-polish.css";
@@ -173,7 +173,7 @@ export default function RootLayout({ children }) {
         <AppRuntimeShell />
         <UiEnhancements />
         <div id="site-content" tabIndex={-1}>{children}</div>
-        <Analytics />
+        <AnalyticsSample />
       </body>
     </html>
   );

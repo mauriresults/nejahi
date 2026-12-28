@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { NextResponse } from "next/server";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
@@ -145,6 +146,8 @@ function buildParams(config: RankingConfig, column: string, value: string, useFa
 }
 
 export async function GET(request: Request) {
+  const denied = limit(request, "ranking", 45);
+  if (denied) return denied;
   const { searchParams } = new URL(request.url);
   const source = String(searchParams.get("source") || "").trim();
   const field = String(searchParams.get("field") || "").trim() as Field;
@@ -163,6 +166,6 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     { rows: result.rows },
-    { headers: { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=30" } }
+    { headers: { "Cache-Control": "private, no-store, max-age=0" } }
   );
 }

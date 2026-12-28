@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: /d/
-Sitemap: https://mauri-results.pages.dev/sitemap.xml
+Disallow: /

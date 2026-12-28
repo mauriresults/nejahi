@@ -1,4 +1,7 @@
 "use client";
+import { homeFetch, bootstrap, resetHome } from "../../lib/bootstrap.mjs";
+import { search, locations } from "../../lib/edgeSearch.mjs";
+import { rememberRows } from "../layout/PublicDataFetchBridge";
 
 import PremiumHomeView from "./PremiumHomeView";
 import dynamic from "next/dynamic";
@@ -371,7 +374,7 @@ function normalizeWilayaLabel(value) {
 function normalizeCandidateNumber(value) {
   const text = cleanText(value);
   if (!/^\d+$/.test(text)) return normalizeComparable(text);
-  return String(Number(text));
+  return text.replace(/^0+(?=\d)/, "");
 }
 
 function getColumn(row, ...names) {
@@ -800,7 +803,7 @@ async function fetchAnalyticsViewSet(source, publishedSearchMode = "") {
 
 async function fetchSiteContent() {
   try {
-    const rows = await supabaseRequest({
+    const rows = process.env.NEXT_PUBLIC_NEON_MODE === "1" ? ((await bootstrap()).content || []) : await supabaseRequest({
       select: "content_key,title,value,type,storage_path,updated_at",
       limit: 1000,
     }, SITE_CONTENT_TABLE);
@@ -847,7 +850,7 @@ function prepareStudents(rows) {
 
   const sorted = [...normalized].sort((a, b) => getAverage(b) - getAverage(a) || a.originalIndex - b.originalIndex);
   sorted.forEach((student, index) => {
-    student.rank = student.rankFromDb || index + 1;
+    student.rank = student.rankFromDb || (rows.length === 1 ? null : index + 1);
   });
 
   return [...new Map(sorted.map((student) => [student.id, student])).values()];
@@ -987,6 +990,8 @@ function prepareBrevetStudents(rows) {
 }
 
 async function fetchConcoursLocations() {
+  const list=await locations("concours");
+  if (list) return list.map(([w,m,c])=>({WILAYA_AR:w,MOUGHATAA_AR:m,"Centre Examen_AR":c}));
   const response = await fetch("/api/concours-locations?source=concours", {
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(12000),
@@ -1069,28 +1074,17 @@ async function fetchFastRankingResults(source, field, value) {
 }
 
 async function searchConcoursByLocation({ wilaya, moughataa, centre, number }) {
-  const path = ["/api/concours-number/concours", wilaya, moughataa, centre, number]
-    .map((part, index) => index === 0 ? part : encodeURIComponent(part)).join("/");
-  const response = await fetch(path, {
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw new Error("Result lookup unavailable");
-  const data = await response.json();
-  return preserveSourceRanks("concours", data.rows || [], prepareConcoursStudents(data.rows || []));
+  const rows=await search("concours", number, [wilaya,moughataa,centre]);
+  rememberRows("concours",rows);
+  return preserveSourceRanks("concours",rows,prepareConcoursStudents(rows));
 }
 
 async function searchResults(query, exam, signal) {
-   if (!exam?.source) throw new Error("Missing selected exam.");
-   const response = await fetch(`/api/search?source=${encodeURIComponent(exam.source)}&q=${encodeURIComponent(query.trim())}`, {
-     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
-     headers: { Accept: "application/json" },
-   });
-   if (!response.ok) throw new Error(await response.text());
-   const data = await response.json();
-   const rows = data.rows || [];
-   return preserveSourceRanks(exam.source, rows, prepareRowsForExam(exam, rows));
- }
+  if (!exam?.source) throw new Error("Missing selected exam.");
+  const rows = await search(exam.source,query,null,signal);
+  rememberRows(exam.source,rows);
+  return preserveSourceRanks(exam.source, rows, prepareRowsForExam(exam, rows));
+}
 
 function calculateStats(students) {
   const total = students.length;
@@ -1212,7 +1206,7 @@ function getExamYear(exam) {
 
 async function fetchPublishedExams() {
   try {
-    const response = await fetch("/api/public-exams", { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
+    const response = await homeFetch("/api/public-exams", { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error("Catalogue unavailable");
     const data = await response.json();
     if (!Array.isArray(data.exams)) throw new Error("Invalid catalogue");
@@ -1250,7 +1244,7 @@ function prepareUploadedStudents(rows, exam) {
     .filter((student) => student.id);
 
   const sorted = [...normalized].sort((a, b) => getAverage(b) - getAverage(a) || a.originalIndex - b.originalIndex);
-  sorted.forEach((student, index) => { student.rank = student.rankFromDb || index + 1; });
+  sorted.forEach((student, index) => { student.rank = student.rankFromDb || (rows.length === 1 ? null : index + 1); });
   return [...new Map(sorted.map((student) => [student.id, student])).values()];
 }
 
@@ -1263,7 +1257,7 @@ function prepareRowsForSource(source, rows) {
 }
 
 function prepareRowsForExam(exam, rows) {
-  if (exam?.source?.startsWith("upload:")) return prepareUploadedStudents(rows, exam);
+  if (exam?.source?.startsWith("upload:")) return rows.flatMap(row => prepareUploadedStudents([row], exam)).map((s,originalIndex)=>({...s,originalIndex}));
   return prepareRowsForSource(exam?.source, rows);
 }
 
@@ -1281,7 +1275,7 @@ function preserveSourceRanks(source, rows, students) {
       .map((row) => [sourceRowId(source, row), Number(getColumn(row, "rank"))])
       .filter(([id, rank]) => id && Number.isFinite(rank) && rank > 0)
   );
-  if (!rankById.size) return students;
+  if (!rankById.size) return students.map(s=>({...s,rank:s.rankFromDb || null}));
   return students.map((student) => rankById.has(student.id) ? { ...student, rank: rankById.get(student.id) } : student);
 }
 
@@ -1340,7 +1334,7 @@ export default function HomePage() {
     setTheme(saved || "light");
     setLang(savedLang === "fr" ? "fr" : "ar");
     if (savedYearId && /^year-20\d{2}$/.test(savedYearId)) setSelectedYearId(savedYearId);
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
   }, []);
@@ -1459,6 +1453,7 @@ export default function HomePage() {
     searchResults(candidate, exam)
       .then((rows) => {
         if (cancelled) return;
+        if (rows.length > 1) { setMatches(rows); setActiveView("exam"); return; }
         const student = rows[0];
         if (!student) {
           setActiveView("exam");
@@ -1799,7 +1794,7 @@ export default function HomePage() {
       <Header activeView={activeView} content={siteContent} lang={lang} onNavigate={openView} onToggleLang={toggleLang} text={text} theme={theme} setTheme={setTheme} />
 
       {activeView === "home" && (
-        <HomeView examCards={examCards} catalogStatus={catalogStatus} onRetry={() => setCatalogAttempt((attempt) => attempt + 1)} onSearch={(exam, number) => { openExam(exam); setQuery(number); if (number) handleSubmit(null, exam, number); }}
+        <HomeView examCards={examCards} catalogStatus={catalogStatus} onRetry={() => (resetHome(), setCatalogAttempt((attempt) => attempt + 1))} onSearch={(exam, number) => { openExam(exam); setQuery(number); if (number) handleSubmit(null, exam, number); }}
           dashboardLoading={dashboardLoading}
           error={error}
           handleSubmit={handleSubmit}
@@ -2054,6 +2049,7 @@ function ConcoursSearchPanel({ onSelect, text }) {
         setLocalError(text.notFound);
         return;
       }
+      if (results.length!==1) { setLocalError(text.chooseCandidate); return; }
       onSelect(results[0]);
     } catch (error) {
       console.error("[MauriResults Concours Search Error]", error);
@@ -2083,6 +2079,9 @@ function ConcoursSearchPanel({ onSelect, text }) {
 }
 
 async function fetchUploadedConcoursOptions(source, level, wilaya = "", moughataa = "", signal) {
+  const list=await locations(source);
+  if (list) return uniqueSorted(list.filter(([w,m])=>(!wilaya||wilaya===w)&&(!moughataa||moughataa===m))
+    .map(row=>row[{wilaya:0,moughataa:1,centre:2}[level]]));
   const params = new URLSearchParams({ source, level });
   if (wilaya) params.set("wilaya", wilaya);
   if (moughataa) params.set("moughataa", moughataa);
@@ -2202,24 +2201,14 @@ setLocalError(text.connectionError);
 
     setSearching(true);
     try {
-      const params = new URLSearchParams({
-        source: exam.source,
-        wilaya: wilaya.trim(),
-        moughataa: moughataa.trim(),
-        centre: centre.trim(),
-        number: number.trim(),
-      });
-      const response = await fetch(`/api/uploaded-concours-search?${params.toString()}`, {
-        headers: { Accept: "application/json" },
-        cache: "no-store",
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
-      const students = prepareRowsForExam(exam, data.rows || []);
+      const rows=await search(exam.source,number,[wilaya.trim(),moughataa.trim(),centre.trim()]);
+      rememberRows(exam.source,rows);
+      const students=prepareRowsForExam(exam,rows);
       if (!students.length) {
         setLocalError(text.notFound);
         return;
       }
+      if (students.length!==1) { setLocalError(text.chooseCandidate); return; }
       onSelect(students[0]);
     } catch (error) {
       console.error("[MauriResults Uploaded Concours Search Error]", error);
@@ -2705,7 +2694,7 @@ function MatchesList({ matches, onSelect, text = UI_TEXT.ar }) {
       <SectionTitle eyebrow={text.searchResults} title={text.chooseCandidate} />
       <div className="mt-3 grid gap-2">
         {matches.map((student) => (
-          <button className="match-row" key={student.id} onClick={() => onSelect(student)} type="button">
+          <button className="match-row" key={student.id + ":" + student.originalIndex} onClick={() => onSelect(student)} type="button">
             <span className="min-w-0 text-start">
               <strong className="line-clamp-1 block font-black text-slate-950 dark:text-white">{student.name}</strong>
               <span className="mt-1 block text-xs font-bold text-slate-500 dark:text-slate-400">{text.number} {student.id}{examHasTrackGroups(student.source) ? ` - ${student.track}` : ""}</span>

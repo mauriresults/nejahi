@@ -1,3 +1,4 @@
+import { limit } from "../../../../../../../lib/pressure";
 import { NextResponse } from "next/server";
 import { isPublicResultSource } from "../../../../../../../lib/publishedSourceAccess";
 import { tokenToSource } from "../../../../../../../lib/resultNumberLookup";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 5;
 export const preferredRegion = ["cdg1"];
 
-const CACHE_CONTROL = "public, max-age=0, s-maxage=120, stale-while-revalidate=30";
+const CACHE_CONTROL = "private, no-store, max-age=0";
 
 function clean(value: string) {
   return String(value || "").replace(/\u0000/g, "").trim().slice(0, 160);
@@ -36,6 +37,8 @@ export async function GET(
     }>;
   },
 ) {
+  const denied = limit(_request, "centre-shard", 15);
+  if (denied) return denied;
   const params = await context.params;
   const source = tokenToSource(params.sourceToken);
   const wilaya = clean(params.wilaya);

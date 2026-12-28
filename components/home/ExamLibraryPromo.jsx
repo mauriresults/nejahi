@@ -35,7 +35,7 @@ export default function ExamLibraryPromo() {
           </div>
         </div>
 
-        <Link
+        <Link prefetch={false}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-black text-[#0b3d2a] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-emerald-50 active:translate-y-0"
           href="/lessons"
         >

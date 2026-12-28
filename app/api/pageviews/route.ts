@@ -1,8 +1,10 @@
+import { neon } from "@neondatabase/serverless";
+import { limit } from "../../../lib/pressure";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 3;
+export const maxDuration = 6;
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
 const SERVICE_ROLE_KEY = (process.env.NEXT_PUBLIC_NEON_MODE === "1" ? "neon-internal" : process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -33,11 +35,18 @@ function isCanonicalBrowserRequest(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const denied = limit(request, "pageviews", 30);
+  if (denied) return denied;
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !isCanonicalBrowserRequest(request)) {
     return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
 
   try {
+    if (process.env.NEON_DATABASE_URL && new URL(request.url).searchParams.get("sample")==="16") {
+      const sql=neon(process.env.NEON_DATABASE_URL,{fetchOptions:{signal:AbortSignal.timeout(3000)}});
+      await sql`SELECT max(n) FROM (SELECT nextval('public.site_pageview_counter_seq') n FROM generate_series(1,16)) batch`;
+      return new NextResponse(null,{status:204,headers:{"Cache-Control":"no-store"}});
+    }
     await fetch(`${SUPABASE_URL}/rest/v1/rpc/register_site_pageview`, {
       method: "POST",
       cache: "no-store",

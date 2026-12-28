@@ -1,3 +1,4 @@
+import { limit } from "../../../lib/pressure";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -74,6 +75,8 @@ function normalizeSubject(row: Record<string, unknown>) {
 }
 
 export async function GET(request: NextRequest) {
+  const denied = limit(request, "bepc-subject-details", 45);
+  if (denied) return denied;
   const number = normalizeCandidateNumber(request.nextUrl.searchParams.get("number"));
 
   if (!number || number.length > 14) {
@@ -90,7 +93,7 @@ export async function GET(request: NextRequest) {
     if (officialResponse.status === 404 || !officialCandidate) {
       return NextResponse.json(
         { ok: false, code: "NOT_FOUND", message: "لم يتم العثور على مترشح بهذا الرقم في منصة الوزارة." },
-        { status: 404, headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } },
+        { status: 404, headers: { "Cache-Control": "private, no-store, max-age=0" } },
       );
     }
 
@@ -133,7 +136,7 @@ export async function GET(request: NextRequest) {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
+          "Cache-Control": "private, no-store, max-age=0",
           "X-Content-Type-Options": "nosniff",
         },
       },

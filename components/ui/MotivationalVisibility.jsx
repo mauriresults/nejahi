@@ -1,4 +1,5 @@
 "use client";
+import { homeFetch } from "../../lib/bootstrap.mjs";
 
 import { useEffect } from "react";
 
@@ -11,7 +12,7 @@ export default function MotivationalVisibility() {
       controller = new AbortController();
 
       try {
-        const response = await fetch("/api/site-controls", {
+        const response = await homeFetch("/api/site-controls", {
           cache: "no-store",
           signal: controller.signal,
         });

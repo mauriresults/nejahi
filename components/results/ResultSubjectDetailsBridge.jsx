@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { busy } from "../../lib/traffic.mjs";
 import { createPortal } from "react-dom";
 
 const BAC_CACHE_TTL_MS = 15 * 60 * 1000;
@@ -66,8 +67,6 @@ function rawStudent(student) {
   for (const id of candidateIds(student)) {
     const exact = window.__mauriResultRows.get(`${source}:${id}`);
     if (exact) return exact;
-    const fallback = window.__mauriResultRows.get(`*:${id}`);
-    if (fallback) return fallback;
   }
   return null;
 }
@@ -281,6 +280,7 @@ export default function ResultSubjectDetailsBridge() {
       return undefined;
     }
 
+    if (!bacRetry && busy()) { setBacError(true); setBacLoading(false); setBacSubjects([]); return; }
     const cached = readBacCache(bacNumber);
     if (cached?.length) {
       setBacSubjects(cached);
