@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { neon } from "@neondatabase/serverless";
+import { sameCatalogue } from "./releaseMatch.mjs";
 import { partition } from "./partition.mjs";
 
 const project="/accounts/a60aa0e4321bdcde83f58320ea828f61/pages/projects/mauri-results";
@@ -101,9 +102,7 @@ async function publish(source:string) {
   if (exam && Date.now()-Date.parse(exam.updated_at)<21600000) {
     try {
       const home=await getJson("https://mauri-results.vercel.app/api/bootstrap?rev="+encodeURIComponent(String(exam.updated_at)));
-      const matched=home.exams.length===release.exams.length && home.exams.every(e=>
-        release.exams.some(r=>r.source_key===e.source_key && r.year===e.year &&
-          (r.updated_at||"")===(e.updated_at||"") && Number(r.total_rows)===Number(e.total_rows)));
+      const matched=sameCatalogue(home.exams,release.exams);
       if(matched) {
         release.exams=home.exams.map(e=>({...release.exams.find(r=>r.source_key===e.source_key),...e}));
         const content=home.content.filter(c=>/^(?:ui_(?:show|label)_\w+|developer_\w+|logo|hero_background|footer_banner|home_banner_image|result_card_image|favicon)$/.test(c.content_key))

@@ -72,3 +72,12 @@ test("announcement guard expires and accepts only a recent complete snapshot",()
  assert.equal(peakHome({...release,version:"v2"},now),null);
  assert.equal(peakHome({...release,exams:[]},now),null);
 });
+
+import {sameCatalogue} from "../lib/releaseMatch.mjs";
+test("Neon release dates match across JSON formats without accepting a stale exam",()=>{
+ const e={source_key:"upload:test",year:"2026",total_rows:42,updated_at:"2026-08-12T21:00:30.113409+00:00"};
+ assert.ok(sameCatalogue([e],[{...e,updated_at:new Date(e.updated_at)}]));
+ assert.ok(!sameCatalogue([e],[{...e,updated_at:"2026-08-12T21:00:30.114Z"}]));
+ assert.ok(!sameCatalogue([e],[{...e,total_rows:43}]));
+ assert.ok(!sameCatalogue([e],[]));
+});
