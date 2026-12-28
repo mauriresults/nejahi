@@ -18,7 +18,7 @@ if(existsSync(map)&&existsSync(html)&&process.env.MAURI_LOCAL_ASSETS!=="1") {
  // React's inline Flight style hints must resolve to the same URL on hydration.
  for (const path of styles) page=page.replaceAll(String.raw`\"${path}\"`,String.raw`\"https://mauri-results.pages.dev${path}\"`);
  if(count) {
-   const fallback=`<script>document.addEventListener('error',function(e){var a=e.target;if(!a||!a.matches||!a.matches('script[integrity],link[integrity]'))return;var k=a.tagName==='SCRIPT'?'src':'href',url=new URL(a[k]);if(url.origin!=='https://mauri-results.pages.dev'||!url.pathname.startsWith('/_next/static/'))return;var b=a.cloneNode(false);b[k]=url.pathname;a.replaceWith(b)},true)</script>`;
+   const fallback=`<script>document.addEventListener('error',function(e){var a=e.target;if(!a||!a.matches)return;if(a.matches('img')&&a.src.indexOf('https://mauri-results.pages.dev/static/')===0){a.src='/brand-logo.svg';return}if(!a.matches('script[integrity],link[integrity]'))return;var k=a.tagName==='SCRIPT'?'src':'href',url=new URL(a[k]);if(url.origin!=='https://mauri-results.pages.dev'||!url.pathname.startsWith('/_next/static/'))return;var b=document.createElement(a.localName);for(var i=0;i<a.attributes.length;i++){var attr=a.attributes[i];if(attr.name!==k)b.setAttribute(attr.name,attr.value)}b[k]=url.pathname;if(k==='href')a.after(b);else a.replaceWith(b)},true)</script>`;
    writeFileSync(html,page.replace("<head>","<head>"+fallback));
  }
  console.log("Verified static references on home:",count);

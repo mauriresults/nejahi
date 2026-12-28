@@ -35,6 +35,10 @@ test("offline Neon, deduplication, non-match, version change and recovery",async
   assert.equal((await search(exam.source_key,"12"))[0].score,"12.75");
   active=false;resetHome();assert.deepEqual(await search(exam.source_key,"12"),[]);
   outage=true;resetHome();
+  assert.deepEqual(await search(exam.source_key,"12"),[]);
+  active=true;revision=exam.updated_at;outage=false;resetHome();
+  await search(exam.source_key,"268");
+  outage=true;resetHome();
   const all=await Promise.all(Array.from({length:500},()=>search(exam.source_key,"٠۱۲")));
   assert.ok(all.every(a=>a[0].score==="11.50" && a[0].rank===8 && !a[0].name));
   assert.equal(privateCalls,1);assert.equal(calls,1);resetHome();
