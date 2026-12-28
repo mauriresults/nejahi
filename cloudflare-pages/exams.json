@@ -1,0 +1,123 @@
+[
+  {
+    "id": "bac26",
+    "year": "2026",
+    "ar": "الباكالوريا",
+    "fr": "Baccalauréat",
+    "centre": false,
+    "count": 64532,
+    "passed": 8188,
+    "known": 64532,
+    "duplicates": 0
+  },
+  {
+    "id": "bepc26",
+    "year": "2026",
+    "ar": "ابريفه",
+    "fr": "BEPC",
+    "centre": false,
+    "count": 75694,
+    "passed": 20890,
+    "known": 75694,
+    "duplicates": 0
+  },
+  {
+    "id": "c26",
+    "year": "2026",
+    "ar": "كونكور",
+    "fr": "Concours",
+    "centre": true,
+    "count": 121140,
+    "passed": 0,
+    "known": 0,
+    "duplicates": 0
+  },
+  {
+    "id": "e126",
+    "year": "2026",
+    "ar": "الامتياز · الأولى إعدادية",
+    "fr": "Excellence · 1AS",
+    "centre": false,
+    "count": 6246,
+    "passed": 532,
+    "known": 6246,
+    "duplicates": 0
+  },
+  {
+    "id": "e426",
+    "year": "2026",
+    "ar": "الامتياز · الرابعة إعدادية",
+    "fr": "Excellence · 4AS",
+    "centre": false,
+    "count": 2435,
+    "passed": 110,
+    "known": 2435,
+    "duplicates": 4
+  },
+  {
+    "id": "s26",
+    "year": "2026",
+    "ar": "الدورة التكميلية",
+    "fr": "Session complémentaire",
+    "centre": false,
+    "count": 6639,
+    "passed": 5474,
+    "known": 6639,
+    "duplicates": 0
+  },
+  {
+    "id": "bac25",
+    "year": "2025",
+    "ar": "الباكالوريا",
+    "fr": "Baccalauréat",
+    "centre": false,
+    "count": 53148,
+    "passed": 10002,
+    "known": 53148,
+    "duplicates": 0
+  },
+  {
+    "id": "bepc25",
+    "year": "2025",
+    "ar": "ابريفه",
+    "fr": "BEPC",
+    "centre": false,
+    "count": 74821,
+    "passed": 25953,
+    "known": 74821,
+    "duplicates": 0
+  },
+  {
+    "id": "c25",
+    "year": "2025",
+    "ar": "كونكور",
+    "fr": "Concours",
+    "centre": true,
+    "count": 117624,
+    "passed": 0,
+    "known": 0,
+    "duplicates": 0
+  },
+  {
+    "id": "e125",
+    "year": "2025",
+    "ar": "الامتياز · الأولى إعدادية",
+    "fr": "Excellence · 1AS",
+    "centre": false,
+    "count": 6896,
+    "passed": 644,
+    "known": 6895,
+    "duplicates": 0
+  },
+  {
+    "id": "s25",
+    "year": "2025",
+    "ar": "الدورة التكميلية",
+    "fr": "Session complémentaire",
+    "centre": false,
+    "count": 7072,
+    "passed": 5951,
+    "known": 7072,
+    "duplicates": 0
+  }
+]
