@@ -1275,7 +1275,7 @@ function preserveSourceRanks(source, rows, students) {
       .map((row) => [sourceRowId(source, row), Number(getColumn(row, "rank"))])
       .filter(([id, rank]) => id && Number.isFinite(rank) && rank > 0)
   );
-  if (!rankById.size) return students;
+  if (!rankById.size) return students.map(s=>({...s,rank:s.rankFromDb || null}));
   return students.map((student) => rankById.has(student.id) ? { ...student, rank: rankById.get(student.id) } : student);
 }
 
@@ -1334,7 +1334,7 @@ export default function HomePage() {
     setTheme(saved || "light");
     setLang(savedLang === "fr" ? "fr" : "ar");
     if (savedYearId && /^year-20\d{2}$/.test(savedYearId)) setSelectedYearId(savedYearId);
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
   }, []);
@@ -2049,6 +2049,7 @@ function ConcoursSearchPanel({ onSelect, text }) {
         setLocalError(text.notFound);
         return;
       }
+      if (results.length!==1) { setLocalError(text.chooseCandidate); return; }
       onSelect(results[0]);
     } catch (error) {
       console.error("[MauriResults Concours Search Error]", error);
@@ -2207,6 +2208,7 @@ setLocalError(text.connectionError);
         setLocalError(text.notFound);
         return;
       }
+      if (students.length!==1) { setLocalError(text.chooseCandidate); return; }
       onSelect(students[0]);
     } catch (error) {
       console.error("[MauriResults Uploaded Concours Search Error]", error);

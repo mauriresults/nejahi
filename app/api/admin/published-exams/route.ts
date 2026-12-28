@@ -1,3 +1,4 @@
+import { scheduleAssets } from "../../../../lib/publishPages";
 import { isAuthorizedAdmin } from "../../../../lib/adminAuthorization";
 import { limit } from "../../../../lib/pressure";
 import { revalidateTag } from "next/cache";
@@ -86,6 +87,7 @@ async function syncPublicCaches(sourceKey: string, isActive: boolean) {
     headers: { Prefer: "return=minimal" },
   });
 
+  if (process.env.NEXT_PUBLIC_NEON_MODE==="1") { revalidateTag(SEARCH_CACHE_TAG); return; }
   const lookupParams = new URLSearchParams({ source_key: `eq.${sourceKey}` });
   await requestSupabase(`/rest/v1/result_number_lookup?${lookupParams}`, {
     method: "DELETE",
@@ -152,6 +154,7 @@ export async function PATCH(request: Request) {
     return json(200, {
       ok: true,
       exam,
+      staticAssets: scheduleAssets(String(currentExam.source_key)),
       numberLookupReady: isActive,
       message: isActive ? "تمت إعادة النتيجة إلى الموقع" : "تمت إزالة النتيجة من الموقع",
     });

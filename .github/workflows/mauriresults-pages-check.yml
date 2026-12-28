@@ -1,7 +1,7 @@
-name: MauriResults public search check
+name: MauriResults official site and published data
 on:
   schedule:
-    - cron: "27 */6 * * *"
+    - cron: "27 * * * *"
   push:
     branches: [main]
     paths: ['cloudflare-pages/**', '.github/workflows/mauriresults-pages-check.yml']
@@ -20,5 +20,5 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: cloudflare-pages
-      - name: Verify the published site and search samples
+      - name: Verify the official site and static results
         run: node cloudflare-pages/verify.mjs

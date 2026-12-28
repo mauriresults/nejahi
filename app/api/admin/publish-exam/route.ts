@@ -1,3 +1,4 @@
+import { scheduleAssets } from "../../../../lib/publishPages";
 import { isAuthorizedAdmin } from "../../../../lib/adminAuthorization";
 import { limit } from "../../../../lib/pressure";
 import { revalidatePath, revalidateTag } from "next/cache";
@@ -406,6 +407,7 @@ export async function POST(request: Request) {
 
     return json(200, {
       ok: true,
+      staticAssets: scheduleAssets(sourceKey),
       published: true,
       exam: activateText ? JSON.parse(activateText)?.[0] : { ...row, is_active: true },
       validation: {

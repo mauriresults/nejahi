@@ -1,99 +1,27 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-const base = new URL(process.argv[2] ?? "https://mauri-results.pages.dev");
-assert.equal(base.protocol, "https:");
-assert.match(base.hostname, /^(?:[a-z0-9-]+\.)?mauri-results\.pages\.dev$/);
-const expected = JSON.parse(
-  readFileSync(new URL("./exams.json", import.meta.url)),
-);
-async function get(path) {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const r = await fetch(new URL(path, base), {
-        redirect: "error",
-        signal: AbortSignal.timeout(15000),
-      });
-      assert.equal(r.status, 200, path);
-      assert.ok(
-        r.headers
-          .get("content-security-policy")
-          ?.includes("default-src 'self'"),
-      );
-      if (path.startsWith("/d/"))
-        assert.match(r.headers.get("x-robots-tag") ?? "", /noindex/);
-      if (path.endsWith(".json")) {
-        assert.match(r.headers.get("content-type"), /application\/json/);
-        return await r.json();
-      }
-      return await r.text();
-    } catch (e) {
-      if (attempt === 2) throw e;
-      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
-    }
+const official="https://mauri-results.vercel.app";
+const assets="https://mauri-results.pages.dev";
+async function get(url){
+  for(let i=0;i<2;i++){
+    try{
+      const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000)});
+      assert.ok(r.ok,"HTTP "+r.status);
+      return r;
+    }catch(err){if(i)throw err;await new Promise(resolve=>setTimeout(resolve,1500));}
   }
 }
-const [html, js, css, catalog, books] = await Promise.all(
-  ["/", "/site.js", "/site.css", "/catalog.json", "/books.json"].map(get),
-);
-assert.ok(
-  html.includes("/site.js") &&
-    js.includes("catalog.json") &&
-    css.includes(".score") &&
-    books.length,
-);
-assert.equal(catalog.exams.length, expected.length);
-const samples = [];
-for (const spec of expected) {
-  const exam = catalog.exams.find((e) => e.id === spec.id);
-  for (const key of Object.keys(spec))
-    assert.equal(exam[key], spec[key], spec.id + " " + key);
-  const [id, grade, centre] = exam.top[0];
-  if (spec.centre)
-    assert.equal(
-      (await get("/d/" + spec.id + "/centres.json"))[centre].length,
-      3,
-    );
-  const rows = await get(
-    "/d/" + spec.id + "/" + (spec.centre ? centre : id % 256) + ".json",
-  );
-  assert.ok(
-    rows.every(
-      (row) =>
-        row.length === 6 &&
-        Number.isSafeInteger(row[0]) &&
-        typeof row[1] === "string" &&
-        Number.isInteger(row[2]) &&
-        Number.isInteger(row[3]),
-    ),
-  );
-  assert.ok(
-    rows.some((row) => row[0] === id && row[1] === grade),
-    spec.id,
-  );
-  samples.push([JSON.stringify(rows), id, grade]);
+const home=await (await get(official+"/")).text();
+assert.ok(home.includes("MauriResults") && home.includes('id="years"'));
+const {exams}=await (await get(official+"/api/bootstrap")).json();
+const release=await (await get(assets+"/release.json")).json();
+assert.ok(exams.length && exams.length===release.exams.length);
+for(const exam of exams){
+  const row=release.exams.find(r=>r.source_key===exam.source_key);
+  assert.ok(row && row.year===exam.year && (row.updated_at?Date.parse(row.updated_at):0)===(exam.updated_at?Date.parse(exam.updated_at):0));
+  assert.match(row.static_id,/^[a-zA-Z0-9_-]+$/);
+  const r=await get(assets+"/"+release.version+"/d/"+row.static_id+"/0.json");
+  assert.match(r.headers.get("x-robots-tag")||"",/noindex/);
+  const rows=await r.json();
+  assert.ok(Array.isArray(rows)&&rows.every(r=>r.length===6 && Number.isSafeInteger(r[0]) && typeof r[1]==="string" && Number.isInteger(r[2]) && Number.isInteger(r[3])));
 }
-console.log(
-  "OK",
-  base.origin,
-  catalog.version,
-  samples.length,
-  "exams",
-  catalog.exams.reduce((sum, v) => sum + v.count, 0),
-  "rows in catalog",
-);
-if (process.argv.includes("--bench")) {
-  const t = performance.now();
-  for (let i = 0; i < 100000; i++) {
-    const [body, id, grade] = samples[i % samples.length];
-    assert.ok(
-      JSON.parse(body)
-        .filter((row) => row[0] === id)
-        .some((row) => row[1] === grade),
-    );
-  }
-  console.log(
-    "100000 local JSON parse and search iterations in",
-    Math.round(performance.now() - t),
-    "ms. No network traffic in loop.",
-  );
-}
+console.log("Official home, catalogue and asset probes OK",exams.length);

@@ -76,6 +76,7 @@ const LIGHT_SOCIAL_ICONS_SHIM = path.resolve(process.cwd(), "components/common/s
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
+  outputFileTracingIncludes: {"/api/admin/*":["./cloudflare-pages/public/_headers","./cloudflare-pages/public/_worker.js","./cloudflare-pages/public/_routes.json"]},
   poweredByHeader: false,
   reactStrictMode: true,
   env: {
