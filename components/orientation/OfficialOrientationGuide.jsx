@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, ShieldCheck } from "lucide-react";
 
 const STEPS = [
   {
@@ -22,11 +22,17 @@ const STEPS = [
 
 export default function OfficialOrientationGuide() {
   return (
-    <section aria-labelledby="official-orientation-guide" className="rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-white/[.055] md:p-5">
+    <details className="identity-disclosure" aria-labelledby="official-orientation-guide">
+      <summary>
+        <ShieldCheck aria-hidden="true" />
+        <span><strong id="official-orientation-guide">دليل التوجيه الرسمي</strong><small>خطوات التوجيه وشروط القبول</small></span>
+        <ChevronDown className="identity-disclosure-chevron" aria-hidden="true"/>
+      </summary>
+      <div className="identity-disclosure-content">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="text-xs font-black text-mauri-green">دليلك قبل تقديم اختيارات التوجيه</span>
-          <h2 id="official-orientation-guide" className="mt-1 text-xl font-black">من اختيار التخصص إلى التوجيه الرسمي</h2>
+          <h2 className="mt-1 text-xl font-black">من اختيار التخصص إلى التوجيه الرسمي</h2>
           <p className="mt-2 max-w-3xl text-sm font-bold leading-7 text-slate-600 dark:text-slate-300">
             دليل MauriResults للمقارنة والتخطيط، أما ترتيب الرغبات وإعلان التوجيه فيتمّان عبر الجهات الرسمية.
           </p>
@@ -69,6 +75,7 @@ export default function OfficialOrientationGuide() {
       <p className="mt-2 text-[11px] font-bold leading-5 text-slate-500 dark:text-slate-400">
         تُحدَّث عروض التكوين، شروط القبول، المواعيد والطاقة الاستيعابية من الوزارة؛ تحقّق منها قبل تثبيت أي اختيار.
       </p>
-    </section>
+      </div>
+    </details>
   );
 }

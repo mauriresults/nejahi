@@ -16,7 +16,7 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 function normalize(value) {
   return String(value || "")
@@ -36,6 +36,11 @@ function normalize(value) {
 
 function InstitutionMark({ institution, large = false }) {
   const [failed, setFailed] = useState(false);
+  const imageRef = useRef(null);
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image?.complete && !image.naturalWidth) setFailed(true);
+  }, [institution.logo]);
   const size = large ? "h-20 w-20 rounded-[24px]" : "h-14 w-14 rounded-[18px]";
 
   if (institution.logo && !failed) {
@@ -48,6 +53,7 @@ function InstitutionMark({ institution, large = false }) {
           height={large ? 80 : 56}
           loading="lazy"
           onError={() => setFailed(true)}
+          ref={imageRef}
           src={institution.logo}
           width={large ? 80 : 56}
         />
@@ -80,6 +86,7 @@ function scoreText(range) {
 export default function OrientationHub({ institutions, sources }) {
   const [query, setQuery] = useState("");
   const [selectedName, setSelectedName] = useState("");
+  const [visibleCount, setVisibleCount] = useState(6);
   const detailRef = useRef(null);
   const normalizedQuery = normalize(query);
 
@@ -126,58 +133,53 @@ export default function OrientationHub({ institutions, sources }) {
       </header>
       )}
 
-      <div className="app-shell grid gap-4 py-4 md:gap-5 md:py-7">
+      <div className="app-shell orientation-hub-shell grid gap-4 py-4 md:gap-5 md:py-7">
         {!selected ? (
           <>
-            <section className="overflow-hidden rounded-[30px] bg-mauri-green p-5 text-white shadow-[0_18px_46px_rgba(21,128,61,.2)] md:p-7">
+            <section className="orientation-intro overflow-hidden rounded-[30px] bg-mauri-green p-5 text-white md:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-black ring-1 ring-white/15">
-                    <Compass className="h-4 w-4" />دليل الطالب بعد الباك
-                  </span>
-                  <h1 className="mt-4 text-3xl font-black leading-tight md:text-4xl">اختر مسارك الجامعي بوضوح</h1>
-                  <p className="mt-3 text-sm font-bold leading-7 text-white/85 md:text-base">
-                    الجامعات والمعاهد، الكليات، التخصصات، المواد وآخر معدلات التوجيه في مكان واحد.
-                  </p>
+                  <h1 className="text-2xl font-black leading-tight md:text-3xl">التوجيه الجامعي</h1>
+                  <p className="mt-2 text-sm leading-6 text-white/85">استكشف التخصصات أو قارنها بمعدلك.</p>
                 </div>
                 <span className="hidden h-20 w-20 shrink-0 place-items-center rounded-[26px] bg-white/12 ring-1 ring-white/15 sm:grid">
                   <GraduationCap className="h-10 w-10" />
                 </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <div className="orientation-main-actions mt-4 grid grid-cols-2 gap-2.5">
                 <Link
                   className="flex min-h-14 items-center gap-3 rounded-2xl bg-white px-3 text-sm font-black text-mauri-green shadow-sm transition active:scale-[.985]"
+                  prefetch={false}
                   href="/orientation/specialties"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mauri-green/10"><BookOpen className="h-5 w-5" /></span>
-                  <span className="min-w-0 flex-1">التخصصات والمواد</span>
+                  <span className="min-w-0 flex-1">التخصصات</span>
                   <ChevronLeft className="h-4 w-4 shrink-0" />
                 </Link>
                 <Link
                   className="flex min-h-14 items-center gap-3 rounded-2xl bg-white/12 px-3 text-sm font-black text-white ring-1 ring-white/20 transition active:scale-[.985]"
+                  prefetch={false}
                   href="/orientation/match"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/12"><SlidersHorizontal className="h-5 w-5" /></span>
-                  <span className="min-w-0 flex-1">المتاح حسب معدلي</span>
+                  <span className="min-w-0 flex-1">حسب معدلي</span>
                   <ChevronLeft className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
             </section>
 
-            <section className="grid grid-cols-3 gap-2.5">
+            <section className="orientation-counts grid grid-cols-3 gap-2.5">
               <Stat label="مؤسسة" value={institutions.length} />
               <Stat label="تخصصاً" value={new Set(institutions.flatMap((item) => item.specialties.map((specialty) => specialty.name))).size} />
               <Stat label="مدينة" value={new Set(institutions.map((item) => item.city)).size} />
             </section>
 
-            <OfficialOrientationGuide />
-
-            <section className="rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-white/[.055] md:p-5">
+            <section className="orientation-search rounded-[26px] border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-white/[.055] md:p-5">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-black">الجامعات والمعاهد</h2>
-                  <p className="mt-1 text-sm font-bold text-slate-500 dark:text-slate-300">ابحث باسم المؤسسة أو الكلية أو التخصص.</p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">{filtered.length} مؤسسة متاحة</p>
                 </div>
                 <Building2 className="h-6 w-6 shrink-0 text-mauri-green" />
               </div>
@@ -188,18 +190,18 @@ export default function OrientationHub({ institutions, sources }) {
                   aria-label="البحث في الجامعات والمعاهد والتخصصات"
                   autoComplete="off"
                   className="h-13 w-full rounded-2xl border border-slate-200 bg-slate-50 pr-12 pl-4 text-sm font-black outline-none transition placeholder:text-slate-400 focus:border-mauri-green focus:bg-white focus:ring-4 focus:ring-mauri-green/10 dark:border-white/10 dark:bg-white/5"
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="مثال: جامعة نواذيبو، الطب، المحاسبة..."
+                  onChange={(event) => { setQuery(event.target.value); setVisibleCount(6); }}
+                  placeholder="ابحث عن مؤسسة أو تخصص"
                   type="search"
                   value={query}
                 />
               </div>
             </section>
 
-            <section className="grid gap-2.5 md:grid-cols-2">
-              {filtered.map((institution) => (
+            <section className="orientation-institution-list grid gap-2.5 md:grid-cols-2">
+              {filtered.slice(0, visibleCount).map((institution) => (
                 <button
-                  className="group flex min-h-32 items-start gap-3 rounded-[24px] border border-slate-200/80 bg-white p-4 text-right shadow-soft transition hover:border-emerald-200 hover:bg-emerald-50/35 active:scale-[.992] dark:border-white/10 dark:bg-white/[.055] dark:hover:border-emerald-300/15 dark:hover:bg-emerald-300/[.06]"
+                  className="orientation-institution-row group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 text-right transition hover:border-emerald-200 dark:border-white/10 dark:bg-white/[.055]"
                   key={institution.name}
                   onClick={() => openInstitution(institution.name)}
                   type="button"
@@ -212,9 +214,9 @@ export default function OrientationHub({ institutions, sources }) {
                       <span>{institution.specialtyCount} تخصصاً</span>
                       {institution.facultyCount > 0 && <span>{institution.facultyCount} كلية/معهد</span>}
                     </span>
-                    <span className="mt-3 flex flex-wrap gap-1.5">
+                    <span className="mt-2 hidden flex-wrap gap-1.5 md:flex">
                       {institution.specialties.slice(0, 3).map((specialty) => (
-                        <small className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600 dark:bg-white/5 dark:text-slate-300" key={specialty.name}>{specialty.name}</small>
+                        <small className="rounded-lg bg-slate-100 px-2 py-1 font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300" key={specialty.name}>{specialty.name}</small>
                       ))}
                     </span>
                   </span>
@@ -223,6 +225,7 @@ export default function OrientationHub({ institutions, sources }) {
               ))}
             </section>
 
+            {filtered.length > visibleCount && <button type="button" className="identity-show-more" onClick={() => setVisibleCount(count => count + 6)}>عرض المزيد ({filtered.length - visibleCount})</button>}
             {!filtered.length && (
               <section className="rounded-[24px] border border-dashed border-slate-300 bg-white p-7 text-center dark:border-white/15 dark:bg-white/[.045]">
                 <Search className="mx-auto h-8 w-8 text-mauri-green" />
@@ -230,6 +233,7 @@ export default function OrientationHub({ institutions, sources }) {
                 <p className="mt-1 text-sm font-bold text-slate-500">جرّب اسم المؤسسة أو جزءاً من اسم التخصص.</p>
               </section>
             )}
+            <OfficialOrientationGuide />
           </>
         ) : (
           <section className="grid scroll-mt-20 gap-3" ref={detailRef}>

@@ -227,3 +227,206 @@ html.dark .mauri-unified-route[data-mauri-section="orientation"] .app-shell>sect
   .identity-intro::before {width:350px;height:350px;bottom:-180px}
   .identity-intro::after {width:290px;height:290px;bottom:-126px}
 }
+
+/* Mobile refinement: prioritise the task, compact secondary information, keep every action. */
+.identity-home-services {display:grid;gap:9px;min-width:0}
+.identity-home-services h2 {margin:0;font-size:16px;line-height:1.55;font-weight:700;color:var(--identity-ink)}
+.identity-service-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.identity-service-list a {display:flex;align-items:center;gap:8px;min-width:0;min-height:54px;padding:10px;border:1px solid var(--identity-border);border-radius:12px;background:var(--identity-surface);color:var(--identity-ink);font-size:12px;font-weight:650;line-height:1.5}
+.identity-service-list a>svg:first-child {flex:none;width:19px;height:19px;color:var(--identity-accent)}
+.identity-service-list a>span {flex:1;min-width:0;overflow-wrap:anywhere}
+.identity-service-list a>svg:last-child {width:14px;height:14px;flex:none;color:var(--identity-muted)}
+.identity-service-list a:hover {border-color:var(--identity-accent)}
+.identity-home>[data-quran-verse="home"] {width:100%!important;padding-top:0!important}
+#quick-search {scroll-margin-top:72px}
+.identity-intro h1 {text-wrap:balance}
+.identity-search label {font-weight:650}
+.identity-search :is(input,select):disabled {opacity:.75;cursor:not-allowed}
+.identity-disclosure {background:var(--identity-surface);color:var(--identity-ink);border:1px solid var(--identity-border);border-radius:12px;overflow:hidden}
+.identity-disclosure>summary {display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:52px;padding:12px;line-height:1.5}
+.identity-disclosure>summary::-webkit-details-marker {display:none}
+.identity-disclosure>summary>svg:first-child {width:21px;height:21px;color:var(--identity-accent);flex:none}
+.identity-disclosure>summary>span {min-width:0;flex:1}
+.identity-disclosure>summary strong {display:block;font-size:14px;font-weight:700}
+.identity-disclosure>summary small {display:block;font-size:11px;font-weight:400;color:var(--identity-muted);margin-top:2px}
+.identity-disclosure-chevron,.identity-chevron {flex:none!important;width:17px;height:17px;color:var(--identity-accent)}
+.identity-disclosure[open] .identity-disclosure-chevron,.identity-disclosure[open] .identity-chevron {transform:rotate(180deg)}
+.identity-disclosure-content {padding:12px;border-top:1px solid var(--identity-border)}
+.identity-disclosure-content h2 {font-size:18px}
+.identity-show-more {min-height:44px;padding:9px 16px;background:var(--identity-surface);border:1px solid var(--identity-border);border-radius:10px;color:var(--identity-accent);font-size:13px;font-weight:700}
+.orientation-hub-shell {align-content:start}
+.orientation-intro {background:linear-gradient(115deg,#0d4d37,#146749)!important;color:white!important}
+.orientation-main-actions a {min-width:0;min-height:48px;box-shadow:none!important}
+.orientation-counts {gap:0!important;border:1px solid var(--identity-border);background:var(--identity-surface);border-radius:12px;overflow:hidden}
+.orientation-counts>div {background:transparent!important;border:0!important;border-radius:0!important;padding:8px 10px!important;text-align:center}
+.orientation-counts>div+div {border-inline-start:1px solid var(--identity-border)!important}
+.orientation-counts strong {font-size:19px;line-height:1.3;color:var(--identity-accent)!important}
+.orientation-counts span {margin:2px 0 0!important;font-weight:500!important;color:var(--identity-muted)!important}
+.orientation-institution-row {min-width:0;min-height:70px}
+.orientation-institution-row>span:first-child {width:44px;height:44px;border-radius:10px;box-shadow:none!important}
+.orientation-institution-row strong {font-size:14px;line-height:1.5;font-weight:700}
+.orientation-institution-row .text-xs {font-size:11px;font-weight:500;line-height:1.6}
+.orientation-search input {font-size:16px!important}
+.identity-library-title {padding:0;color:var(--identity-ink)!important}
+.identity-library-title h1 {font-size:clamp(21px,5.5vw,30px);font-weight:750;line-height:1.55;margin:0}
+.identity-library-tabs button {min-width:0;text-align:center;padding:9px 5px!important;box-shadow:none!important;min-height:44px}
+.identity-library-tabs button>span:first-child {justify-content:center;font-weight:650!important}
+.identity-library-tabs button[aria-pressed="true"] {background:var(--identity-primary)!important;color:#fff!important}
+.identity-library-tabs button[aria-pressed="false"] {color:var(--identity-ink)!important}
+.identity-library-tabs button>span:nth-child(2) {display:none!important}
+.identity-lesson-content {min-width:0}
+.identity-grade-list>button {padding:9px 4px!important;min-height:54px!important;border-radius:10px!important;box-shadow:none!important}
+.identity-book-list>article {min-height:0!important;padding:12px!important;border-radius:12px!important;box-shadow:none!important}
+.identity-book-list>article h3 {font-size:14px!important;line-height:1.6}
+.identity-book-list>article p {font-size:12px!important;line-height:1.65}
+.identity-book-list>article>div:last-child {padding-top:10px!important}
+.identity-book-list>article a {border-radius:9px!important;min-height:44px!important}
+.identity-metric-grid .analytics-metric-button {min-height:79px!important;padding:12px!important;text-align:start;border-radius:12px!important}
+.identity-metric-grid .analytics-metric-button strong {font-size:24px!important;line-height:1.2}
+.identity-metric-grid .analytics-metric-button span:first-child {font-size:11px!important;font-weight:600!important;color:var(--identity-muted)!important}
+.identity-chart-disclosure .analytics-reference-card {margin:0!important;border:0!important;box-shadow:none!important}
+.compact-page-heading .compact-heading-eyebrow {display:none}
+.compact-page-heading .compact-heading-description {font-weight:400!important}
+#calculated-average {scroll-margin-block:72px 90px}
+@media(min-width:768px) {
+  .identity-home-services {grid-column:2;grid-row:3}
+  .identity-home>[data-quran-verse="home"] {grid-column:1/-1}
+  .identity-search {grid-row:2/4}
+}
+@media(max-width:767px) {
+  .app-shell {width:calc(100% - 28px)!important}
+  .identity-header nav {height:56px;gap:5px}
+  .identity-header .brand-logo-frame {width:35px!important;height:35px!important}
+  .identity-header strong {font-size:16px}
+  .identity-header .app-header-subtitle {font-size:9px}
+  .identity-header :is(.icon-button,.lang-button) {min-width:44px;min-height:44px;border-radius:9px}
+  .identity-home {gap:13px;padding-block:12px}
+  .identity-intro {border-radius:14px;padding:14px 15px 17px;box-shadow:none}
+  .identity-hero-rule {width:27px;height:2px;margin-bottom:5px}
+  .identity-intro h1 {font-size:clamp(19px,5vw,24px);line-height:1.5;font-weight:750;text-wrap:balance}
+  .identity-intro p {font-size:12px;line-height:1.55;margin-top:4px}
+  .identity-intro::before {width:190px;height:190px;bottom:-105px;inset-inline-end:-60px;border-width:22px}
+  .identity-intro::after {width:164px;height:164px;bottom:-77px;inset-inline-end:-63px}
+  .identity-search {margin:-20px 0 0;padding:14px;gap:9px;border-radius:14px;box-shadow:0 3px 10px #12372a0d}
+  .identity-search h2 {font-size:16px;gap:8px}
+  .identity-form-icon {width:29px;height:29px;border-radius:8px}
+  .identity-form-icon svg {width:16px;height:16px}
+  .identity-search-fields {gap:8px;grid-template-columns:minmax(82px,.68fr) minmax(0,1.5fr)}
+  .identity-search label {gap:3px;font-size:12px}
+  .identity-search :is(input,select) {height:44px!important;font-size:16px!important}
+  .identity-primary {min-height:46px;font-size:14px}
+  .identity-years {gap:7px}
+  .identity-years h2,.identity-home-services h2 {font-size:15px;line-height:1.45}
+  #years .identity-year-list {gap:8px}
+  #years .identity-year-list>a.identity-year-row {min-height:66px;padding:10px!important;border-radius:12px!important;gap:8px!important}
+  #years .identity-year-list>a.identity-year-row strong {font-size:22px}
+  #years .identity-year-list>a.identity-year-row small {margin-top:3px;font-size:11px}
+  .identity-year-icon {width:29px;height:29px}
+  .identity-year-icon svg {width:17px;height:17px}
+  .identity-home>[data-quran-verse="home"] aside {padding:8px 10px!important}
+  .identity-home>[data-quran-verse="home"] aside p {font-size:11px!important}
+  .identity-home-services {gap:7px}
+  .identity-service-list a {min-height:50px;padding:9px;font-size:12px}
+  .identity-service-list a>svg:last-child {display:none}
+  .app-background .compact-page-heading {padding:12px!important;gap:10px!important;border-radius:12px!important}
+  .app-background .compact-page-heading>span:first-child {width:36px!important;height:36px!important}
+  .app-background .compact-page-heading h1 {font-size:19px!important;line-height:1.45}
+  .app-background .compact-heading-description {font-size:12px!important;line-height:1.6!important}
+  .app-background .search-card {padding:14px!important;gap:9px!important}
+  .app-background .identity-exam-list .exam-card {min-height:67px!important;padding:10px!important}
+  .app-background .identity-exam-list .exam-card small {font-size:11px!important;font-weight:400!important}
+  .app-background .analytics-reference-shell {gap:11px!important}
+  .app-background .analytics-ranking-button {padding:9px!important;min-height:58px!important}
+  .app-background .analytics-ranking-button>span:first-child {width:27px!important;height:27px!important;border-radius:8px!important}
+  .app-background .official-result-header {padding:10px!important}
+  .app-background .official-result-header .brand-logo-frame {width:38px!important;height:38px!important}
+  .app-background .official-result-header h1 {font-size:20px!important}
+  .app-background .official-result-header p:first-child {display:none}
+  .app-background .premium-footer {padding:12px!important;border-radius:12px!important}
+  .app-background .footer-actions-compact {gap:7px!important}
+  .app-background .footer-action-card {padding:8px!important;min-height:48px!important;gap:7px!important}
+  .app-background .footer-action-card small,.app-background .footer-action-arrow {display:none!important}
+  .app-background .footer-action-card strong {font-size:12px!important;line-height:1.55!important}
+  .app-background .footer-action-icon {width:28px!important;height:28px!important}
+  .orientation-hub-shell {gap:11px!important;padding-block:12px!important}
+  .orientation-intro {padding:15px!important;border-radius:14px!important}
+  .orientation-intro h1 {font-size:22px!important}
+  .orientation-intro p {font-size:12px!important;line-height:1.65}
+  .orientation-main-actions {gap:7px!important;margin-top:10px!important}
+  .orientation-main-actions a {padding:8px 9px!important;font-size:13px!important;gap:6px!important;border-radius:10px!important;line-height:1.45}
+  .orientation-main-actions a>span:first-child {width:28px!important;height:28px!important;border-radius:7px!important}
+  .orientation-main-actions a>svg:last-child {display:none}
+  .orientation-search {padding:12px!important;border-radius:12px!important}
+  .orientation-search h2 {font-size:17px!important}
+  .orientation-search>div:last-child {margin-top:9px!important}
+  .orientation-search input {min-height:44px;height:44px;border-radius:9px!important}
+  .orientation-institution-list {gap:7px!important}
+  .orientation-institution-row {padding:10px!important;border-radius:12px!important}
+  .identity-filter-card {padding:12px!important;border-radius:12px!important}
+  .identity-filter-card h2 {font-size:17px!important;margin:0!important}
+  .identity-library-header {padding-top:12px!important;padding-bottom:0!important}
+  .identity-library-tabs {margin-top:8px!important;padding:4px!important;gap:4px!important;border-radius:10px!important}
+  .identity-library-tabs button {border-radius:8px!important;font-size:13px!important}
+  .identity-library-tabs button>span {font-size:13px!important}
+  .mauri-unified-route .lessons-route section.app-shell.identity-lesson-content {padding:12px 0!important}
+  .identity-lesson-heading {padding-bottom:0!important}
+  .identity-lesson-heading p {font-size:12px!important}
+  .identity-stage-list {margin-top:9px!important;gap:8px!important}
+  .identity-stage-list button {padding:11px!important;border-radius:12px!important;min-height:69px!important}
+  .identity-stage-list button strong {font-size:15px!important}
+  .identity-stage-list button>span:nth-child(3) {display:none}
+  .identity-stage-list button>span:nth-child(4) {margin-top:2px!important;font-weight:500!important;color:var(--identity-muted)!important}
+  .mauri-unified-route .calculator-heading {padding:12px!important;gap:9px!important;border-radius:12px!important;box-shadow:none!important}
+  .mauri-unified-route .calculator-heading h1 {font-size:21px!important;margin:0!important}
+  .mauri-unified-route .calculator-heading div>span {font-size:12px!important;line-height:1.6!important}
+  .mauri-unified-route .calculator-heading-icon {width:38px!important;height:38px!important}
+  .mauri-unified-route .calculator-track-tabs {gap:6px!important;margin-block:10px!important}
+  .mauri-unified-route .calculator-track-tabs button {padding:8px 5px!important;min-height:44px!important;box-shadow:none!important;border-radius:9px!important}
+  .mauri-unified-route .calculator-card {padding:12px!important;border-radius:12px!important;box-shadow:none!important}
+  .mauri-unified-route .calculator-card-title {margin-bottom:8px!important;gap:8px!important}
+  .mauri-unified-route .calculator-card-title h2 {font-size:17px!important}
+  .mauri-unified-route .calculator-subject-row {padding:5px 7px!important;min-height:49px!important;gap:6px!important;border-radius:9px!important;box-shadow:none!important}
+  .mauri-unified-route .calculator-subject-name {font-size:13px!important;line-height:1.5}
+  .mauri-unified-route .calculator-score-field input {font-size:16px!important;min-height:44px!important}
+  .mauri-unified-route .calculator-progress {margin-block:9px!important;padding:9px!important;font-size:12px!important}
+  .mauri-unified-route .calculator-actions {display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7px!important}
+  .mauri-unified-route .calculator-actions>button {padding:8px 5px!important;font-size:13px!important;min-width:0}
+  .identity-nav-track {min-height:58px;padding:4px 0;gap:2px}
+  .identity-bottom-nav .identity-nav-track button {min-height:50px;font-size:10px}
+}
+@media(max-width:360px) {
+  .app-shell {width:calc(100% - 22px)!important}
+  .identity-header strong {font-size:14px}
+  .identity-header .app-header-subtitle {display:none}
+  .identity-header :is(.icon-button,.lang-button) {min-width:42px;min-height:44px;padding-inline:6px}
+  .identity-header nav>div:first-child .brand-logo-frame {height:31px!important;width:31px!important}
+  .identity-header nav>div:first-child>button {width:31px;min-height:44px}
+  .identity-service-list a {font-size:11px}
+  .identity-search {padding:12px}
+  .identity-search-fields {grid-template-columns:minmax(74px,.7fr) minmax(0,1.4fr)}
+  .orientation-main-actions a {font-size:12px!important}
+}
+@media(max-width:767px) {
+  .app-background .result-page-shell {gap:9px!important}
+  .app-background .result-modal {padding:12px!important}
+  .app-background .student-name-panel {margin:0!important;padding:7px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .app-background .result-student-name {font-size:clamp(19px,5.8vw,24px)!important;line-height:1.5!important;margin-top:3px!important}
+  .app-background .result-score {font-size:30px!important;padding:3px 12px!important;margin-top:5px!important}
+  .app-background .student-name-panel>div:last-child {margin-top:7px!important;gap:5px!important}
+  .app-background .student-name-panel>div:last-child>div {padding:7px 10px!important;border-radius:10px!important}
+  .app-background .student-name-panel>div:last-child>p {padding:5px 10px!important;border-radius:9px!important;font-size:12px!important}
+  .app-background .result-details-grid {gap:7px!important}
+  .app-background .result-page-shell>[data-quran-verse="result"] aside {padding:8px 10px!important}
+}
+@media(max-width:767px) {
+  .mauri-unified-route [data-integrated-content] .calculator-subject-row {
+    border:0!important;border-bottom:1px solid var(--identity-border)!important;
+    border-radius:0!important;background:transparent!important;box-shadow:none!important;
+    min-height:48px!important;padding:3px 2px!important;
+  }
+  .mauri-unified-route .calculator-subjects {gap:2px!important}
+  .mauri-unified-route .calculator-score-field {min-height:44px!important;border-radius:8px!important;box-shadow:none!important}
+  .mauri-unified-route .calculator-score-field input {height:44px!important;padding:0!important}
+  .mauri-unified-route .calculator-table-head {padding-block:4px!important}
+  .mauri-unified-route .calculator-card-title {margin-bottom:3px!important}
+}

@@ -30,11 +30,7 @@ export default function SearchPanel(props) {
         className="search-card animate-slide-up"
         aria-busy={loading}
       >
-        <div className="col-span-full grid gap-2 px-1 md:flex md:items-center md:justify-between">
-          <span className="text-xs font-black text-mauri-green dark:text-mauri-gold">
-            {examTitle}
-          </span>
-        </div>
+        <span className="sr-only">{examTitle}</span>
 
         <div className="relative min-w-0 flex-1">
           <label className="relative block">

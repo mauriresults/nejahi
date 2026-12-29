@@ -82,7 +82,7 @@ function MetricButton({ label, value, onClick, lang }) {
     <button type="button" className="analytics-metric-button" onClick={onClick}>
       <span className="block text-[11px] font-black text-[#2e7655] dark:text-emerald-300">{label}</span>
       <strong className="mt-3 block text-[1.7rem] font-black tabular-nums text-[#135d3c] dark:text-white md:text-3xl">{value}</strong>
-      <span className="mt-2 block text-[9px] font-bold text-slate-400">{lang === "fr" ? "Voir le détail" : "اضغط للتفاصيل"}</span>
+      <span className="sr-only">{lang === "fr" ? "Voir le détail" : "اضغط للتفاصيل"}</span>
     </button>
   );
 }
@@ -288,7 +288,7 @@ export default function AnalyticsPage(props) {
 
       {selectedExam ? (
         <>
-          <section className="grid grid-cols-2 gap-2.5 md:grid-cols-4" aria-label="ملخص الإحصائيات">
+          <section className="identity-metric-grid grid grid-cols-2 gap-2.5 md:grid-cols-4" aria-label={lang === "fr" ? "Résumé des statistiques" : "ملخص الإحصائيات"}>
             <MetricButton lang={lang} label={stats.isConcours ? text.participants : (lang === "fr" ? "Candidats" : "المترشحون")} value={formatNumber(safeTotal, 0, lang)} onClick={scrollToDetails} />
             <MetricButton lang={lang} label={stats.isConcours ? text.averageScore : text.passedCount} value={stats.isConcours ? formatNumber(safeAverage, 2, lang) : formatNumber(safePassed, 0, lang)} onClick={scrollToDetails} />
             <MetricButton lang={lang} label={lang === "fr" ? "Taux de réussite" : "نسبة النجاح"} value={`${formatNumber(successPercent, 1, lang)}%`} onClick={scrollToDetails} />
@@ -297,19 +297,10 @@ export default function AnalyticsPage(props) {
 
           <ModeButtons modes={analyticsOptions} selectedMode={analyticsMode} onSelect={onSelectAnalyticsMode} />
 
-          <DonutOverview
-            rows={sortedRows}
-            percent={successPercent}
-            isConcours={stats.isConcours}
-            onSelect={openTopCandidates}
-            canOpen={canOpenTopCandidates}
-            title={tableTitle}
-          />
-
           <section id="analytics-details" className="analytics-reference-card scroll-mt-24 grid gap-3 rounded-[24px] p-3 md:p-5">
             <header className="flex items-center justify-between gap-3 px-1 py-1">
               <div>
-                <span className="text-[10px] font-black text-[#2e7655] dark:text-emerald-300">مرتبة حسب أعلى نسبة نجاح</span>
+                <span className="sr-only">{lang === "fr" ? "Classement décroissant" : "الترتيب تنازليًا"}</span>
                 <h2 className="mt-1 text-base font-black text-slate-950 dark:text-white">{tableTitle}</h2>
               </div>
               <span className="rounded-full bg-[#eef8f2] px-3 py-1.5 text-[10px] font-black text-[#176f49] dark:bg-emerald-300/10 dark:text-emerald-300">{sortedRows.length.toLocaleString("ar-MR")}</span>
@@ -323,13 +314,17 @@ export default function AnalyticsPage(props) {
 
             {StatsTable && (
               <details className="rounded-[17px] border border-slate-100 bg-slate-50/60 dark:border-white/10 dark:bg-white/[.03]">
-                <summary className="cursor-pointer list-none px-4 py-3 text-sm font-black text-[#176f49] dark:text-emerald-300">عرض الجدول التفصيلي</summary>
+                <summary className="cursor-pointer px-4 py-3 text-sm font-black text-[#176f49] dark:text-emerald-300">{lang === "fr" ? "Tableau détaillé" : "عرض الجدول التفصيلي"}</summary>
                 <div className="border-t border-slate-100 p-2 dark:border-white/10">
                   <StatsTable icon={tableIcon} isConcours={stats.isConcours} loading={loading} rows={sortedRows} text={text} title={tableTitle} />
                 </div>
               </details>
             )}
           </section>
+          <details className="identity-disclosure identity-chart-disclosure">
+            <summary><span><strong>{lang === "fr" ? "Graphique" : "الرسم البياني"}</strong></span><span className="identity-chevron" aria-hidden="true">⌄</span></summary>
+            <DonutOverview rows={sortedRows} percent={successPercent} isConcours={stats.isConcours} onSelect={openTopCandidates} canOpen={canOpenTopCandidates} title={tableTitle}/>
+          </details>
         </>
       ) : EmptyChoice ? <EmptyChoice text={text} /> : null}
 

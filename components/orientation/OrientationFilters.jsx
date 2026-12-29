@@ -35,12 +35,10 @@ export default function OrientationFilters({
 }) {
   if (!submitted) {
     return (
-      <section className="w-full min-w-0 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-white/[.055]">
+      <section className="identity-filter-card w-full min-w-0 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-soft dark:border-white/10 dark:bg-white/[.055]">
         <div className="mb-4">
           <h2 className="text-xl font-black text-slate-950 dark:text-white">أدخل بياناتك</h2>
-          <p className="mt-1 text-sm font-bold text-slate-500 dark:text-slate-300">
-            نحتاج الشعبة والمعدل فقط لعرض الكليات والتخصصات المناسبة لك.
-          </p>
+
         </div>
 
         <form className="grid min-w-0 grid-cols-2 gap-3" onSubmit={onSubmit}>

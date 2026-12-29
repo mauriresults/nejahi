@@ -253,9 +253,9 @@ export default function OrientationExplorer() {
             <GraduationCap className="h-5 w-5" />
           </span>
           <div className="relative min-w-0">
-            <h1 className="text-xl font-black leading-7 md:text-2xl">اعرف الكليات والتخصصات المناسبة لك</h1>
+            <h1 className="text-xl font-black leading-7 md:text-2xl">التخصصات حسب معدلك</h1>
             <p className="mt-1 text-sm font-bold leading-6 text-slate-500 dark:text-slate-300">
-              أدخل الشعبة والمعدل، ثم اختر كلية لتظهر تخصصاتها المناسبة مرتبة حسب فرصة القبول.
+              اختر الشعبة والمعدل لعرض فرص التوجيه.
             </p>
           </div>
         </section>

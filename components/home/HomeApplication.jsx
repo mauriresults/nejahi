@@ -5,6 +5,7 @@ import { rememberRows } from "../layout/PublicDataFetchBridge";
 
 import LogoMark, { isLegacyBrand } from "../common/LogoMark";
 import PremiumHomeView from "./PremiumHomeView";
+import VerseCard from "../common/VerseCard";
 import DecisionStrip from "../results/DecisionStrip";
 import AnalyticsPage from "../analytics/AnalyticsPage";
 import SearchPanel from "../search/SearchPanel";
@@ -1672,14 +1673,10 @@ export default function HomePage() {
     searchRequestRef.current?.abort();
     setLoading(false);
     if (view === "search") {
-      if (selectedExamId) {
-        setActiveView("exam");
-        writeHashRoute(selectedExamId, { view: "exam", examId: selectedExamId, yearId: selectedYearId });
-      } else {
-        setActiveView("year");
-        writeHashRoute(selectedYearId, { view: "year", yearId: selectedYearId });
-      }
-      window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
+      setActiveView("home");
+      setResultPageOpen(false);
+      writeHashRoute("quick-search", { view: "home" });
+      window.setTimeout(() => document.getElementById("quick-search")?.scrollIntoView({ block: "start" }), 0);
       return;
     }
     if (view === "exam" && !selectedExamId) {
@@ -2411,12 +2408,12 @@ function EmptyChoice({ text }) {
 
 function PageHero({ description, eyebrow, icon, title }) {
   return (
-    <section className="page-hero animate-slide-up">
+    <section className="page-hero compact-page-heading animate-slide-up">
       <span className="grid h-12 w-12 place-items-center rounded-[18px] bg-mauri-green/10 text-mauri-green dark:bg-emerald-300/10 dark:text-emerald-300">{icon}</span>
       <div>
-        <p className="text-xs font-black text-mauri-green dark:text-mauri-gold">{eyebrow}</p>
+        {eyebrow && <p className="compact-heading-eyebrow text-xs font-black text-mauri-green dark:text-mauri-gold">{eyebrow}</p>}
         <h1 className="text-2xl font-black tracking-tight text-slate-950 dark:text-white md:text-4xl">{title}</h1>
-        {description && <p className="mt-1 text-sm font-bold leading-6 text-slate-600 dark:text-slate-300">{description}</p>}
+        {description && <p className="compact-heading-description mt-1 text-sm font-bold leading-6 text-slate-600 dark:text-slate-300">{description}</p>}
       </div>
     </section>
   );
@@ -2618,7 +2615,7 @@ function ResultCard({ onOpenRanking, resultBanner, student, onShare, text = UI_T
     <article className={`result-modal result-${tone} result-reveal`}>
       <div className="result-modal-header">
         <div className="min-w-0 flex-1">
-          <p className="result-eyebrow">{text.resultCard}</p>
+          <p className="result-eyebrow sr-only">{text.resultCard}</p>
           <div className="student-name-panel">
             <span className="text-[11px] font-black text-slate-500 dark:text-slate-400">{text.studentName}</span>
             <h2 className="result-student-name">{student.name}</h2>
@@ -2669,6 +2666,7 @@ function ResultExperience({ content, onOpenRanking, onShare, resultBanner, stude
           </div>
         </header>
         <ResultCard onOpenRanking={onOpenRanking} resultBanner={resultBanner} student={student} onShare={onShare} text={text} verificationCode={verificationCode} />
+        <VerseCard scope="result" />
       </div>
     </section>
   );

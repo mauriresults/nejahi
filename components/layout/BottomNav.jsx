@@ -8,7 +8,7 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
   const [moreOpen, setMoreOpen] = useState(false);
   const primary = [
     { key:"home", label:fr?"Accueil":"الرئيسية", icon:<HomeIcon/>, href:"/", view:"home" },
-    { key:"search", label:fr?"Recherche":"البحث", icon:<SearchIcon/>, href:"/#year-2026", view:"search" },
+    { key:"search", label:fr?"Recherche":"البحث", icon:<SearchIcon/>, href:"/#quick-search", view:"search" },
     { key:"orientation", label:fr?"Orientation":"التوجيه", icon:<Compass/>, href:"/orientation" },
     { key:"analytics", label:fr?"Stats":"الإحصائيات", icon:<ChartIcon/>, href:"/#analytics", view:"analytics" },
     { key:"more", label:fr?"Plus":"المزيد", icon:<MoreHorizontal/> },

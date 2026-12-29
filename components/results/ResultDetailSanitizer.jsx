@@ -59,6 +59,9 @@ function addHomepageVerse() {
   }
 
   if (existing) return;
+  const home = document.querySelector(".identity-home");
+  // Home renders the verse itself. Only keep the legacy fallback for older layouts.
+  if (home) return;
   const header = document.querySelector("main.app-background > header");
   if (!header) return;
   header.insertAdjacentElement("afterend", createVerseCard("home"));
@@ -74,7 +77,7 @@ function addResultVerse() {
     return;
   }
   if (existing) return;
-  resultCard.insertAdjacentElement("beforebegin", createVerseCard("result"));
+  resultCard.insertAdjacentElement("afterend", createVerseCard("result"));
 }
 
 function sanitizeResultDetails() {

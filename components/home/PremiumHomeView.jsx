@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PremiumHero from "../hero/Hero";
 import BackToTopButton from "../ui/BackToTopButton";
 import PremiumSiteBanner from "./PremiumSiteBanner";
 import YearChoiceCards from "./YearChoiceCards";
 import { sanitizeCandidateNumber } from "../search/searchUtils";
-import { Search, ArrowLeft, ArrowRight } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, ChevronLeft, ChevronRight } from "lucide-react";
+import VerseCard from "../common/VerseCard";
 
 export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
   const fr = lang === "fr";
@@ -18,11 +19,14 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
   const exams = available.filter(exam => String(exam.year || exam.id.match(/20\d{2}/)?.[0] || "2025") === chosenYear);
   const selected = exams.find(exam => exam.id === examId);
   const needsCenter = selected?.searchMode === "concours" || selected?.source === "concours";
+  useEffect(() => {
+    if (window.location.hash === "#quick-search") document.getElementById("quick-search")?.scrollIntoView({ block: "start" });
+  }, []);
   return (
     <section className="app-shell identity-home">
-      <PremiumHero title={text.heroTitle} description={text.heroDesc} lang={lang}/>
-      <form id="quick-search" className="identity-search" onSubmit={event => { event.preventDefault(); if (selected && (needsCenter || /^\d{1,20}$/.test(number))) onSearch?.(selected, needsCenter ? "" : number); }}>
-        <h2><span className="identity-form-icon"><Search aria-hidden="true"/></span>{fr ? "Rechercher un résultat" : "ابحث عن نتيجتك"}</h2>
+      <PremiumHero title={text.heroTitle} description={fr ? "Résultats des concours par numéro de candidat." : "ابحث عن نتيجتك برقم المترشح."} lang={lang}/>
+      <form id="quick-search" className="identity-search" aria-label={fr ? "Recherche de résultats" : "البحث عن النتائج"} onSubmit={event => { event.preventDefault(); if (selected && (needsCenter || /^\d{1,20}$/.test(number))) onSearch?.(selected, needsCenter ? "" : number); }}>
+        <h2><span className="identity-form-icon"><Search aria-hidden="true"/></span>{fr ? "Rechercher un résultat" : "البحث عن النتيجة"}</h2>
         <div className="identity-search-fields">
           <label>{fr ? "Année" : "السنة"}<select value={chosenYear} disabled={!years.length} onChange={event => { setYear(event.target.value); setExamId(""); }} required><option value="" disabled>{fr ? "Année" : "السنة"}</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select></label>
           <label>{fr ? "Concours" : "المسابقة"}<select value={selected?.id || ""} disabled={!exams.length} onChange={event => setExamId(event.target.value)} required><option value="" disabled>{fr ? "Choisir le concours" : "اختر المسابقة"}</option>{exams.map(exam => <option key={exam.id} value={exam.id}>{exam.title?.[lang] || exam.title?.ar || exam.id}</option>)}</select></label>
@@ -36,6 +40,14 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
         <h2>{fr ? "Résultats par année" : "النتائج حسب السنة"}</h2>
         <YearChoiceCards lang={lang} onSelectYear={onSelectYear} yearCards={yearCards}/>
       </section>
+      <section className="identity-home-services">
+        <h2>{fr ? "Services étudiants" : "خدمات الطالب"}</h2>
+        <div className="identity-service-list">
+          <a href="/lessons"><BookOpen aria-hidden="true"/><span>{fr ? "Cours et examens" : "الدروس والامتحانات"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
+          <a href="/calculator"><Calculator aria-hidden="true"/><span>{fr ? "Calculer la moyenne" : "حاسبة المعدل"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
+        </div>
+      </section>
+      <VerseCard />
       <PremiumSiteBanner asset={homepageBanner}/>
       <BackToTopButton/>
     </section>

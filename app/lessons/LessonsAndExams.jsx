@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { BookOpen, ClipboardCheck, Home, LibraryBig } from "lucide-react";
+import { BookOpen, ClipboardCheck, LibraryBig } from "lucide-react";
 import { useEffect, useState } from "react";
 import ExamLibrary from "../../components/documents/ExamLibrary";
 import ExternalResourceCollections from "../../components/documents/ExternalResourceCollections";
@@ -78,31 +77,21 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
         <div className="absolute -bottom-48 -left-48 h-[480px] w-[480px] rounded-full bg-amber-400/5 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-3 pt-5 sm:px-6 lg:px-8">
-        <nav className="flex items-center justify-between gap-3" aria-label={lang === "ar" ? "التنقل" : "Navigation"}>
-          <Link className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-700 shadow-sm transition hover:border-mauri-green/40 hover:text-mauri-green dark:border-white/10 dark:bg-white/5 dark:text-slate-200" href="/">
-            <Home className="h-4 w-4" aria-hidden="true" />
-            {text.home}
-          </Link>
-          <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-black text-emerald-700 dark:text-emerald-300">MauriResults</span>
-        </nav>
+      <div className="app-shell identity-library-header relative mx-auto w-full max-w-7xl pb-2 pt-4">
 
-        <header className={`relative mt-5 overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-gradient-to-bl from-[#0a3d2a] via-[#0b2c20] to-[#07150f] text-white shadow-[0_28px_70px_rgba(5,46,32,.25)] ${tab !== "lessons" ? "px-5 py-5 sm:px-8 sm:py-6" : "px-5 py-8 sm:px-8 sm:py-11 lg:px-12"}`}>
+
+        <header className="identity-library-title">
           <div className="hidden absolute inset-0 opacity-20" aria-hidden="true">
             <div className="absolute -left-16 top-0 h-56 w-56 rounded-full border-[40px] border-emerald-300/20" />
             <div className="absolute bottom-0 right-1/3 h-40 w-40 rounded-full bg-amber-300/20 blur-3xl" />
           </div>
           <div className="relative max-w-4xl">
-            {tab === "lessons" && <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-black text-emerald-100">
-              <LibraryBig className="h-4 w-4" aria-hidden="true" />
-              MauriResults
-            </div>}
-            <h1 className={tab !== "lessons" ? "text-xl font-black leading-tight sm:text-2xl" : "mt-5 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl"}>{tab === "lessons" ? text.title : text[tab === "exams" ? "exams" : "resources"]}</h1>
-            {tab === "lessons" && <p className="mt-4 max-w-3xl text-sm font-semibold leading-7 text-emerald-50/80 sm:text-base">{text.description}</p>}
+
+            <h1>{text.title}</h1>
           </div>
         </header>
 
-        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-white/10 dark:bg-white/5">
+        <div className="identity-library-tabs mt-3 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-white/5">
           <button className={`rounded-xl px-2 py-3 text-start transition ${tab === "lessons" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} onClick={() => selectTab("lessons")} type="button" aria-pressed={tab === "lessons"}>
             <span className="flex items-center gap-2 text-sm font-black sm:text-base"><BookOpen className="hidden h-5 w-5 sm:block" aria-hidden="true" />{text.lessons}</span>
             <span className="mt-1 hidden text-xs font-semibold opacity-80 sm:block">{text.lessonsDesc}</span>
@@ -118,13 +107,6 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
         </div>
       </div>
 
-      {tab === "lessons" && <p role="status" className="relative mx-auto w-full max-w-7xl px-4 pt-3 text-sm font-semibold leading-7 text-slate-700 dark:text-slate-200 sm:px-6">
-        {tab === "lessons"
-          ? lang === "fr" ? "Choisissez votre niveau, puis une matière pour ouvrir les ressources." : "اختر المرحلة الدراسية ثم المادة لعرض الدروس والكتب المتاحة."
-          : tab === "resources"
-            ? lang === "fr" ? "Choisissez votre niveau, la matière et l’année pour ouvrir les fichiers." : "اختر مستواك الدراسي ثم المادة والسنة للوصول مباشرة إلى الملفات."
-            : lang === "fr" ? "Choisissez l’examen et l’année pour consulter les sujets et corrigés disponibles." : "اختر المسابقة والسنة لعرض المواضيع والتصحيحات المتاحة."}
-      </p>}
       {tab === "lessons" ? (
         <LessonsExplorer />
       ) : tab === "resources" ? (

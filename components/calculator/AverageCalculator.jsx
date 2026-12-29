@@ -142,9 +142,8 @@ export default function AverageCalculator() {
         <header className="calculator-heading">
           <span className="calculator-heading-icon"><CalculatorIcon /></span>
           <div>
-            <p>MauriResults</p>
             <h1>حاسبة المعدل</h1>
-            <span>أدخل درجاتك من 20 وسنحسب المعدل والقرار حسب معاملات الشعبة.</span>
+            <span>أدخل درجات المواد من 20.</span>
           </div>
         </header>
 
@@ -154,10 +153,11 @@ export default function AverageCalculator() {
               key={key}
               type="button"
               className={track === key ? "is-active" : ""}
+              aria-pressed={track === key}
               onClick={() => changeTrack(key)}
             >
               <strong>{item.short}</strong>
-              <small>{key === "BREVET" ? "" : key}</small>
+              {key !== "BREVET" && <small>{key}</small>}
             </button>
           ))}
         </nav>
@@ -165,7 +165,6 @@ export default function AverageCalculator() {
         <section className="calculator-card">
           <div className="calculator-card-title">
             <div>
-              <span>الشعبة المختارة</span>
               <h2>{selected.label}</h2>
             </div>
             <strong>{selected.subjects.reduce((sum, [, coefficient]) => sum + coefficient, 0)} معامل</strong>
@@ -216,7 +215,7 @@ export default function AverageCalculator() {
             {calculation.filled < calculation.expected && <small>يمكنك حساب معدل مؤقت؛ القرار النهائي التقديري يظهر بعد إدخال جميع المواد.</small>}
           </div>
           <div className="calculator-actions">
-          <button className="calculator-submit" type="button" onClick={() => setShowResult(true)} disabled={!calculation.filled}>
+          <button className="calculator-submit" type="button" onClick={() => { setShowResult(true); window.setTimeout(() => document.getElementById("calculated-average")?.scrollIntoView({ block: "nearest" }), 0); }} disabled={!calculation.filled}>
             <CalculatorIcon />
             احسب المعدل
           </button>
@@ -225,7 +224,7 @@ export default function AverageCalculator() {
           </div>
 
           {showResult && (
-            <section className={`calculator-result ${calculation.filled < calculation.expected ? "warning" : decision.tone}`} aria-live="polite">
+            <section id="calculated-average" className={`calculator-result ${calculation.filled < calculation.expected ? "warning" : decision.tone}`} aria-live="polite">
               <span>المعدل</span>
               <strong>{calculation.average.toFixed(2)}</strong>
               <div className="calculator-decision-label">{calculation.filled < calculation.expected ? "معدل مؤقت للمواد المدخلة فقط — أكمل الدرجات لعرض القرار التقديري" : decision.label}</div>
