@@ -16,6 +16,7 @@ import "./vibrant-palette.css";
 import "./vibrant-home.css";
 import "./final-ui-fixes.css";
 import "./unified-sections.css";
+import "./identity-v2.css";
 import AppRuntimeShell from "../components/layout/AppRuntimeShell";
 import UiEnhancements from "../components/ui/UiEnhancements";
 
@@ -68,6 +69,7 @@ export const metadata = {
   creator: "Ahmed abdellahi mady",
   publisher: "MauriResults",
   manifest: "/manifest.webmanifest",
+  icons: { icon: "/brand-v2.svg", apple: "/brand-v2.svg" },
   alternates: {
     canonical: siteUrl,
   },
@@ -119,7 +121,7 @@ export const viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#177245",
+  themeColor: "#006B4F",
 };
 
 const themeInitializer = `(function(){try{var key="mauriresults-theme";var saved=localStorage.getItem(key);var theme=saved==="light"||saved==="dark"?saved:"light";if(!saved)localStorage.setItem(key,theme);var root=document.documentElement;root.dataset.theme=theme;root.classList.toggle("dark",theme==="dark");root.style.colorScheme=theme;}catch(error){var root=document.documentElement;root.dataset.theme="light";root.classList.remove("dark");root.style.colorScheme="light";}})();`;
@@ -136,7 +138,7 @@ export default function RootLayout({ children }) {
         url: siteUrl,
         logo: {
           "@type": "ImageObject",
-          url: `${siteUrl}/brand-logo.svg`,
+          url: `${siteUrl}/brand-v2.svg`,
         },
       },
       {

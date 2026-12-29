@@ -9,8 +9,8 @@ function safeNumber(value) {
   return Number.isFinite(number) ? number : 0;
 }
 
-function formatNumber(value, digits = 0) {
-  return safeNumber(value).toLocaleString("ar-MR", {
+function formatNumber(value, digits = 0, lang = "ar") {
+  return safeNumber(value).toLocaleString(lang === "fr" ? "fr-FR" : "ar-MR", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
@@ -77,12 +77,12 @@ function buildDonutGradient(rows, isConcours) {
   return `conic-gradient(${stops.join(",")})`;
 }
 
-function MetricButton({ label, value, onClick }) {
+function MetricButton({ label, value, onClick, lang }) {
   return (
     <button type="button" className="analytics-metric-button" onClick={onClick}>
       <span className="block text-[11px] font-black text-[#2e7655] dark:text-emerald-300">{label}</span>
       <strong className="mt-3 block text-[1.7rem] font-black tabular-nums text-[#135d3c] dark:text-white md:text-3xl">{value}</strong>
-      <span className="mt-2 block text-[9px] font-bold text-slate-400">اضغط للتفاصيل</span>
+      <span className="mt-2 block text-[9px] font-bold text-slate-400">{lang === "fr" ? "Voir le détail" : "اضغط للتفاصيل"}</span>
     </button>
   );
 }
@@ -283,21 +283,16 @@ export default function AnalyticsPage(props) {
 
   return (
     <section className="analytics-reference-shell app-shell grid gap-4 py-3 md:gap-6 md:py-8">
-      {PageHero && <PageHero eyebrow={text.analytics} title="إحصائيات النتائج" icon={chartIcon} />}
+      {PageHero && <PageHero title={lang === "fr" ? "Statistiques des résultats" : "إحصائيات النتائج"} icon={chartIcon} />}
       {ExamSelector && <ExamSelector examCards={cleanedExamCards} lang={lang} onSelectExam={onSelectExam} selectedExamId={selectedExamId} text={text} />}
 
       {selectedExam ? (
         <>
-          <section className="analytics-reference-card rounded-[24px] px-4 py-3">
-            <span className="text-[10px] font-black text-[#2e7655] dark:text-emerald-300">المسابقة المختارة</span>
-            <h1 className="mt-1 text-xl font-black text-slate-950 dark:text-white">{examTitle}</h1>
-          </section>
-
           <section className="grid grid-cols-2 gap-2.5 md:grid-cols-4" aria-label="ملخص الإحصائيات">
-            <MetricButton label={stats.isConcours ? text.participants : "المترشحون"} value={formatNumber(safeTotal)} onClick={scrollToDetails} />
-            <MetricButton label={stats.isConcours ? text.averageScore : text.passedCount} value={stats.isConcours ? formatNumber(safeAverage, 2) : formatNumber(safePassed)} onClick={scrollToDetails} />
-            <MetricButton label="نسبة النجاح" value={`${successPercent.toFixed(1)}%`} onClick={scrollToDetails} />
-            <MetricButton label={stats.isConcours ? text.highestScore : text.highestAverage} value={formatNumber(safeHighest, 2)} onClick={scrollToDetails} />
+            <MetricButton lang={lang} label={stats.isConcours ? text.participants : (lang === "fr" ? "Candidats" : "المترشحون")} value={formatNumber(safeTotal, 0, lang)} onClick={scrollToDetails} />
+            <MetricButton lang={lang} label={stats.isConcours ? text.averageScore : text.passedCount} value={stats.isConcours ? formatNumber(safeAverage, 2, lang) : formatNumber(safePassed, 0, lang)} onClick={scrollToDetails} />
+            <MetricButton lang={lang} label={lang === "fr" ? "Taux de réussite" : "نسبة النجاح"} value={`${formatNumber(successPercent, 1, lang)}%`} onClick={scrollToDetails} />
+            <MetricButton lang={lang} label={stats.isConcours ? text.highestScore : text.highestAverage} value={formatNumber(safeHighest, 2, lang)} onClick={scrollToDetails} />
           </section>
 
           <ModeButtons modes={analyticsOptions} selectedMode={analyticsMode} onSelect={onSelectAnalyticsMode} />

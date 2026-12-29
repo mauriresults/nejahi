@@ -34,16 +34,13 @@ export default function SearchPanel(props) {
           <span className="text-xs font-black text-mauri-green dark:text-mauri-gold">
             {examTitle}
           </span>
-          <span className="w-fit rounded-full border border-mauri-green/15 bg-mauri-green/10 px-3 py-1.5 text-[11px] font-black text-mauri-green dark:border-emerald-300/20 dark:bg-emerald-300/10 dark:text-emerald-300">
-            {isFrench ? "Recherche rapide par numéro" : "بحث سريع برقم المترشح"}
-          </span>
         </div>
 
         <div className="relative min-w-0 flex-1">
           <label className="relative block">
             <span className="mb-2 block text-sm font-bold">{isFrench ? "Numéro du candidat" : "رقم المترشح"}</span>
             <span
-              className="pointer-events-none absolute inset-y-0 right-4 grid place-items-center text-mauri-green dark:text-mauri-gold"
+              className="pointer-events-none absolute bottom-0 end-4 grid h-12 place-items-center text-mauri-green dark:text-mauri-gold"
               aria-hidden="true"
             >
               <SearchIcon />

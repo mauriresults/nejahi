@@ -9,8 +9,8 @@
   "scope": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "background_color": "#F3F6FA",
-  "theme_color": "#007A3D",
+  "background_color": "#F7F9F8",
+  "theme_color": "#006B4F",
   "orientation": "portrait-primary",
   "categories": ["education", "utilities", "productivity"],
   "prefer_related_applications": false,
@@ -20,13 +20,13 @@
   "handle_links": "preferred",
   "icons": [
     {
-      "src": "/brand-logo.svg",
+      "src": "/brand-v2.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/brand-logo.svg",
+      "src": "/brand-v2.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
@@ -38,21 +38,21 @@
       "short_name": "نتائج 2025",
       "description": "فتح مسابقات سنة 2025",
       "url": "/#year-2025",
-      "icons": [{ "src": "/brand-logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
       "name": "حاسبة المعدل",
       "short_name": "الحاسبة",
       "description": "حساب المعدل بسرعة",
       "url": "/calculator",
-      "icons": [{ "src": "/brand-logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
       "name": "الدروس",
       "short_name": "الدروس",
       "description": "فتح الدروس والمراجعة",
       "url": "/lessons",
-      "icons": [{ "src": "/brand-logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
 }
