@@ -1,4 +1,5 @@
 import { limit } from "../../../lib/pressure";
+import { classifyOfficialSubjectResponse, officialNumber as numberValue } from "../../../lib/officialSubjectResponse.mjs";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -31,11 +32,6 @@ function stringValue(value: unknown) {
   return value === null || value === undefined ? "" : String(value).trim();
 }
 
-function numberValue(value: unknown) {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  const parsed = Number(String(value ?? "").replace(",", "."));
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 async function fetchOfficialDetails(number: string) {
   const response = await fetch(
@@ -47,7 +43,7 @@ async function fetchOfficialDetails(number: string) {
         referer: `${DEC_ORIGIN}/list-bac`,
         "user-agent": "MauriResults/3.3 (+https://mauri-results.vercel.app)",
       },
-      next: { revalidate: 300 },
+      cache: "no-store",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     },
   );
@@ -139,7 +135,8 @@ export async function GET(request: NextRequest) {
     const officialCandidate =
       safeObject(officialResponse.data) || directRows[0] || null;
 
-    if (officialResponse.status === 404 || !officialCandidate) {
+    const sourceStatus = classifyOfficialSubjectResponse(officialResponse);
+    if (sourceStatus === "NOT_FOUND") {
       return NextResponse.json(
         {
           ok: false,
@@ -155,12 +152,12 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    if (!officialResponse.ok) {
+    if (sourceStatus || !officialCandidate) {
       return NextResponse.json(
         {
           ok: false,
           code: "DEC_UNAVAILABLE",
-          message: "خدمة الوزارة غير متاحة مؤقتًا. حاول بعد قليل.",
+          message: "مصدر درجات المواد في منصة الوزارة غير متاح حاليًا. هذا لا يعني عدم وجود نتيجة للمترشح.",
         },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
@@ -178,6 +175,13 @@ export async function GET(request: NextRequest) {
           subject.score !== null ||
           subject.notCounted,
       );
+
+    if (!subjects.length) {
+      return NextResponse.json(
+        { ok: false, code: "DETAILS_UNAVAILABLE", message: "لم تُرجع منصة الوزارة كشف درجات المواد." },
+        { status: 502, headers: { "Cache-Control": "private, no-store, max-age=0" } },
+      );
+    }
 
     const candidate = {
       number: stringValue(

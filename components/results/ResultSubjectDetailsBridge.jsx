@@ -192,6 +192,7 @@ function writeBacCache(number, subjects) {
 }
 
 function formatGrade(value) {
+  if (value == null || String(value).trim() === "") return "—";
   const number = Number(value);
   if (!Number.isFinite(number)) return "—";
   return number.toFixed(2).replace(/\.?0+$/, "");
@@ -213,7 +214,7 @@ export default function ResultSubjectDetailsBridge() {
   const [bacNumber, setBacNumber] = useState("");
   const [bacSubjects, setBacSubjects] = useState([]);
   const [bacLoading, setBacLoading] = useState(false);
-  const [bacError, setBacError] = useState(false);
+  const [bacError, setBacError] = useState("");
   const [bacRetry, setBacRetry] = useState(0);
 
   useEffect(() => {
@@ -276,33 +277,38 @@ export default function ResultSubjectDetailsBridge() {
     if (!bacNumber) {
       setBacSubjects([]);
       setBacLoading(false);
-      setBacError(false);
+      setBacError("");
       return undefined;
     }
 
-    if (!bacRetry && busy()) { setBacError(true); setBacLoading(false); setBacSubjects([]); return; }
     const cached = readBacCache(bacNumber);
     if (cached?.length) {
       setBacSubjects(cached);
       setBacLoading(false);
-      setBacError(false);
+      setBacError("");
       return undefined;
     }
 
+    if (!bacRetry && busy()) {
+      setBacError("DEFERRED");
+      setBacLoading(false);
+      setBacSubjects([]);
+      return undefined;
+    }
     const controller = new AbortController();
     setBacSubjects([]);
     setBacLoading(true);
-    setBacError(false);
+    setBacError("");
 
     fetch(`/api/bac-subject-details?number=${encodeURIComponent(bacNumber)}`, {
       headers: { Accept: "application/json" },
-      cache: "default",
+      cache: "no-store",
       signal: controller.signal,
     })
       .then(async (response) => {
         const payload = await response.json().catch(() => null);
         if (!response.ok || payload?.ok !== true || !Array.isArray(payload?.subjects)) {
-          throw new Error("BAC_SUBJECTS_UNAVAILABLE");
+          throw new Error(payload?.code === "NOT_FOUND" ? "NOT_FOUND" : "DEC_UNAVAILABLE");
         }
         return payload.subjects;
       })
@@ -310,14 +316,14 @@ export default function ResultSubjectDetailsBridge() {
         if (controller.signal.aborted) return;
         setBacSubjects(subjects);
         setBacLoading(false);
-        setBacError(subjects.length === 0);
+        setBacError(subjects.length === 0 ? "DEC_UNAVAILABLE" : "");
         if (subjects.length) writeBacCache(bacNumber, subjects);
       })
       .catch((error) => {
         if (controller.signal.aborted || error?.name === "AbortError") return;
         setBacSubjects([]);
         setBacLoading(false);
-        setBacError(true);
+        setBacError(error?.message === "NOT_FOUND" ? "NOT_FOUND" : "DEC_UNAVAILABLE");
       });
 
     return () => controller.abort();
@@ -357,14 +363,24 @@ export default function ResultSubjectDetailsBridge() {
           ) : null}
 
           {bacError && !bacLoading ? (
+            <div className="grid gap-2">
+            {bacError !== "DEFERRED" && (
+              <p role="status" className="text-xs leading-6 text-slate-600 dark:text-slate-300">
+                {bacError === "NOT_FOUND"
+                  ? (lang === "fr" ? "Aucun relevé trouvé sur la plateforme du ministère." : "لم يُعثر على كشف المواد في منصة الوزارة.")
+                  : (lang === "fr" ? "Le service des notes du ministère est indisponible. Le résultat ci-dessus reste affiché." : "مصدر درجات المواد لدى الوزارة غير متاح حاليًا. نتيجتك ومعدلك أعلاه لا يتأثران.")}
+              </p>
+            )}
             <button
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[16px] border border-mauri-green/20 bg-mauri-green/5 px-4 text-xs font-black text-mauri-green transition active:scale-[.98] dark:border-emerald-300/20 dark:bg-emerald-300/5 dark:text-emerald-300"
               onClick={() => setBacRetry((value) => value + 1)}
               type="button"
             >
-              <span>{lang === "fr" ? "Réessayer de charger les notes" : "إعادة تحميل درجات المواد"}</span>
+              <span>{bacError === "DEFERRED" ? (lang === "fr" ? "Afficher les notes" : "عرض درجات المواد") : (lang === "fr" ? "Réessayer" : "إعادة المحاولة")}</span>
               <span aria-hidden="true">↻</span>
             </button>
+            {bacError !== "DEFERRED" && <a href="https://releve.education.gov.mr/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center text-xs font-bold text-mauri-green underline dark:text-emerald-300">{lang === "fr" ? "Portail officiel du relevé de notes" : "بوابة كشوف الدرجات الرسمية"}</a>}
+            </div>
           ) : null}
 
           {bacSubjects.length ? (
@@ -381,7 +397,7 @@ export default function ResultSubjectDetailsBridge() {
                         ? (lang === "fr" ? "Non comptée" : "غير محتسبة")
                         : `${formatGrade(subject?.score)} / 20`}
                     </strong>
-                    {Number.isFinite(Number(subject?.coefficient)) ? (
+                    {subject?.coefficient != null && Number.isFinite(Number(subject.coefficient)) ? (
                       <small className="mt-1 block text-[9px] font-bold opacity-75">
                         {lang === "fr" ? "Coef." : "المعامل"} {formatGrade(subject.coefficient)}
                       </small>

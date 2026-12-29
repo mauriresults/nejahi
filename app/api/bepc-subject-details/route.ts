@@ -1,4 +1,5 @@
 import { limit } from "../../../lib/pressure";
+import { classifyOfficialSubjectResponse, officialNumber as numberValue } from "../../../lib/officialSubjectResponse.mjs";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -30,11 +31,6 @@ function stringValue(value: unknown) {
   return value === null || value === undefined ? "" : String(value).trim();
 }
 
-function numberValue(value: unknown) {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  const parsed = Number(String(value ?? "").replace(",", "."));
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 async function fetchOfficialDetails(number: string) {
   const response = await fetch(`${DEC_ORIGIN}/_api/details-bepc/${encodeURIComponent(number)}`, {
@@ -44,7 +40,7 @@ async function fetchOfficialDetails(number: string) {
       referer: `${DEC_ORIGIN}/search-bepc`,
       "user-agent": "MauriResults/2.1 (+https://mauriresults.vercel.app)",
     },
-    next: { revalidate: 300 },
+    cache: "no-store",
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
@@ -90,16 +86,17 @@ export async function GET(request: NextRequest) {
     const officialResponse = await fetchOfficialDetails(number);
     const officialCandidate = safeObject(officialResponse.data);
 
-    if (officialResponse.status === 404 || !officialCandidate) {
+    const sourceStatus = classifyOfficialSubjectResponse(officialResponse);
+    if (sourceStatus === "NOT_FOUND") {
       return NextResponse.json(
         { ok: false, code: "NOT_FOUND", message: "لم يتم العثور على مترشح بهذا الرقم في منصة الوزارة." },
         { status: 404, headers: { "Cache-Control": "private, no-store, max-age=0" } },
       );
     }
 
-    if (!officialResponse.ok) {
+    if (sourceStatus || !officialCandidate) {
       return NextResponse.json(
-        { ok: false, code: "DEC_UNAVAILABLE", message: "خدمة الوزارة غير متاحة مؤقتًا. حاول بعد قليل." },
+        { ok: false, code: "DEC_UNAVAILABLE", message: "مصدر درجات المواد في منصة الوزارة غير متاح حاليًا. هذا لا يعني عدم وجود نتيجة للمترشح." },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }
@@ -110,6 +107,13 @@ export async function GET(request: NextRequest) {
     const subjects = rawSubjects
       .map(normalizeSubject)
       .filter((subject) => subject.nameAr || subject.nameFr || subject.score !== null);
+
+    if (!subjects.length) {
+      return NextResponse.json(
+        { ok: false, code: "DETAILS_UNAVAILABLE", message: "لم تُرجع منصة الوزارة كشف درجات المواد." },
+        { status: 502, headers: { "Cache-Control": "private, no-store, max-age=0" } },
+      );
+    }
 
     const candidate = {
       number: stringValue(officialCandidate.numDossier ?? officialCandidate.numero ?? number),
