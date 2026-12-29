@@ -39,7 +39,7 @@ body.font-arabic {font-family:"Mauri Arabic",Arial,Tahoma,sans-serif; font-size:
 .identity-intro {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#0b3829 0%,#10573e 100%);color:#fff;border-radius:20px;padding:19px 20px 23px;border:1px solid #ffffff12;box-shadow:0 6px 18px #0b38291a}
 .identity-intro-copy {position:relative;z-index:1;max-width:650px}
 .identity-hero-rule {display:block;width:35px;height:3px;border-radius:3px;background:#e1b84b;margin-bottom:9px}
-.identity-hero-place {color:#f7d77e}
+.identity-hero-place {color:#f7d77e;white-space:nowrap}
 .identity-intro::before,.identity-intro::after {content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;inset-inline-end:-92px;bottom:-157px;width:294px;height:294px;border:36px solid #ffffff0b}
 .identity-intro::after {width:230px;height:230px;inset-inline-end:-94px;bottom:-102px;border:1px solid #f3cf745c}
 html.dark .identity-intro {background:linear-gradient(118deg,#143b2d 0%,#18553c 100%);box-shadow:none}
