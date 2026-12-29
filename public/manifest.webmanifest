@@ -20,13 +20,13 @@
   "handle_links": "preferred",
   "icons": [
     {
-      "src": "/brand-v2.svg",
+      "src": "/brand-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/brand-v2.svg",
+      "src": "/brand-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
@@ -38,21 +38,21 @@
       "short_name": "نتائج 2025",
       "description": "فتح مسابقات سنة 2025",
       "url": "/#year-2025",
-      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v3.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
       "name": "حاسبة المعدل",
       "short_name": "الحاسبة",
       "description": "حساب المعدل بسرعة",
       "url": "/calculator",
-      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v3.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
       "name": "الدروس",
       "short_name": "الدروس",
       "description": "فتح الدروس والمراجعة",
       "url": "/lessons",
-      "icons": [{ "src": "/brand-v2.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [{ "src": "/brand-v3.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
 }

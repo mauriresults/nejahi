@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const BRAND_LOGO = "/brand-logo.svg?v=green-gold-20260807";
+const BRAND_LOGO = "/brand-v3.svg";
 
 export default function NotFound() {
   return (

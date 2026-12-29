@@ -118,7 +118,7 @@ export default function InstallAppCard() {
       >
         <span className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-emerald-500/10 to-transparent" aria-hidden="true" />
         <img
-          src="/logo.png"
+          src="/brand-v3.svg"
           alt=""
           width="40"
           height="40"
