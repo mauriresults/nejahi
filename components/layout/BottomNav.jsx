@@ -28,7 +28,6 @@ export default function BottomNav({ activeView, onNavigate, text }) {
       label: isFrench ? "Orientation" : "التوجيه",
       href: "/orientation",
       icon: <Compass strokeWidth={2.4} />,
-      featured: true,
     },
     { key: "analytics", label: text.analytics, view: "analytics", icon: <ChartIcon /> },
     { key: "more", label: isFrench ? "Plus" : "المزيد", more: true, icon: <MoreHorizontal /> },
@@ -109,10 +108,10 @@ export default function BottomNav({ activeView, onNavigate, text }) {
           </section>
         )}
 
-        <div className="mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[24px] border border-white/75 bg-white/[.95] p-1.5 shadow-[0_-16px_46px_rgba(15,23,42,.13)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#07130d]/[.97]">
+        <div className="identity-nav-track grid grid-cols-5">
           {primaryItems.map((item) => {
             const active = isActive(item);
-            const featured = item.featured && !active;
+            const featured = false;
             return (
               <button
                 className={`relative grid min-h-12 min-w-0 content-center justify-items-center gap-1 rounded-[15px] px-1 text-[10px] font-black leading-3 transition duration-200 active:scale-[.94] ${active ? "bg-mauri-green text-white shadow-[0_8px_20px_rgba(21,128,61,.25)]" : featured ? "text-mauri-green dark:text-emerald-300" : "text-slate-500 hover:bg-mauri-green/10 hover:text-mauri-green dark:text-slate-300"}`}
@@ -121,6 +120,7 @@ export default function BottomNav({ activeView, onNavigate, text }) {
                 key={item.key}
                 aria-current={active ? "page" : undefined}
                 data-control-key={item.key}
+                aria-expanded={item.more ? moreOpen : undefined}
                 data-haptic
               >
                 <span className={featured ? "-mt-3 grid h-9 w-9 place-items-center rounded-[14px] bg-mauri-green text-white shadow-[0_8px_20px_rgba(21,128,61,.28)] ring-4 ring-white [&>svg]:h-5 [&>svg]:w-5 dark:ring-[#07130d]" : "grid h-[21px] w-[21px] place-items-center [&>svg]:h-[21px] [&>svg]:w-[21px]"}>
