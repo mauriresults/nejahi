@@ -88,6 +88,20 @@ export default function OrientationHub({ institutions, sources }) {
   const [selectedName, setSelectedName] = useState("");
   const [visibleCount, setVisibleCount] = useState(6);
   const detailRef = useRef(null);
+  const listPosition = useRef(null);
+  const listRef = useRef(null);
+  useEffect(() => {
+    if (selectedName || !listPosition.current) return;
+    const { top, name } = listPosition.current;
+    listPosition.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      const row = [...(listRef.current?.querySelectorAll("[data-institution-name]") || [])]
+        .find(node => node.dataset.institutionName === name);
+      row?.focus({ preventScroll: true });
+      window.scrollTo({ top, behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedName]);
   const normalizedQuery = normalize(query);
 
   const filtered = useMemo(() => {
@@ -106,6 +120,7 @@ export default function OrientationHub({ institutions, sources }) {
   );
 
   function openInstitution(name) {
+    listPosition.current = { top: window.scrollY, name };
     setSelectedName(name);
     window.setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
   }
@@ -198,11 +213,12 @@ export default function OrientationHub({ institutions, sources }) {
               </div>
             </section>
 
-            <section className="orientation-institution-list grid gap-2.5 md:grid-cols-2">
+            <section ref={listRef} className="orientation-institution-list grid gap-2.5 md:grid-cols-2">
               {filtered.slice(0, visibleCount).map((institution) => (
                 <button
                   className="orientation-institution-row group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 text-right transition hover:border-emerald-200 dark:border-white/10 dark:bg-white/[.055]"
                   key={institution.name}
+                  data-institution-name={institution.name}
                   onClick={() => openInstitution(institution.name)}
                   type="button"
                 >

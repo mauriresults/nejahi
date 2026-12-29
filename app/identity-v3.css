@@ -430,3 +430,16 @@ html.dark .mauri-unified-route[data-mauri-section="orientation"] .app-shell>sect
   .mauri-unified-route .calculator-table-head {padding-block:4px!important}
   .mauri-unified-route .calculator-card-title {margin-bottom:3px!important}
 }
+
+/* Keep primary tasks usable with the on-screen keyboard and at small widths. */
+.identity-search-hint {font-size:12px!important;line-height:1.6}
+.identity-nav-track button[aria-expanded="true"] {color:var(--identity-accent);background:var(--identity-subtle)}
+@media(max-width:767px) {
+  html.keyboard-visible .identity-bottom-nav {pointer-events:none;visibility:hidden;transform:translateY(120%)}
+  html.keyboard-visible #quick-search {scroll-margin-top:64px;scroll-margin-bottom:1rem}
+  html.keyboard-visible .identity-search input {scroll-margin-block:72px 1rem}
+  .orientation-hub-shell header button {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .identity-bottom-nav,.identity-nav-track button,.identity-primary {transition:none!important}
+}

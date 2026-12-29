@@ -31,9 +31,11 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
           <label>{fr ? "Année" : "السنة"}<select value={chosenYear} disabled={!years.length} onChange={event => { setYear(event.target.value); setExamId(""); }} required><option value="" disabled>{fr ? "Année" : "السنة"}</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select></label>
           <label>{fr ? "Concours" : "المسابقة"}<select value={selected?.id || ""} disabled={!exams.length} onChange={event => setExamId(event.target.value)} required><option value="" disabled>{fr ? "Choisir le concours" : "اختر المسابقة"}</option>{exams.map(exam => <option key={exam.id} value={exam.id}>{exam.title?.[lang] || exam.title?.ar || exam.id}</option>)}</select></label>
         </div>
-        {!needsCenter && <label>{fr ? "Numéro du candidat" : "رقم المترشح"}<input value={number} onChange={event => setNumber(sanitizeCandidateNumber(event.target.value))} dir="ltr" inputMode="numeric" enterKeyHint="search" autoComplete="off" maxLength={20} pattern="[0-9]{1,20}" required placeholder={fr ? "Ex. 12345" : "12345"}/></label>}
+        {!needsCenter && <label>{fr ? "Numéro du candidat" : "رقم المترشح"}<input name="candidate" value={number} onChange={event => setNumber(sanitizeCandidateNumber(event.target.value))} dir="ltr" inputMode="numeric" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={20} pattern="[0-9]{1,20}" required placeholder={fr ? "Ex. 12345" : "12345"}/></label>}
+        {needsCenter && <p className="identity-search-hint">{fr ? "Choisissez ensuite votre centre et votre numéro." : "اختر المركز ورقم المترشح في الخطوة التالية."}</p>}
         <button className="identity-primary" type="submit" disabled={!selected || (!needsCenter && !number)}>{needsCenter ? (fr ? "Continuer" : "متابعة البحث") : (fr ? "Rechercher" : "بحث عن النتيجة")}{fr ? <ArrowRight aria-hidden="true"/> : <ArrowLeft aria-hidden="true"/>}</button>
         {catalogStatus === "loading" && !available.length && <p role="status">{fr ? "Chargement des concours…" : "جارٍ تحميل المسابقات…"}</p>}
+        {catalogStatus === "ready" && !available.length && <p role="status">{fr ? "Aucun concours publié pour le moment." : "لا توجد نتائج منشورة حاليًا."}</p>}
         {catalogStatus === "error" && <button className="identity-retry" type="button" onClick={onRetry}>{fr ? "Réessayer" : "إعادة المحاولة"}</button>}
       </form>
       <section className="identity-years scroll-mt-24" id="years">

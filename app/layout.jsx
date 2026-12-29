@@ -15,6 +15,8 @@ import "./root-background-fix.css";
 import "./final-ui-fixes.css";
 import "./unified-sections.css";
 import "./identity-v3.css";
+import "./keyboard-mobile.css";
+import KeyboardViewportGuard from "../components/layout/KeyboardViewportGuard";
 import AppRuntimeShell from "../components/layout/AppRuntimeShell";
 import UiEnhancements from "../components/ui/UiEnhancements";
 
@@ -171,6 +173,7 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <a href="#site-content" className="skip-to-content">تجاوز إلى المحتوى · Aller au contenu</a>
         <AppRuntimeShell />
+        <KeyboardViewportGuard />
         <UiEnhancements />
         <div id="site-content" tabIndex={-1}>{children}</div>
         <AnalyticsSample />

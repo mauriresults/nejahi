@@ -6,6 +6,7 @@ import { ChartIcon, HomeIcon, SearchIcon } from "../common/icons";
 export default function BottomNav({ activeView, onNavigate, text = {}, lang, section }) {
   const fr = lang === "fr" || text.home === "Accueil";
   const [moreOpen, setMoreOpen] = useState(false);
+  const [quickSearchActive, setQuickSearchActive] = useState(false);
   const primary = [
     { key:"home", label:fr?"Accueil":"الرئيسية", icon:<HomeIcon/>, href:"/", view:"home" },
     { key:"search", label:fr?"Recherche":"البحث", icon:<SearchIcon/>, href:"/#quick-search", view:"search" },
@@ -27,6 +28,18 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
+  useEffect(() => {
+    const sync = () => setQuickSearchActive(window.location.pathname === "/" && window.location.hash === "#quick-search");
+    sync();
+    window.addEventListener("mauriresults:routechange", sync);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("mauriresults:routechange", sync);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
   function activate(item) {
     if (item.key === "more") { setMoreOpen(v => !v); return; }
     setMoreOpen(false);
@@ -34,8 +47,9 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     else window.location.href = item.href;
   }
   function isActive(item) {
-    if(item.key === "more") return moreOpen || secondary.some(i => i.key === (section || activeView));
-    if(item.key === "search") return ["exam","year","result"].includes(activeView);
+    if(item.key === "more") return secondary.some(i => i.key === (section || activeView));
+    if(item.key === "search") return ["exam","year","result"].includes(activeView) || (activeView === "home" && quickSearchActive);
+    if(item.key === "home" && quickSearchActive && activeView === "home") return false;
     return item.key === (section || activeView);
   }
   return <>

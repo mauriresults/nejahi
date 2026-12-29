@@ -9,6 +9,8 @@ export default function KeyboardViewportGuard() {
     const root = document.documentElement;
     const viewport = window.visualViewport;
     let largestViewportHeight = viewport?.height || window.innerHeight;
+    let lastWidth = window.innerWidth;
+    const touchViewport = window.matchMedia("(max-width: 767px) and (pointer: coarse)");
     let scrollTimer;
 
     const activeEditable = () => {
@@ -18,6 +20,10 @@ export default function KeyboardViewportGuard() {
 
     const update = () => {
       const focused = activeEditable();
+      if (Math.abs(window.innerWidth - lastWidth) > 80) {
+        lastWidth = window.innerWidth;
+        largestViewportHeight = viewport?.height || window.innerHeight;
+      }
       const currentHeight = viewport?.height || window.innerHeight;
 
       if (!focused && currentHeight > largestViewportHeight * 0.9) {
@@ -25,7 +31,7 @@ export default function KeyboardViewportGuard() {
       }
 
       const keyboardVisible = Boolean(
-        focused && currentHeight < largestViewportHeight - 140,
+        touchViewport.matches && focused && currentHeight < largestViewportHeight - 140,
       );
 
       root.classList.toggle("keyboard-visible", keyboardVisible);
@@ -39,7 +45,7 @@ export default function KeyboardViewportGuard() {
       window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => {
         const focused = activeEditable();
-        if (!focused) return;
+        if (!focused || !touchViewport.matches) return;
         focused.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
         update();
       }, 220);
