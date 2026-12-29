@@ -109,3 +109,17 @@ html.dark .app-background > header,html.dark .app-background header.sticky {back
  .identity-header .app-header-subtitle {display:none}
 }
 @media print { .identity-header,.mobile-bottom-nav {display:none!important} .app-background .result-modal {border-color:#ccd6d0!important} }
+
+/* Explicitly outrank older year-specific and dark background rules. */
+html.dark main.app-background, html.dark body main.app-background, html:not(.dark) main.app-background {background:var(--identity-bg)!important}
+html #years section.identity-year-list > a.identity-year-row:nth-child(n),
+html.dark #years section.identity-year-list > a.identity-year-row:nth-child(n) {
+ background:var(--identity-surface)!important;border:1px solid var(--identity-border)!important;color:var(--identity-ink)!important;
+}
+html #years section.identity-year-list > a.identity-year-row:nth-child(n) strong {color:var(--identity-ink)!important}
+html #years section.identity-year-list > a.identity-year-row:nth-child(n) small {color:var(--identity-muted)!important}
+.app-background > .app-shell.pt-3 > aside {background:#11382b!important;box-shadow:none!important;border-radius:12px!important;padding:9px 14px!important;border-color:#315647!important}
+.app-background > .app-shell.pt-3 > aside > span[aria-hidden] {display:none!important}
+.app-background > .app-shell.pt-3 > aside p {font-size:12px!important;line-height:1.7!important;font-weight:500!important}
+.app-background > .app-shell.pt-3 > aside div > span:first-child {width:auto!important;height:auto!important;margin:0 0 2px!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:767px) { .app-background > .app-shell.pt-3 > aside {padding:8px 10px!important} }
