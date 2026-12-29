@@ -22,6 +22,8 @@ const DEFAULTS = {
   ui_label_developer: "الإعداد والتطوير",
 };
 
+const FRENCH_LABELS = { search: "Recherche", toppers: "Lauréats", analytics: "Stats", calculator: "Calculateur", contact: "Nous contacter", developer: "Développement" };
+
 const TERMINOLOGY_REPLACEMENTS = [
   ["البريفيه", "ابريفه"],
   ["أبريفه", "ابريفه"],
@@ -87,8 +89,8 @@ function applyControls(controls) {
     document.querySelectorAll(`[data-control-key="${key}"]`).forEach((element) => {
       setVisible(element, visible);
       const labelNode = element.matches("[data-control-label]") ? element : element.querySelector("[data-control-label]");
-      const nextLabel = labelFor(key, controls);
-      if (labelNode && nextLabel && document.documentElement.lang !== "fr") labelNode.textContent = nextLabel;
+      const nextLabel = document.documentElement.lang === "fr" ? FRENCH_LABELS[key] : labelFor(key, controls);
+      if (labelNode && nextLabel && labelNode.textContent !== nextLabel) labelNode.textContent = nextLabel;
     });
   }
 

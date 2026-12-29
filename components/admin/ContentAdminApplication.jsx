@@ -1,5 +1,6 @@
 "use client";
 
+import LogoMark from "../common/LogoMark";
 import Image from "next/image";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { Toaster, toast } from "sonner";
@@ -213,7 +214,7 @@ export default function AdminPage() {
     return (
       <main className="admin-page grid min-h-screen place-items-center px-3 py-6">
         <form className="admin-login" onSubmit={unlock}>
-          <span className="admin-logo mx-auto">MR</span>
+          <LogoMark className="admin-logo mx-auto h-16 w-16" />
           <h1>Website Content</h1>
           <p>أدخل كود الإدارة للوصول إلى نظام إدارة محتوى MauriResults.</p>
           <input value={draftSecret} onChange={(event) => setDraftSecret(event.target.value)} placeholder="Admin secret" type="password" />
@@ -229,7 +230,7 @@ export default function AdminPage() {
       <main className="admin-page min-h-screen px-3 py-5 text-mauri-ink">
         <section className="mx-auto grid w-full max-w-6xl gap-5">
           <m.header className="admin-hero" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="admin-logo">MR</span>
+            <LogoMark className="admin-logo h-12 w-12" />
             <div>
               <p className="text-xs font-black text-mauri-green">MauriResults CMS</p>
               <h1 className="text-2xl font-black text-slate-950 md:text-4xl">Website Content</h1>

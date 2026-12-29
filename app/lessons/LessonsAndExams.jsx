@@ -73,7 +73,7 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
 
   return (
     <div data-no-auto-translate dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#06110c] dark:text-white">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div className="hidden pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="absolute -bottom-48 -left-48 h-[480px] w-[480px] rounded-full bg-amber-400/5 blur-3xl" />
       </div>
@@ -88,7 +88,7 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
         </nav>
 
         <header className={`relative mt-5 overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-gradient-to-bl from-[#0a3d2a] via-[#0b2c20] to-[#07150f] text-white shadow-[0_28px_70px_rgba(5,46,32,.25)] ${tab !== "lessons" ? "px-5 py-5 sm:px-8 sm:py-6" : "px-5 py-8 sm:px-8 sm:py-11 lg:px-12"}`}>
-          <div className="absolute inset-0 opacity-20" aria-hidden="true">
+          <div className="hidden absolute inset-0 opacity-20" aria-hidden="true">
             <div className="absolute -left-16 top-0 h-56 w-56 rounded-full border-[40px] border-emerald-300/20" />
             <div className="absolute bottom-0 right-1/3 h-40 w-40 rounded-full bg-amber-300/20 blur-3xl" />
           </div>

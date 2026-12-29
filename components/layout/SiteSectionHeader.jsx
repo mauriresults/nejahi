@@ -11,7 +11,7 @@ export default function SiteSectionHeader({ active }) {
     <header className="sticky top-0 z-50 border-b border-mauri-border/80 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#07130d]/95">
       <nav className="app-shell flex min-h-14 items-center justify-between gap-3 py-2" aria-label="التنقل الرئيسي">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <img src="/logo.png" width="36" height="36" alt="شعار MauriResults" className="h-9 w-9 rounded-[14px] object-cover" loading="eager" decoding="async" />
+          <img src="/brand-v3.svg" width="36" height="36" alt="شعار MauriResults" className="h-9 w-9 rounded-[14px] object-cover" loading="eager" decoding="async" />
           <span className="min-w-0">
             <strong className="block truncate text-sm font-black tracking-tight">MauriResults</strong>
             <small className="block truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">منصة النتائج والتعليم</small>

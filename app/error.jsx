@@ -1,6 +1,6 @@
 "use client";
 
-const BRAND_LOGO = "/brand-logo.svg?v=green-gold-20260807";
+const BRAND_LOGO = "/brand-v3.svg";
 
 export default function Error({ error, reset }) {
   return (

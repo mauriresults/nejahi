@@ -3,6 +3,7 @@ import { homeFetch, bootstrap, resetHome } from "../../lib/bootstrap.mjs";
 import { search, locations } from "../../lib/edgeSearch.mjs";
 import { rememberRows } from "../layout/PublicDataFetchBridge";
 
+import LogoMark, { isLegacyBrand } from "../common/LogoMark";
 import PremiumHomeView from "./PremiumHomeView";
 import DecisionStrip from "../results/DecisionStrip";
 import AnalyticsPage from "../analytics/AnalyticsPage";
@@ -1397,7 +1398,7 @@ export default function HomePage() {
       link.rel = "icon";
       document.head.appendChild(link);
     }
-    link.href = favicon;
+    link.href = isLegacyBrand(favicon) ? "/brand-v3.svg" : favicon;
   }, [siteContent]);
 
   useHashRoute(examCards, (route) => {
@@ -1924,7 +1925,7 @@ function CompetitionCards({ currentYearId = "year-2025", examCards = [], lang, o
     return <section className="empty-state animate-slide-up"><div><h2>{text.noData}</h2><p>{lang === "fr" ? "Aucun résultat actif n’est publié pour cette année." : "لا توجد نتائج منشورة ومفعلة لهذه السنة حتى الآن."}</p></div></section>;
   }
   return (
-    <section className="grid grid-cols-2 gap-2.5 md:gap-3">
+    <section className="identity-exam-list grid gap-2.5 md:grid-cols-2 md:gap-3">
       {visibleExamCards.map((exam) => (
         <button
           aria-pressed={selectedExamId === exam.id}
@@ -1934,11 +1935,12 @@ function CompetitionCards({ currentYearId = "year-2025", examCards = [], lang, o
           type="button"
           disabled={!exam.available}
         >
-          <span className="min-w-0 text-start">
+          <span className="identity-exam-icon">{exam.icon}</span>
+          <span className="identity-exam-description min-w-0 text-start">
             <strong className="block text-base font-black text-slate-950 dark:text-white">{exam.title[lang]}</strong>
             <small className="mt-1 block text-xs font-bold leading-5 text-slate-500 dark:text-slate-400">{exam.description[lang]}</small>
           </span>
-          {!exam.available && <span className="soon-badge">{text.soon}</span>}
+          {exam.available ? <span className="identity-exam-arrow" aria-hidden="true">{lang === "fr" ? "→" : "←"}</span> : <span className="soon-badge">{text.soon}</span>}
         </button>
       ))}
     </section>
@@ -2949,14 +2951,6 @@ function ActionButton({ icon, label, onClick, variant = "solid" }) {
       {icon}
       {label}
     </button>
-  );
-}
-
-function LogoMark({ className = "h-10 w-10", src = "/logo.png" }) {
-  return (
-    <span className={`${className} grid shrink-0 place-items-center overflow-hidden border border-mauri-green/10 bg-white shadow-soft dark:border-white/10`}>
-      <img className="h-full w-full object-contain p-1" src={src} alt="MauriResults" loading="eager" onError={(event) => { event.currentTarget.src = "/logo.png"; }} />
-    </span>
   );
 }
 

@@ -135,7 +135,7 @@ export default function BacAlertRegistration({
               <span className="text-[10px] font-bold text-emerald-300">{examTitle}</span>
             </div>
             <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white shadow-lg">
-              <Image src="/brand-logo.svg?v=green-gold-20260807" alt="MauriResults" fill sizes="48px" className="object-contain p-1.5" priority />
+              <Image src="/brand-v3.svg" alt="MauriResults" fill sizes="48px" className="object-contain p-1.5" priority />
             </span>
           </div>
         </header>

@@ -12,11 +12,9 @@ import "./dashboard-mobile.css";
 import "./results-notice.css";
 import "./bottom-nav-expanded.css";
 import "./root-background-fix.css";
-import "./vibrant-palette.css";
-import "./vibrant-home.css";
 import "./final-ui-fixes.css";
 import "./unified-sections.css";
-import "./identity-v2.css";
+import "./identity-v3.css";
 import AppRuntimeShell from "../components/layout/AppRuntimeShell";
 import UiEnhancements from "../components/ui/UiEnhancements";
 
@@ -69,7 +67,7 @@ export const metadata = {
   creator: "Ahmed abdellahi mady",
   publisher: "MauriResults",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/brand-v2.svg", apple: "/brand-v2.svg" },
+  icons: { icon: "/brand-v3.svg", apple: "/brand-v3.svg" },
   alternates: {
     canonical: siteUrl,
   },
@@ -138,7 +136,7 @@ export default function RootLayout({ children }) {
         url: siteUrl,
         logo: {
           "@type": "ImageObject",
-          url: `${siteUrl}/brand-v2.svg`,
+          url: `${siteUrl}/brand-v3.svg`,
         },
       },
       {
