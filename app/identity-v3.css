@@ -1,17 +1,17 @@
-/* MauriResults design system. Shared public shell; no remote fonts, gradients or animation. */
+/* MauriResults design system. Shared public shell; local fonts and lightweight CSS only. */
 @font-face { font-family: "Mauri Arabic"; src: url("/fonts/mauri-arabic-regular.woff2") format("woff2"); font-weight:400 500; font-style:normal; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF; }
 @font-face { font-family: "Mauri Arabic"; src: url("/fonts/mauri-arabic-bold.woff2") format("woff2"); font-weight:600 900; font-style:normal; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF; }
 :root {
-  --identity-bg:#f3f6f4; --identity-surface:#fff; --identity-subtle:#e9f2ed;
-  --identity-ink:#172c24; --identity-muted:#586c62; --identity-border:#d9e4de;
-  --identity-primary:#086247; --identity-accent:#086247; --identity-gold:#d3a329;
-  --identity-hero:#104b38; --identity-hero-muted:#dbece3; --identity-radius:14px;
-  --identity-focus:#087b58; --identity-shadow:0 2px 8px #183a2610;
+  --identity-bg:#f7f6f1; --identity-surface:#fffefa; --identity-subtle:#e9f2eb;
+  --identity-ink:#172c24; --identity-muted:#536459; --identity-border:#dce2d9;
+  --identity-primary:#096844; --identity-accent:#096844; --identity-gold:#d3a329; --identity-field:#f5f6f1; --identity-warm:#f6ebcb; --identity-warm-ink:#735615;
+  --identity-hero:#104b38; --identity-hero-muted:#e1eee4; --identity-radius:16px;
+  --identity-focus:#087b58; --identity-shadow:0 3px 12px #183a2610;
 }
 html.dark {
-  --identity-bg:#101b17; --identity-surface:#192923; --identity-subtle:#233e32;
+  --identity-bg:#111d19; --identity-surface:#1b2b24; --identity-subtle:#294139;
   --identity-ink:#f1f6f2; --identity-muted:#b0c4b9; --identity-border:#33483d;
-  --identity-primary:#087450; --identity-accent:#9adbbb; --identity-hero:#103f30;
+  --identity-primary:#087450; --identity-accent:#a7dfbf; --identity-hero:#103f30; --identity-field:#14231d; --identity-warm:#423822; --identity-warm-ink:#f3d481;
   --identity-hero-muted:#d9ece2; --identity-focus:#9adbbb; --identity-shadow:none;
 }
 html,html body,html[data-theme] body,html.dark body {background:var(--identity-bg)!important;color:var(--identity-ink)}
@@ -36,21 +36,27 @@ body.font-arabic {font-family:"Mauri Arabic",Arial,Tahoma,sans-serif; font-size:
 [data-quran-verse="home"] aside div>span:last-child {font-size:9px!important;color:var(--identity-muted)!important;margin-top:2px}
 [data-quran-verse="home"] aside>span[aria-hidden] {display:none!important}
 .identity-home {display:grid;gap:16px;padding-block:12px 12px}
-.identity-intro {position:relative;overflow:hidden;background:var(--identity-hero);color:#fff;border-radius:var(--identity-radius);padding:18px 19px 19px;border-inline-start:4px solid var(--identity-gold)}
-.identity-intro h1 {margin:0;color:#fff;font-size:clamp(22px,5.8vw,38px);line-height:1.6;font-weight:750;letter-spacing:-.025em;max-width:620px}
-.identity-intro p {margin:7px 0 0;font-size:13px;line-height:1.8;color:var(--identity-hero-muted);font-weight:400;max-width:620px}
-.identity-search {display:grid;gap:11px;padding:16px;border:1px solid var(--identity-border);background:var(--identity-surface);border-radius:var(--identity-radius);box-shadow:var(--identity-shadow)}
+.identity-intro {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#0b3829 0%,#10573e 100%);color:#fff;border-radius:20px;padding:19px 20px 23px;border:1px solid #ffffff12;box-shadow:0 6px 18px #0b38291a}
+.identity-intro-copy {position:relative;z-index:1;max-width:650px}
+.identity-hero-rule {display:block;width:35px;height:3px;border-radius:3px;background:#e1b84b;margin-bottom:9px}
+.identity-hero-place {color:#f7d77e}
+.identity-intro::before,.identity-intro::after {content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;inset-inline-end:-92px;bottom:-157px;width:294px;height:294px;border:36px solid #ffffff0b}
+.identity-intro::after {width:230px;height:230px;inset-inline-end:-94px;bottom:-102px;border:1px solid #f3cf745c}
+html.dark .identity-intro {background:linear-gradient(118deg,#143b2d 0%,#18553c 100%);box-shadow:none}
+.identity-intro h1 {margin:0;color:#fff;font-size:clamp(23px,5.8vw,38px);line-height:1.45;font-weight:750;letter-spacing:-.025em;max-width:620px}
+.identity-intro p {margin:7px 0 0;font-size:13px;line-height:1.8;color:var(--identity-hero-muted);font-weight:400;max-width:560px}
+.identity-search {display:grid;gap:11px;padding:16px;border:1px solid var(--identity-border);background:var(--identity-surface);border-radius:var(--identity-radius);box-shadow:0 4px 16px #14372a13}
 .identity-search h2,.identity-years h2 {display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;color:var(--identity-ink);margin:0;line-height:1.6}
-.identity-form-icon {display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:var(--identity-subtle);color:var(--identity-accent)}
+.identity-form-icon {display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--identity-warm);color:var(--identity-warm-ink)}
 .identity-form-icon svg {width:18px;height:18px}
 .identity-search-fields {display:grid;grid-template-columns:minmax(82px,.7fr) minmax(0,1.6fr);gap:10px}
 .identity-search label {display:grid;min-width:0;gap:4px;font-weight:700;font-size:12px;color:var(--identity-ink)}
-.identity-search :is(input,select) {min-width:0;width:100%;height:45px;border:1px solid var(--identity-border);border-radius:9px;padding:0 10px;color:var(--identity-ink);background:var(--identity-bg);font-size:16px;font-weight:400}
+.identity-search :is(input,select) {min-width:0;width:100%;height:45px;border:1px solid var(--identity-border);border-radius:9px;padding:0 10px;color:var(--identity-ink);background:var(--identity-field);font-size:16px;font-weight:400}
 .identity-search select {text-overflow:ellipsis}
 .identity-search input {text-align:start;letter-spacing:.2px}
 .identity-search input::placeholder {color:var(--identity-muted);opacity:.85}
-.identity-primary {display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;font-size:15px;font-weight:700;background:var(--identity-primary);color:#fff;border-radius:9px}
-.identity-primary:disabled {background:var(--identity-subtle);color:var(--identity-muted);border:1px solid var(--identity-border);cursor:not-allowed}
+.identity-primary {display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;font-size:15px;font-weight:700;background:var(--identity-primary);color:#fff;border-radius:10px;box-shadow:0 3px 8px #09684422}
+.identity-primary:disabled {background:var(--identity-subtle);color:var(--identity-muted);border:1px solid var(--identity-border);cursor:not-allowed;box-shadow:none}
 .identity-search p,.identity-retry {font-size:13px;color:var(--identity-muted);margin:0}
 .identity-retry {min-height:44px;color:var(--identity-accent);text-decoration:underline}
 .identity-years {display:grid;gap:10px}
@@ -59,6 +65,12 @@ body.font-arabic {font-family:"Mauri Arabic",Arial,Tahoma,sans-serif; font-size:
 #years .identity-year-list>a.identity-year-row[aria-disabled="true"] {cursor:default}
 .identity-year-icon {display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:var(--identity-subtle);color:var(--identity-accent)}
 .identity-year-info {flex:1;min-width:0}
+#years .identity-year-list>a.identity-year-current {background:#11563e!important;border-color:#11563e!important;color:#fff!important;box-shadow:0 4px 12px #11563e20!important}
+#years .identity-year-current .identity-year-icon {background:#ffffff1c;color:#f7d77e}
+#years .identity-year-list>a.identity-year-row.identity-year-current strong {color:#fff!important}
+#years .identity-year-list>a.identity-year-row.identity-year-current small {color:#e1eee4!important}
+#years .identity-year-list>a.identity-year-row.identity-year-current>svg {color:#f7d77e}
+html.dark #years .identity-year-list>a.identity-year-current {background:#23523d!important;border-color:#528165!important}
 #years .identity-year-list>a.identity-year-row strong {display:block;color:var(--identity-ink)!important;font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 #years .identity-year-list>a.identity-year-row small {display:block;color:var(--identity-muted)!important;font-size:10px;line-height:1.5;margin-top:5px}
 .identity-year-row>svg {width:15px;flex:none;color:var(--identity-accent)}
@@ -93,7 +105,8 @@ body.font-arabic {font-family:"Mauri Arabic",Arial,Tahoma,sans-serif; font-size:
 .identity-bottom-nav {position:fixed!important;inset:auto 0 0!important;z-index:50;width:100%!important;max-width:none!important;margin:0!important;padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))!important;background:var(--identity-surface)!important;border:0!important;border-top:1px solid var(--identity-border)!important;border-radius:0!important;box-shadow:0 -3px 16px #102b2110!important;backdrop-filter:none!important}
 .identity-nav-track {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:520px;margin:0 auto;padding:5px 0;min-height:61px}
 .identity-bottom-nav .identity-nav-track button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;min-width:0;padding:3px 1px;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--identity-muted)!important;box-shadow:none!important;font-size:10px;font-weight:600;line-height:1.45}
-.identity-bottom-nav .identity-nav-track button[aria-current="page"] {color:var(--identity-accent)!important;background:var(--identity-subtle)!important;font-weight:700}
+.identity-bottom-nav .identity-nav-track button[aria-current="page"] {color:var(--identity-accent)!important;background:var(--identity-subtle)!important;font-weight:700;position:relative}
+.identity-bottom-nav .identity-nav-track button[aria-current="page"]::after {content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:2px;background:var(--identity-gold)}
 .identity-tab-icon {display:grid;place-items:center;position:relative;width:23px;height:23px}
 .identity-tab-icon svg {width:21px!important;height:21px!important;stroke-width:1.9}
 .identity-nav-overlay {position:fixed;inset:0;z-index:45;background:#07130e60}
@@ -191,3 +204,26 @@ html.dark .mauri-unified-route[data-mauri-section="orientation"] .app-shell>sect
 .mauri-unified-route .lessons-route [data-no-auto-translate]>div.relative>header p {margin-top:8px!important;font-weight:400!important;font-size:13px!important;line-height:1.8!important}
 .mauri-unified-route .lessons-route [data-no-auto-translate]>div.relative>header .relative>div:first-child {display:none}
 .mauri-unified-route .lessons-route [data-no-auto-translate]>p[role="status"] {display:none}
+
+/* A small, unmistakably MauriResults signature shared across service screens. */
+.app-background .page-hero,
+.mauri-unified-route[data-mauri-section] [data-integrated-content] :is(.calculator-heading,header[class*="bg-gradient-to-bl"],.app-shell>section.bg-mauri-green) {
+  border-inline-start:3px solid var(--identity-gold)!important;
+}
+.identity-years h2::before {content:"";display:block;width:3px;height:18px;flex:none;border-radius:2px;background:var(--identity-gold)}
+[data-quran-verse="home"] aside {background:var(--identity-surface)!important;border-color:var(--identity-border)!important;border-inline-start:2px solid var(--identity-gold)!important}
+@media(max-width:767px) {
+  .identity-home {gap:13px;padding-block:10px 12px}
+  .identity-intro {padding-bottom:26px}
+  .identity-search {position:relative;z-index:2;margin:-23px 5px 0}
+}
+@media(max-width:370px) {
+  .identity-intro {padding:15px 16px 25px}
+  .identity-intro h1 {font-size:21px}
+  .identity-search {margin-inline:3px}
+}
+@media (min-width:768px) {
+  .identity-intro {padding:30px 32px}
+  .identity-intro::before {width:350px;height:350px;bottom:-180px}
+  .identity-intro::after {width:290px;height:290px;bottom:-126px}
+}
