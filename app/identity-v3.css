@@ -166,3 +166,28 @@ html.dark .mauri-unified-route {--section-page:var(--identity-bg);--section-surf
 .admin-page .admin-login p {color:var(--identity-muted)!important}
 .admin-page .admin-login input {background:var(--identity-bg)!important;border-color:var(--identity-border)!important;color:var(--identity-ink)!important;border-radius:9px!important}
 .admin-page .admin-login button {background:var(--identity-primary)!important;border-radius:9px!important;box-shadow:none!important}
+.identity-bottom-nav [hidden],.identity-header [hidden] {display:none!important}
+.app-background .identity-exam-list .exam-card {display:flex!important;align-items:center;gap:12px;text-align:start;min-height:78px!important;padding:12px!important;border-inline-start:3px solid var(--identity-accent)!important;overflow:hidden}
+.app-background .identity-exam-list .exam-card::before,.app-background .identity-exam-list .exam-card::after {display:none!important}
+.app-background .identity-exam-list .identity-exam-description {display:block!important;min-height:0!important;flex:1}
+.app-background .identity-exam-list .exam-card strong {color:var(--identity-ink)!important;font-size:14px!important;line-height:1.5!important}
+.app-background .identity-exam-list .exam-card small {color:var(--identity-muted)!important;font-weight:400!important;min-height:0!important;font-size:11px!important;line-height:1.6!important;margin-top:3px!important}
+.identity-exam-icon {display:grid;place-items:center;width:36px;height:36px;flex:none;background:var(--identity-subtle);color:var(--identity-accent);border-radius:9px}
+.identity-exam-arrow {color:var(--identity-accent);flex:none;font-size:18px}
+html.dark .mauri-unified-route [data-integrated-content] .text-mauri-green {color:var(--identity-accent)!important}
+html.dark .mauri-unified-route[data-mauri-section="orientation"] .app-shell>section.bg-mauri-green a.bg-white,
+html.dark .mauri-unified-route[data-mauri-section="orientation"] .app-shell>section.bg-mauri-green a.bg-white .text-mauri-green {color:#07533a!important}
+.mauri-unified-route .calculator-track-tabs button:not(.is-active) {background:var(--identity-surface)!important;color:var(--identity-ink)!important;border:1px solid var(--identity-border)!important;box-shadow:none!important}
+.mauri-unified-route .calculator-track-tabs button.is-active {background:var(--identity-primary)!important;color:#fff!important;box-shadow:none!important}
+.mauri-unified-route .identity-lesson-heading {background:transparent!important;color:var(--identity-ink)!important;border:0!important;padding:0 0 8px!important;box-shadow:none!important}
+.mauri-unified-route .identity-lesson-heading>p:first-child {display:none}
+.mauri-unified-route .identity-lesson-heading h1 {font-size:19px!important;line-height:1.5;color:var(--identity-ink)!important;margin:0!important}
+.mauri-unified-route .identity-lesson-heading p {font-size:12px!important;color:var(--identity-muted)!important;margin-top:4px!important;line-height:1.7!important}
+.mauri-unified-route .identity-stage-list button {background:var(--identity-surface)!important;color:var(--identity-ink)!important;border:1px solid var(--identity-border)!important;border-radius:var(--identity-radius)!important;padding:14px!important;box-shadow:none!important;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
+.mauri-unified-route .identity-stage-list button>span:first-child {width:36px!important;height:36px!important;border-radius:8px!important;grid-row:1/4}
+.mauri-unified-route .identity-stage-list button strong {margin:0!important;font-size:16px!important}
+.mauri-unified-route .identity-stage-list button>span:nth-child(n+3) {font-size:12px!important;margin:4px 0 0!important;grid-column:2}
+.mauri-unified-route .lessons-route [data-no-auto-translate]>div.relative>header h1 {margin-top:5px!important}
+.mauri-unified-route .lessons-route [data-no-auto-translate]>div.relative>header p {margin-top:8px!important;font-weight:400!important;font-size:13px!important;line-height:1.8!important}
+.mauri-unified-route .lessons-route [data-no-auto-translate]>div.relative>header .relative>div:first-child {display:none}
+.mauri-unified-route .lessons-route [data-no-auto-translate]>p[role="status"] {display:none}
