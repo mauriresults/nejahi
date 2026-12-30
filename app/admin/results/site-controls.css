@@ -112,7 +112,7 @@
 .site-control-switch input {
   position: absolute;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .site-control-switch span {

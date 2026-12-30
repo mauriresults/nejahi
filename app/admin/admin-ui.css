@@ -69,3 +69,16 @@
 .mr-admin .admin-workspace-content form section,.mr-admin .admin-workspace-content form fieldset {border:1px solid #dce5de;}
 @media(min-width:720px){.mr-admin .admin-task-card{min-height:180px;}}
 @media(max-width:420px){.mr-admin .admin-task-card {padding:12px;}.mr-admin .admin-hero {padding:16px;}.mr-admin .admin-tabs button{font-size:.8rem;}.mr-admin .admin-workspace-content form .grid-cols-2 {grid-template-columns:minmax(0,1fr);}}
+/* The legacy theme declares these fields !important; keep this light workspace readable. */
+.mr-admin .admin-page {background:#f4f7f5!important;color:#16271e!important;}
+.mr-admin .admin-page :is(.admin-login,.admin-card,.admin-hero) {background:#fff!important;border:1px solid #dce5de!important;border-radius:14px!important;box-shadow:none!important;}
+.mr-admin .admin-page :is(.admin-login h1,.admin-hero h1) {color:#17271e!important;}
+.mr-admin .admin-page .admin-login p {color:#52645a!important;}
+.mr-admin .admin-page .admin-login input {background:#fff!important;color:#17271e!important;border-color:#aebfb3!important;}
+.mr-admin .admin-page .admin-login button {background:#14633f!important;}
+.mr-admin .site-control-panel .site-control-label-field input {background:#fff!important;color:#17271e!important;border:1px solid #b8c8bd!important;}
+.mr-admin .site-control-panel .site-control-item.is-hidden {opacity:1;}
+.mr-admin .site-control-switch {min-height:44px;display:flex;align-items:center;}
+.mr-admin .site-control-switch span {inset:9px 0;}
+.mr-admin .site-control-switch input:focus-visible + span {outline:3px solid #c79b3b;outline-offset:2px;}
+.mr-admin .site-control-switch input {inset:0;width:100%;height:100%;z-index:1;cursor:pointer;}
