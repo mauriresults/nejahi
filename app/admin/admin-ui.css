@@ -82,3 +82,68 @@
 .mr-admin .site-control-switch span {inset:9px 0;}
 .mr-admin .site-control-switch input:focus-visible + span {outline:3px solid #c79b3b;outline-offset:2px;}
 .mr-admin .site-control-switch input {inset:0;width:100%;height:100%;z-index:1;cursor:pointer;}
+/* Administration maintains its deliberate light work surface, even in public dark mode. */
+.mr-admin {
+  color-scheme:light;
+  --admin-canvas:#f4f6f1;
+  --admin-paper:#fffefa;
+  --admin-line:#d5e0d6;
+  --admin-ink:#172c24;
+  --admin-muted:#4e6257;
+  --admin-green:#096844;
+  background:var(--admin-canvas);
+  color:var(--admin-ink);
+}
+.mr-admin .mr-admin-nav {background:#104b38;border-block-end:3px solid #c79b28;padding:8px 10px;gap:2px}
+.mr-admin .mr-admin-nav a {font-size:14px;padding-inline:12px;min-height:44px;border-radius:6px}
+.mr-admin .mr-admin-nav a[aria-current="page"] {background:#fff;color:#104b38;font-weight:800}
+.mr-admin .admin-page,.mr-admin .admin-results-route,.mr-admin .admin-results-dashboard {background:var(--admin-canvas)!important;color:var(--admin-ink)!important}
+.mr-admin .admin-results-dashboard {padding:20px 16px 48px}
+.mr-admin .admin-results-dashboard-header {border-radius:9px;background:var(--admin-paper);border-color:var(--admin-line);padding:16px}
+.mr-admin .admin-results-brand h1 {font-size:1.13rem;line-height:1.5}
+.mr-admin .admin-results-brand p {font-size:.8rem;color:var(--admin-muted)}
+.mr-admin .admin-task-intro {padding:20px 0 12px}
+.mr-admin .admin-task-intro h2 {font-size:1.55rem;line-height:1.4}
+.mr-admin .admin-task-intro p {font-size:.9rem;color:var(--admin-muted)}
+.mr-admin .admin-task-grid {gap:10px}
+.mr-admin .admin-task-card {border-radius:9px;border:1px solid var(--admin-line);background:var(--admin-paper);min-height:100px;padding:16px;gap:14px}
+.mr-admin .admin-task-card-publish {border-inline-start:4px solid var(--admin-green)}
+.mr-admin .admin-task-card-manage {border-inline-start:4px solid #648477}
+.mr-admin .admin-task-card-site {border-inline-start:4px solid #c79b28}
+.mr-admin .admin-task-copy small {font-size:.75rem;color:var(--admin-muted)}
+.mr-admin .admin-task-copy strong {font-size:1.1rem;color:var(--admin-ink)}
+.mr-admin .admin-task-copy em {font-size:.85rem;color:var(--admin-muted)}
+.mr-admin .admin-task-icon {width:44px;height:44px;border-radius:8px}
+.mr-admin .admin-task-arrow {align-self:center}
+.mr-admin .admin-workspace-bar {border-radius:9px;border-block-start:3px solid #c79b28}
+.mr-admin .admin-workspace-bar span {color:var(--admin-muted);font-size:.75rem}
+.mr-admin .admin-workspace-bar h2 {font-size:1.1rem}
+.mr-admin .mr-results-login,.mr-admin .admin-page .admin-login {
+  border-radius:10px!important;border-block-start:4px solid #c79b28!important;
+  background:var(--admin-paper)!important;box-shadow:none!important;
+}
+.mr-admin .mr-results-login h2 {font-size:1.45rem;line-height:1.45}
+.mr-admin .mr-results-login label,.mr-admin .admin-field span {font-size:14px;color:var(--admin-ink)}
+.mr-admin :is(.admin-login,.mr-results-login) input {font-size:16px!important;min-height:50px;border-radius:7px!important}
+.mr-admin :is(.admin-login,.mr-results-login) button[type="submit"] {background:var(--admin-green)!important;min-height:50px;border-radius:7px!important;box-shadow:none!important}
+.mr-admin .admin-page :is(.admin-card,.admin-hero) {border-color:var(--admin-line)!important;border-radius:10px!important;background:var(--admin-paper)!important}
+.mr-admin .admin-page .admin-hero {border-block-start:3px solid #c79b28!important}
+.mr-admin .admin-tabs {border-radius:8px;min-width:0}
+.mr-admin .admin-tabs button {min-height:44px;font-size:13px}
+.mr-admin .admin-page :is(.text-slate-950,.text-slate-900,.text-mauri-ink) {color:var(--admin-ink)!important}
+.mr-admin .admin-page :is(.text-slate-500,.text-slate-600) {color:var(--admin-muted)!important}
+.mr-admin .admin-page .admin-field :is(input,textarea) {background:#fff!important;color:var(--admin-ink)!important;font-size:16px;border-color:#a6b9ad!important}
+.mr-admin .admin-results-route :is(input:not([type="checkbox"]):not([type="file"]),select,textarea) {font-size:16px!important;color:var(--admin-ink)!important;border-radius:8px!important}
+.mr-admin .admin-results-route button[type="submit"] {border-radius:8px!important;box-shadow:none!important}
+.mr-admin .admin-workspace-content :is(.published-results-manager,.site-control-panel) {border-radius:9px}
+.mr-admin .admin-workspace-content .published-result-item {border-radius:8px}
+@media(min-width:720px) {
+  .mr-admin .admin-task-card {min-height:184px;align-content:start}
+  .mr-admin .admin-task-arrow {align-self:end}
+}
+@media(max-width:420px) {
+  .mr-admin .admin-results-dashboard {padding:14px 12px 36px}
+  .mr-admin .mr-admin-nav a {padding-inline:9px;font-size:13px}
+  .mr-admin .admin-results-brand h1 {font-size:1rem}
+  .mr-admin .admin-task-card {padding:13px 11px;gap:10px}
+}

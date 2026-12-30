@@ -44,7 +44,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
+    <main className="mr-editorial min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <article className="mx-auto max-w-4xl rounded-[28px] border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 dark:border-white/10 dark:bg-[#122019] md:p-9">

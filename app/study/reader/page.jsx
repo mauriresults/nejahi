@@ -29,8 +29,8 @@ export default async function StudyReader({ searchParams }) {
   const backPath = internalReturnPath(query);
   const backLabel = query?.from === "books" ? "العودة إلى الكتب" : query?.from === "exams" ? "العودة إلى الامتحانات" : "العودة إلى المراجع";
   return (
-    <main dir="rtl" className="mx-auto w-full max-w-7xl px-4 py-6 text-slate-900 dark:text-white sm:px-6">
-      <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#12231a]">
+    <main dir="rtl" className="mr-reader mx-auto w-full max-w-7xl px-4 py-6 text-slate-900 dark:text-white sm:px-6">
+      <div className="mr-reader-head mb-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#12231a]">
         <Link href={backPath} className="text-sm font-extrabold text-mauri-green hover:underline">
           {backLabel}
         </Link>

@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main dir="rtl" className="app-shell mx-auto max-w-3xl pb-28 pt-7 text-slate-800 dark:text-slate-100">
+    <main dir="rtl" className="mr-editorial app-shell mx-auto max-w-3xl pb-28 pt-7 text-slate-800 dark:text-slate-100">
       <Link href="/" className="inline-flex min-h-11 items-center rounded-xl border border-mauri-border px-4 text-sm font-bold text-mauri-green dark:text-emerald-300">العودة إلى الرئيسية</Link>
       <article className="mt-5 space-y-5 rounded-[1.6rem] border border-mauri-border bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#10233b] sm:p-8">
         <h1 className="text-2xl font-black">شروط الاستخدام</h1>

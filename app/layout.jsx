@@ -16,6 +16,7 @@ import "./final-ui-fixes.css";
 import "./unified-sections.css";
 import "./identity-v3.css";
 import "./keyboard-mobile.css";
+import "./visual-refresh.css";
 import KeyboardViewportGuard from "../components/layout/KeyboardViewportGuard";
 import AppRuntimeShell from "../components/layout/AppRuntimeShell";
 import UiEnhancements from "../components/ui/UiEnhancements";

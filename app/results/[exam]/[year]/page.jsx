@@ -152,7 +152,7 @@ export default async function ExamYearPage({ params }) {
   };
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
+    <main dir="rtl" className="mr-editorial min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
       <article className="mx-auto max-w-4xl rounded-2xl border border-emerald-900/10 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#122019] md:p-9">
