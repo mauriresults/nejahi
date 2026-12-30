@@ -1,7 +1,8 @@
 import OrientationHub from "../../components/orientation/OrientationHub";
-import { buildOrientationInstitutions, ORIENTATION_DIRECTORY_SOURCES } from "../../data/orientation-institutions";
+import { buildAcademicDirectory } from "../../lib/academicDirectory.mjs";
+import groups from "../../data/academic/groups.json";
 import catalogue from "../../data/academic/index.json";
-import { orientationPrograms } from "../../data/orientation-programs";
+
 
 export const dynamic = "force-static";
 
@@ -20,8 +21,8 @@ export const metadata = {
   },
 };
 
-const institutions = buildOrientationInstitutions(orientationPrograms);
+const directory = buildAcademicDirectory(catalogue,groups);
 
 export default function OrientationPage() {
-  return <OrientationHub institutions={institutions} sources={ORIENTATION_DIRECTORY_SOURCES} catalogueSummary={{ institutions: catalogue.institutions.length, programmes: catalogue.programmes.length, curricula: catalogue.programmes.filter(p=>p.subjectCount>0).length }} />;
+  return <OrientationHub directory={directory} catalogueSummary={{ institutions: catalogue.institutions.length, programmes: catalogue.programmes.length, curricula: catalogue.programmes.filter(p=>p.subjectCount>0).length }} />;
 }

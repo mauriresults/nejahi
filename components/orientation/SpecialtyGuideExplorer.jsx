@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { ORIENTATION_SOURCE_URL, orientationPrograms } from "../../data/orientation-programs";
+import { orientationPrograms } from "../../data/orientation-programs";
 import { getSpecialtyGuide } from "../../data/orientation-specialty-guides";
 
 function normalize(value) {
@@ -290,7 +290,7 @@ export default function SpecialtyGuideExplorer() {
                 </article>
               </section>
 
-              <SimpleList icon={BookOpen} items={guide.subjects} title="مواد تُدرّس عادة" />
+              <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[.055]"><h3 className="font-black">المواد والفصول الدراسية</h3><p className="mt-2 text-sm">تختلف الخطة حسب المؤسسة. اختر المؤسسة أدناه لعرض المواد المؤكدة.</p><Link href="/orientation/catalogue" className="academic-back">استكشاف دليل البرامج والمواد</Link></section>
               <SimpleList icon={BriefcaseBusiness} items={guide.careers} title="الآفاق المستقبلية" />
 
               <section className="rounded-[22px] border border-slate-200/80 bg-white p-4 dark:border-white/10 dark:bg-white/[.055]">
@@ -310,7 +310,7 @@ export default function SpecialtyGuideExplorer() {
                 {!showAll && specialty.programs.length > offers.length && <button className="mt-3 min-h-10 w-full rounded-xl border border-mauri-green/25 text-sm font-black text-mauri-green" onClick={() => setShowAll(true)} type="button">عرض البقية</button>}
               </section>
 
-              <p className="px-1 text-xs font-bold leading-6 text-slate-500">المواد المذكورة تعريفية وشائعة في التخصص، وقد تختلف الخطة من مؤسسة إلى أخرى. المعدلات السابقة للاستئناس فقط. <a className="font-black text-mauri-green underline" href={ORIENTATION_SOURCE_URL} target="_blank" rel="noopener noreferrer">مصدر المعدلات</a></p>
+              <p className="px-1 text-xs font-bold leading-6 text-slate-500">المعدلات السابقة للاستئناس فقط.</p>
             </section>
           ) : (
             <section className="rounded-[24px] border border-dashed border-slate-300 bg-white p-7 text-center dark:border-white/15 dark:bg-white/[.045]">
