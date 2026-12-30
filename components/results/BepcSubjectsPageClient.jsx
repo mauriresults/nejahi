@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BepcSubjectsThemeToggle from "./BepcSubjectsThemeToggle";
@@ -195,7 +196,7 @@ export default function BepcSubjectsPageClient({ initialNumber = "" }) {
     if (updateUrl && typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.set("number", normalized);
-      window.history.replaceState({}, "", url);
+      pushNavigation(url);
     }
 
     try {
@@ -224,6 +225,17 @@ export default function BepcSubjectsPageClient({ initialNumber = "" }) {
 
   useEffect(() => () => requestRef.current?.abort(), []);
 
+  useEffect(() => {
+    const sync = () => {
+      const value = normalizeDigits(new URLSearchParams(location.search).get("number") || "");
+      requestRef.current?.abort();
+      if (value) { setNumber(value); void runSearch(value, { updateUrl: false }); }
+      else { setStatus("idle"); setData(null); setError(""); }
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [runSearch]);
+
   function handleSubmit(event) {
     event.preventDefault();
     void runSearch(cleanNumber);
@@ -236,11 +248,12 @@ export default function BepcSubjectsPageClient({ initialNumber = "" }) {
     setError("");
     const url = new URL(window.location.href);
     url.searchParams.delete("number");
-    window.history.replaceState({}, "", url);
+    backOrReplace(url.pathname + url.search + url.hash);
   }
 
   function goBack() {
-    if (window.history.length > 1) window.history.back();
+    if (backNavigation()) return;
+    if (document.referrer && new URL(document.referrer).origin === location.origin) window.history.back();
     else window.location.assign("/");
   }
 

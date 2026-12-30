@@ -15,7 +15,7 @@ import BottomNav from "../layout/BottomNav";
 import FloatingActionButton from "../ui/FloatingActionButton";
 import Footer from "../layout/Footer";
 import Header from "../layout/PremiumHeader";
-import { useHashRoute, writeHashRoute } from "../../hooks/useHashRoute";
+import { useHashRoute, writeHashRoute, backHashRoute } from "../../hooks/useHashRoute";
 import { cva } from "class-variance-authority";
 import { LazyMotion, MotionConfig, domAnimation, m } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1281,6 +1281,7 @@ function preserveSourceRanks(source, rows, students) {
   return students.map((student) => rankById.has(student.id) ? { ...student, rank: rankById.get(student.id) } : student);
 }
 
+const homeHistory = new Map();
 export default function HomePage() {
   const [students, setStudents] = useState([]);
   const [brevetStudents, setBrevetStudents] = useState([]);
@@ -1288,6 +1289,7 @@ export default function HomePage() {
   const [concoursStudents, setConcoursStudents] = useState([]);
   const [excellenceStudents, setExcellenceStudents] = useState([]);
   const [query, setQuery] = useState("");
+  const [quickDraft, setQuickDraft] = useState({ year: "", examId: "", number: "" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -1402,7 +1404,40 @@ export default function HomePage() {
     link.href = isLegacyBrand(favicon) ? "/brand-v3.svg" : favicon;
   }, [siteContent]);
 
+  const entryRef = useRef(null);
+  const screen = { activeView, query, quickDraft, matches, selectedStudent, resultPageOpen, selectedExamId, selectedYearId, rankingTarget, rankingRows, selectedTopperTrack, analyticsMode, error, message };
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  function saveScreen() {
+    if (!entryRef.current) return;
+    homeHistory.set(entryRef.current, screenRef.current);
+    if (homeHistory.size > 40) homeHistory.delete(homeHistory.keys().next().value);
+  }
+  useEffect(saveScreen);
+  function navigate(hash, state, options) {
+    saveScreen();
+    const entry = writeHashRoute(hash, state, options);
+    entryRef.current = entry.id;
+    return entry;
+  }
   useHashRoute(examCards, (route) => {
+    entryRef.current = route.entryId;
+    if (route.fromHistory) {
+      searchRequestRef.current?.abort();
+      setLoading(false);
+      setResultLoading(false);
+    }
+    const cached = homeHistory.get(route.entryId);
+    if (cached?.activeView === route.view && route.fromHistory) {
+      setActiveView(route.view);
+      setQuery(cached.query); setQuickDraft(cached.quickDraft); setMatches(cached.matches);
+      setSelectedStudent(cached.selectedStudent); setResultPageOpen(cached.resultPageOpen);
+      setSelectedExamId(cached.selectedExamId); setSelectedYearId(cached.selectedYearId);
+      setRankingTarget(cached.rankingTarget); setRankingRows(cached.rankingRows);
+      setSelectedTopperTrack(cached.selectedTopperTrack); setAnalyticsMode(cached.analyticsMode);
+      setError(cached.error); setMessage(cached.message);
+      return;
+    }
     const savedExamId = localStorage.getItem("mauriresults-selected-exam") || "";
     setActiveView(route.view);
     if (route.yearId) setSelectedYearId(route.yearId);
@@ -1462,6 +1497,7 @@ export default function HomePage() {
           setError(UI_TEXT[lang]?.notFound || UI_TEXT.ar.notFound);
           return;
         }
+        navigate("result", { view: "result", examId: exam.id, yearId: `year-${getExamYear(exam)}` }, { replace: true });
         setSelectedStudent(student);
         setResultPageOpen(true);
         sessionStorage.setItem("mauriresults-selected-result", JSON.stringify(student));
@@ -1581,19 +1617,13 @@ export default function HomePage() {
 
   function showStudent(student, examId = selectedExamId) {
     const known = activeStudents.find((item) => item.id === student.id && item.source === student.source);
-    setMatches([]);
-    setSelectedStudent(null);
-    setResultPageOpen(false);
-    setResultLoading(true);
-    window.setTimeout(() => {
-      setSelectedStudent(known || student);
-      sessionStorage.setItem("mauriresults-selected-result", JSON.stringify(known || student));
-      setResultLoading(false);
-      setResultPageOpen(true);
-      setActiveView("result");
-      writeHashRoute("result", { view: "result", examId });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 20);
+    navigate("result", { view: "result", examId, yearId: selectedYearId }, { force: true });
+    setSelectedStudent(known || student);
+    sessionStorage.setItem("mauriresults-selected-result", JSON.stringify(known || student));
+    setResultLoading(false);
+    setResultPageOpen(true);
+    setActiveView("result");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function handleSubmit(event, targetExam = selectedExam, input = query) {
@@ -1608,7 +1638,7 @@ export default function HomePage() {
     if (!targetExam?.source) {
       setActiveView("year");
       setError(text.chooseExamFirst);
-      writeHashRoute(selectedYearId, { view: "year", yearId: selectedYearId });
+      navigate(selectedYearId, { view: "year", yearId: selectedYearId });
       window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
       return;
     }
@@ -1675,19 +1705,19 @@ export default function HomePage() {
     if (view === "search") {
       setActiveView("home");
       setResultPageOpen(false);
-      writeHashRoute("quick-search", { view: "home" });
+      navigate("quick-search", { view: "home" });
       window.setTimeout(() => document.getElementById("quick-search")?.scrollIntoView({ block: "start" }), 0);
       return;
     }
     if (view === "exam" && !selectedExamId) {
       setActiveView("year");
-      writeHashRoute(selectedYearId, { view: "year", yearId: selectedYearId });
+      navigate(selectedYearId, { view: "year", yearId: selectedYearId });
       window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
       return;
     }
     setActiveView(view);
     if (view !== "result") setResultPageOpen(false);
-    writeHashRoute(view === "home" ? "" : view, { view });
+    navigate(view === "home" ? "" : view === "exam" ? selectedExamId : view, { view, examId: selectedExamId, yearId: selectedYearId });
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
     // Search, rankings, toppers and analytics are server-driven. Avoid downloading
     // entire result tables into the browser when navigating between views.
@@ -1709,7 +1739,7 @@ export default function HomePage() {
     setMatches([]);
     setError("");
     setMessage("");
-    writeHashRoute(nextYearId, { view: "year", yearId: nextYearId });
+    navigate(nextYearId, { view: "year", yearId: nextYearId });
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
   }
 
@@ -1730,7 +1760,7 @@ export default function HomePage() {
     setError("");
     setMessage("");
     setActiveView("exam");
-    writeHashRoute(exam.id, { view: "exam", examId: exam.id, yearId: `year-${exam.year || "2025"}` });
+    navigate(exam.id, { view: "exam", examId: exam.id, yearId: `year-${exam.year || "2025"}` });
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
 
   }
@@ -1756,12 +1786,14 @@ export default function HomePage() {
 
   async function openRanking(field, value, label) {
     if (!cleanText(value) || value === "غير متوفرة" || value === "غير متوفر" || !selectedExam?.source) return;
+    const fromEntry = entryRef.current;
     setExamLoading(true);
     try {
       const params = new URLSearchParams({ source: selectedExam.source, field, value });
       const response = await fetch(`/api/ranking?${params.toString()}`, { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(await response.text());
       const data = await response.json();
+      if (entryRef.current !== fromEntry) return;
       const rows = prepareRowsForExam(selectedExam, data.rows || []);
       setRankingRows(rows);
 
@@ -1775,7 +1807,7 @@ export default function HomePage() {
       setRankingTarget(nextRankingTarget);
       sessionStorage.setItem("mauriresults-ranking-target", JSON.stringify(nextRankingTarget));
       setActiveView("ranking");
-      writeHashRoute("ranking", { view: "ranking", examId: selectedExamId });
+      navigate("ranking", { view: "ranking", examId: selectedExamId });
       window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
     } catch (error) {
       console.error("[MauriResults Ranking Error]", error);
@@ -1792,7 +1824,7 @@ export default function HomePage() {
       <Header activeView={activeView} content={siteContent} lang={lang} onNavigate={openView} onToggleLang={toggleLang} text={text} theme={theme} setTheme={setTheme} />
 
       {activeView === "home" && (
-        <HomeView examCards={examCards} catalogStatus={catalogStatus} onRetry={() => (resetHome(), setCatalogAttempt((attempt) => attempt + 1))} onSearch={(exam, number) => { openExam(exam); setQuery(number); if (number) handleSubmit(null, exam, number); }}
+        <HomeView quickDraft={quickDraft} setQuickDraft={setQuickDraft} examCards={examCards} catalogStatus={catalogStatus} onRetry={() => (resetHome(), setCatalogAttempt((attempt) => attempt + 1))} onSearch={(exam, number) => { openExam(exam); setQuery(number); if (number) handleSubmit(null, exam, number); }}
           dashboardLoading={dashboardLoading}
           error={error}
           handleSubmit={handleSubmit}
@@ -1817,13 +1849,13 @@ export default function HomePage() {
         />
       )}
 
-      {activeView === "year" && <YearPage currentYearId={selectedYearId} examCards={examCards} lang={lang} onBack={() => openView("home")} onSelectExam={openExam} selectedExamId={selectedExamId} text={text} />}
-      {activeView === "exam" && selectedExam && <ExamPage error={error} exam={selectedExam} handleSubmit={handleSubmit} lang={lang} loading={loading || examLoading} matches={matches} message={message} onBack={() => openYear({ id: selectedYearId, available: true })} onPickSuggestion={(student) => { setQuery(student.id); showStudent(student); }} onSelect={selectStudent} query={query} searchPool={searchPool} setQuery={setQuery} suggestions={suggestions} text={text} />}
+      {activeView === "year" && <YearPage currentYearId={selectedYearId} examCards={examCards} lang={lang} onBack={() => backHashRoute("", { view: "home" })} onSelectExam={openExam} selectedExamId={selectedExamId} text={text} />}
+      {activeView === "exam" && selectedExam && <ExamPage error={error} exam={selectedExam} handleSubmit={handleSubmit} lang={lang} loading={loading || examLoading} matches={matches} message={message} onBack={() => backHashRoute(selectedYearId, { view: "year", yearId: selectedYearId })} onPickSuggestion={(student) => { setQuery(student.id); showStudent(student); }} onSelect={selectStudent} query={query} searchPool={searchPool} setQuery={setQuery} suggestions={suggestions} text={text} />}
       {activeView === "toppers" && <ToppersPage examCards={examCards} groups={topperGroups} lang={lang} loading={selectedSourceLoading} onSelect={selectStudent} onSelectExam={selectExamForSection} onSelectTrack={setSelectedTopperTrack} selectedExam={selectedExam} selectedExamId={selectedExamId} selectedTrack={selectedTopperTrack} showTrackGroups={showTrackGroups} showTrackSelector={showTopperTrackSelector} text={text} trackOptions={topperTrackOptions} />}
       {activeView === "contact" && <ContactPage text={text} />}
       {activeView === "analytics" && <AnalyticsPage analyticsMode={activeAnalyticsMode} analyticsOptions={analyticsOptions} components={{ PageHero, ExamSelector, StatsStrip, AnalyticsModeSelector, StatsTable, EmptyChoice, ChartIcon }} examCards={examCards} lang={lang} loading={selectedSourceLoading} onSelectAnalyticsMode={setAnalyticsMode} onSelectExam={selectExamForSection} rows={selectedAnalyticsRows} selectedExam={selectedExam} selectedExamId={selectedExamId} stats={activeStats} tableIcon={selectedAnalyticsIcon} tableTitle={selectedAnalyticsTitle} text={text} />}
       {activeView === "ranking" && rankingTarget && <RankingPage lang={lang} onSelect={selectStudent} rankingTarget={rankingTarget} students={rankingStudents} text={text} />}
-      {activeView === "result" && selectedStudent && <ResultExperience content={siteContent} lang={lang} onOpenRanking={openRanking} resultBanner={imageAsset(siteContent, "result_card_image")} student={selectedStudent} onClose={() => openView("home")} onShare={shareResult} text={text} />}
+      {activeView === "result" && selectedStudent && <><div className="app-shell"><MobileBackButton label={lang === "fr" ? "Retour" : "رجوع"} onClick={() => backHashRoute(selectedExamId, { view: "exam", examId: selectedExamId })} /></div><ResultExperience content={siteContent} lang={lang} onOpenRanking={openRanking} resultBanner={imageAsset(siteContent, "result_card_image")} student={selectedStudent} onClose={() => backHashRoute(selectedExamId, { view: "exam", examId: selectedExamId })} onShare={shareResult} text={text} /></>}
 
       {activeView === "home" && <Footer content={siteContent} onNavigate={openView} text={text} />}
       <FloatingActionButton onNavigate={openView} text={text} />
@@ -1856,9 +1888,10 @@ function ContactPage({ text }) {
     </section>
   );
 }
-function HomeView({ content, homepageBanner, lang, onSelectYear, stats, text, yearCards, examCards, catalogStatus, onRetry, onSearch }) {
+function HomeView({ quickDraft, setQuickDraft, content, homepageBanner, lang, onSelectYear, stats, text, yearCards, examCards, catalogStatus, onRetry, onSearch }) {
   return (
     <PremiumHomeView
+      quickDraft={quickDraft} setQuickDraft={setQuickDraft}
       content={content}
       examCards={examCards}
       catalogStatus={catalogStatus}

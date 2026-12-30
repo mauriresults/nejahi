@@ -1,4 +1,5 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 
 import LogoMark from "../common/LogoMark";
 import Image from "next/image";
@@ -13,7 +14,7 @@ export default function AdminPage() {
   const [draftSecret, setDraftSecret] = useState("");
   const [content, setContent] = useState({});
   const [draft, setDraft] = useState({});
-  const [activeTab, setActiveTab] = useState("images");
+  const [activeTab, setActiveTab] = useNavigationState("contentAdmin", "images");
   const [loading, setLoading] = useState(false);
 
   const [verified, setVerified] = useState(false);

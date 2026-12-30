@@ -1,4 +1,5 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 
 import Link from "next/link";
 import OfficialOrientationGuide from "./OfficialOrientationGuide";
@@ -85,7 +86,7 @@ function scoreText(range) {
 
 export default function OrientationHub({ institutions, sources }) {
   const [query, setQuery] = useState("");
-  const [selectedName, setSelectedName] = useState("");
+  const [selectedName, setSelectedName] = useNavigationState("orientationSpecialty", "");
   const [visibleCount, setVisibleCount] = useState(6);
   const detailRef = useRef(null);
   const listPosition = useRef(null);
@@ -133,7 +134,7 @@ export default function OrientationHub({ institutions, sources }) {
           {selected ? (
             <button
               className="inline-flex items-center gap-2 text-sm font-black text-mauri-green"
-              onClick={() => setSelectedName("")}
+              onClick={() => setSelectedName("", { back: true })}
               type="button"
             >
               <ArrowRight className="h-4 w-4" />المؤسسات

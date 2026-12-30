@@ -1,4 +1,5 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 
 import Link from "next/link";
 import {
@@ -148,9 +149,9 @@ function SimpleList({ icon: Icon, items, title }) {
 }
 
 export default function SpecialtyGuideExplorer() {
-  const [view, setView] = useState("home");
+  const [view, setView] = useNavigationState("guidePage", "home");
   const [query, setQuery] = useState("");
-  const [selectedName, setSelectedName] = useState("");
+  const [selectedName, setSelectedName] = useNavigationState("guideSpecialty", "");
   const [focused, setFocused] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const resultRef = useRef(null);
@@ -181,7 +182,7 @@ export default function SpecialtyGuideExplorer() {
 
   function clearSearch() {
     setQuery("");
-    setSelectedName("");
+    setSelectedName("", { replace: true });
     setShowAll(false);
     setFocused(true);
   }
@@ -189,7 +190,7 @@ export default function SpecialtyGuideExplorer() {
   function openGuide() {
     setView("guide");
     setQuery("");
-    setSelectedName("");
+    setSelectedName("", { replace: true });
     setFocused(false);
   }
 
@@ -199,7 +200,7 @@ export default function SpecialtyGuideExplorer() {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#07130d]/95">
         <div className="app-shell flex min-h-14 items-center justify-between gap-3">
           {view === "guide" ? (
-            <button className="inline-flex items-center gap-2 text-sm font-black text-mauri-green" onClick={() => setView("home")} type="button">
+            <button className="inline-flex items-center gap-2 text-sm font-black text-mauri-green" onClick={() => setView("home", { back: true })} type="button">
               <ArrowRight className="h-4 w-4" />الرجوع
             </button>
           ) : (
@@ -241,7 +242,7 @@ export default function SpecialtyGuideExplorer() {
                 autoComplete="off"
                 className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 pr-12 pl-12 text-base font-black outline-none transition placeholder:text-slate-400 focus:border-mauri-green focus:bg-white focus:ring-4 focus:ring-mauri-green/10 dark:border-white/10 dark:bg-white/5"
                 onBlur={() => window.setTimeout(() => setFocused(false), 120)}
-                onChange={(event) => { setQuery(event.target.value); if (event.target.value !== selectedName) setSelectedName(""); }}
+                onChange={(event) => { setQuery(event.target.value); if (event.target.value !== selectedName) setSelectedName("", { replace: true }); }}
                 onFocus={() => setFocused(true)}
                 onKeyDown={(event) => { if (event.key === "Enter" && suggestions[0]) choose(suggestions[0]); }}
                 placeholder="مثال: الإعلام والاتصال أو informatique"

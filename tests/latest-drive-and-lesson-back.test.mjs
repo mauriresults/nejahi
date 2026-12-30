@@ -49,11 +49,11 @@ test("browser Back returns inside lesson cards using URL state for every tab", (
     "components/documents/StudyResourceLibrary.jsx",
     "components/documents/ExamLibrary.jsx"]) {
     const source = content(path);
-    assert.match(source, /pushState/);
+    assert.match(source, /pushNavigation/);
     assert.match(source, /popstate/);
   }
   const tabs = content("app/lessons/LessonsAndExams.jsx");
-  assert.match(tabs, /pushState/);
+  assert.match(tabs, /pushNavigation/);
   assert.match(tabs, /popstate/);
   const header = content("components/layout/IntegratedSectionShell.jsx");
   assert.match(header, /section === "lessons"/);

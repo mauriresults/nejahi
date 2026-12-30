@@ -8,11 +8,12 @@ import { sanitizeCandidateNumber } from "../search/searchUtils";
 import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, Compass, ChevronLeft, ChevronRight } from "lucide-react";
 import VerseCard from "../common/VerseCard";
 
-export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
+export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
   const fr = lang === "fr";
-  const [year, setYear] = useState("");
-  const [examId, setExamId] = useState("");
-  const [number, setNumber] = useState("");
+  const { year, examId, number } = quickDraft;
+  const setYear = year => setQuickDraft(d => ({ ...d, year }));
+  const setExamId = examId => setQuickDraft(d => ({ ...d, examId }));
+  const setNumber = number => setQuickDraft(d => ({ ...d, number }));
   const [formError, setFormError] = useState("");
   const available = examCards.filter(exam => exam.available && exam.source);
   const years = [...new Set(available.map(exam => String(exam.year || exam.id.match(/20\d{2}/)?.[0] || "2025")))].sort().reverse();

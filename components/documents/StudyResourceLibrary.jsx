@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -119,7 +120,7 @@ export default function StudyResourceLibrary() {
       if (state[name] && state[name] !== "all") url.searchParams.set(name, state[name]);
       else url.searchParams.delete(name);
     }
-    window.history[replaceHistory ? "replaceState" : "pushState"]({ ...window.history.state }, "", url.pathname + url.search + url.hash);
+    pushNavigation(url, {}, { replace: replaceHistory });
     setLevel(state.level);setBranch(state.branch);setSubject(state.subject);
     setKind(state.kind);setYear(state.year);
     setQuery("");setShown(PER_PAGE);setShowOlder(false);
@@ -128,10 +129,11 @@ export default function StudyResourceLibrary() {
   function pickBranch(value) { remember({ branch:value, subject:"", kind:"", year:"all" }); }
   function pickSubject(value) { remember({ subject:value, kind:"", year:"all" }); }
   function goBack() {
-    if (kind) { remember({ kind:"", year:"all" }); return; }
-    if (subject) { remember({ subject:"", kind:"", year:"all" }); return; }
-    if (branch) { remember({ branch:"", subject:"", kind:"", year:"all" }); return; }
-    remember({ level:"", branch:"", subject:"", kind:"", year:"all" });
+    if (backNavigation()) return;
+    if (kind) { remember({ kind:"", year:"all" }, true); return; }
+    if (subject) { remember({ subject:"", kind:"", year:"all" }, true); return; }
+    if (branch) { remember({ branch:"", subject:"", kind:"", year:"all" }, true); return; }
+    remember({ level:"", branch:"", subject:"", kind:"", year:"all" }, true);
   }
   function branchName(value) { return value === "common" ? t.shared : BRANCH_LABELS[lang][value] || value; }
   function subjectName(value) { return lang === "fr" ? SUBJECT_FR[value] || value : value; }
