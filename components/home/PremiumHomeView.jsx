@@ -5,7 +5,7 @@ import BackToTopButton from "../ui/BackToTopButton";
 import PremiumSiteBanner from "./PremiumSiteBanner";
 import YearChoiceCards from "./YearChoiceCards";
 import { sanitizeCandidateNumber } from "../search/searchUtils";
-import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, Compass, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight } from "lucide-react";
 import VerseCard from "../common/VerseCard";
 
 export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
@@ -63,14 +63,6 @@ export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBan
       <section className="identity-years scroll-mt-24" id="years">
         <h2>{fr ? "Résultats par année" : "النتائج حسب السنة"}</h2>
         <YearChoiceCards lang={lang} onSelectYear={onSelectYear} yearCards={yearCards}/>
-      </section>
-      <section className="identity-home-services">
-        <h2>{fr ? "Services étudiants" : "خدمات الطالب"}</h2>
-        <div className="identity-service-list">
-          <a href="/lessons"><BookOpen aria-hidden="true"/><span>{fr ? "Cours et examens" : "الدروس والامتحانات"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-          <a href="/calculator"><Calculator aria-hidden="true"/><span>{fr ? "Calculer la moyenne" : "حاسبة المعدل"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-          <a href="/orientation"><Compass aria-hidden="true"/><span>{fr ? "Orientation" : "التوجيه الدراسي"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-        </div>
       </section>
       </div>
       <VerseCard />
