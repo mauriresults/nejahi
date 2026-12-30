@@ -2619,6 +2619,7 @@ function ResultCard({ onOpenRanking, resultBanner, student, onShare, text = UI_T
           <div className="student-name-panel">
             <span className="text-[11px] font-black text-slate-500 dark:text-slate-400">{text.studentName}</span>
             <h2 className="result-student-name">{student.name}</h2>
+            <span className="result-score-label">{isConcours ? text.totalScore : text.averageLabel}</span>
             <strong className="result-score">
               {isConcours ? `${average.toFixed(2)} / 200` : average.toFixed(2)}
             </strong>
@@ -2629,7 +2630,7 @@ function ResultCard({ onOpenRanking, resultBanner, student, onShare, text = UI_T
 
       <div className="result-details-grid">
         {visibleDetails.map(([label, value, icon, onClick]) => (
-          <InfoTile icon={icon} label={label} onClick={onClick} value={value} key={label} />
+          <InfoTile icon={icon} label={label} onClick={onClick} value={value} key={label} actionLabel={text.ranking} />
         ))}
       </div>
 
@@ -2672,15 +2673,15 @@ function ResultExperience({ content, onOpenRanking, onShare, resultBanner, stude
   );
 }
 
-function InfoTile({ icon, label, onClick, value }) {
+function InfoTile({ icon, label, onClick, value, actionLabel }) {
   const Component = onClick ? "button" : "div";
   return (
     <Component className={`info-tile ${onClick ? "info-tile-clickable border-mauri-green/30 bg-mauri-green/5 ring-1 ring-mauri-green/15 dark:border-emerald-300/20 dark:bg-emerald-300/10" : ""}`} onClick={onClick} type={onClick ? "button" : undefined}>
       <span className={`grid h-8 w-8 place-items-center rounded-[12px] ${onClick ? "bg-mauri-green text-white" : "bg-mauri-green/10 text-mauri-green dark:bg-emerald-300/10 dark:text-emerald-300"}`}>{icon}</span>
       <div className="min-w-0">
-        <span className="flex items-center gap-1 text-[11px] font-black text-slate-500 dark:text-slate-400">
+        <span className="flex flex-wrap items-center gap-1 text-[11px] font-black text-slate-500 dark:text-slate-400">
           {label}
-          {onClick && <em className="not-italic text-[10px] text-mauri-green dark:text-emerald-300">اضغط</em>}
+          {onClick && <em className="not-italic text-[10px] text-mauri-green dark:text-emerald-300">{actionLabel}</em>}
         </span>
         <strong className="block overflow-wrap-anywhere text-sm font-black text-slate-950 dark:text-white">{value}</strong>
       </div>

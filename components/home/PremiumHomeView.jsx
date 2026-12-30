@@ -5,7 +5,7 @@ import BackToTopButton from "../ui/BackToTopButton";
 import PremiumSiteBanner from "./PremiumSiteBanner";
 import YearChoiceCards from "./YearChoiceCards";
 import { sanitizeCandidateNumber } from "../search/searchUtils";
-import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, Compass, ChevronLeft, ChevronRight } from "lucide-react";
 import VerseCard from "../common/VerseCard";
 
 export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
@@ -19,13 +19,14 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
   const exams = available.filter(exam => String(exam.year || exam.id.match(/20\d{2}/)?.[0] || "2025") === chosenYear);
   const selected = exams.find(exam => exam.id === examId);
   const needsCenter = selected?.searchMode === "concours" || selected?.source === "concours";
+  const catalogLoading = catalogStatus === "loading" && !available.length;
   useEffect(() => {
     if (window.location.hash === "#quick-search") document.getElementById("quick-search")?.scrollIntoView({ block: "start" });
   }, []);
   return (
     <section className="app-shell identity-home">
       <PremiumHero title={text.heroTitle} description={fr ? "Résultats des concours par numéro de candidat." : "ابحث عن نتيجتك برقم المترشح."} lang={lang}/>
-      <form id="quick-search" className="identity-search" aria-label={fr ? "Recherche de résultats" : "البحث عن النتائج"} onSubmit={event => { event.preventDefault(); if (selected && (needsCenter || /^\d{1,20}$/.test(number))) onSearch?.(selected, needsCenter ? "" : number); }}>
+      <form id="quick-search" className="identity-search" aria-label={fr ? "Recherche de résultats" : "البحث عن النتائج"} aria-busy={catalogLoading} onSubmit={event => { event.preventDefault(); if (selected && (needsCenter || /^\d{1,20}$/.test(number))) onSearch?.(selected, needsCenter ? "" : number); }}>
         <h2><span className="identity-form-icon"><Search aria-hidden="true"/></span>{fr ? "Rechercher un résultat" : "البحث عن النتيجة"}</h2>
         <div className="identity-search-fields">
           <label>{fr ? "Année" : "السنة"}<select value={chosenYear} disabled={!years.length} onChange={event => { setYear(event.target.value); setExamId(""); }} required><option value="" disabled>{fr ? "Année" : "السنة"}</option>{years.map(y => <option key={y} value={y}>{y}</option>)}</select></label>
@@ -33,10 +34,10 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
         </div>
         {!needsCenter && <label>{fr ? "Numéro du candidat" : "رقم المترشح"}<input name="candidate" value={number} onChange={event => setNumber(sanitizeCandidateNumber(event.target.value))} dir="ltr" inputMode="numeric" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={20} pattern="[0-9]{1,20}" required placeholder={fr ? "Ex. 12345" : "12345"}/></label>}
         {needsCenter && <p className="identity-search-hint">{fr ? "Choisissez ensuite votre centre et votre numéro." : "اختر المركز ورقم المترشح في الخطوة التالية."}</p>}
-        <button className="identity-primary" type="submit" disabled={!selected || (!needsCenter && !number)}>{needsCenter ? (fr ? "Continuer" : "متابعة البحث") : (fr ? "Rechercher" : "بحث عن النتيجة")}{fr ? <ArrowRight aria-hidden="true"/> : <ArrowLeft aria-hidden="true"/>}</button>
-        {catalogStatus === "loading" && !available.length && <p role="status">{fr ? "Chargement des concours…" : "جارٍ تحميل المسابقات…"}</p>}
-        {catalogStatus === "ready" && !available.length && <p role="status">{fr ? "Aucun concours publié pour le moment." : "لا توجد نتائج منشورة حاليًا."}</p>}
-        {catalogStatus === "error" && <button className="identity-retry" type="button" onClick={onRetry}>{fr ? "Réessayer" : "إعادة المحاولة"}</button>}
+        <button className="identity-primary" type="submit" disabled={!available.length}>{needsCenter ? (fr ? "Continuer" : "متابعة البحث") : (fr ? "Rechercher" : "بحث عن النتيجة")}{fr ? <ArrowRight aria-hidden="true"/> : <ArrowLeft aria-hidden="true"/>}</button>
+        {catalogLoading && <p className="identity-catalog-status" role="status">{fr ? "Chargement des concours…" : "جارٍ تحميل المسابقات…"}</p>}
+        {catalogStatus === "ready" && !available.length && <p className="identity-catalog-status" role="status">{fr ? "Aucun concours publié pour le moment." : "لا توجد نتائج منشورة حاليًا."}</p>}
+        {catalogStatus === "error" && <div className="identity-catalog-error"><p role="alert">{fr ? "Impossible de charger les concours." : "تعذر تحميل المسابقات."}</p><button className="identity-retry" type="button" onClick={onRetry}>{fr ? "Réessayer" : "إعادة المحاولة"}</button></div>}
       </form>
       <section className="identity-years scroll-mt-24" id="years">
         <h2>{fr ? "Résultats par année" : "النتائج حسب السنة"}</h2>
@@ -47,6 +48,7 @@ export default function PremiumHomeView({ homepageBanner, lang = "ar", onSelectY
         <div className="identity-service-list">
           <a href="/lessons"><BookOpen aria-hidden="true"/><span>{fr ? "Cours et examens" : "الدروس والامتحانات"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
           <a href="/calculator"><Calculator aria-hidden="true"/><span>{fr ? "Calculer la moyenne" : "حاسبة المعدل"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
+          <a href="/orientation"><Compass aria-hidden="true"/><span>{fr ? "Orientation" : "التوجيه الدراسي"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
         </div>
       </section>
       <VerseCard />
