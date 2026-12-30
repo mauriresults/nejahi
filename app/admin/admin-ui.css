@@ -99,7 +99,7 @@
 .mr-admin .mr-admin-nav a[aria-current="page"] {background:#fff;color:#104b38;font-weight:800}
 .mr-admin .admin-page,.mr-admin .admin-results-route,.mr-admin .admin-results-dashboard {background:var(--admin-canvas)!important;color:var(--admin-ink)!important}
 .mr-admin .admin-results-dashboard {padding:20px 16px 48px}
-.mr-admin .admin-results-dashboard-header {border-radius:9px;background:var(--admin-paper);border-color:var(--admin-line);padding:16px}
+.mr-admin .admin-results-dashboard .admin-results-dashboard-header {border-radius:9px!important;background:var(--admin-paper)!important;border-color:var(--admin-line)!important;padding:16px;box-shadow:none!important;backdrop-filter:none!important}
 .mr-admin .admin-results-brand h1 {font-size:1.13rem;line-height:1.5}
 .mr-admin .admin-results-brand p {font-size:.8rem;color:var(--admin-muted)}
 .mr-admin .admin-task-intro {padding:20px 0 12px}

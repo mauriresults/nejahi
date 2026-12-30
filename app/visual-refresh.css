@@ -57,11 +57,11 @@ html:not(.dark) {color-scheme:light}
   .identity-home .identity-years h2,.identity-home .identity-home-services h2 {font-size:19px;font-weight:750}
   .identity-home .identity-home-services h2 {border-inline-start:3px solid var(--mr-rule);padding-inline-start:10px}
   #years .identity-year-list>a.identity-year-row {border-radius:9px!important;min-height:78px;padding:13px!important}
-  #years .identity-year-list>a.identity-year-current {background:var(--identity-surface)!important;border:2px solid var(--identity-accent)!important;color:var(--identity-ink)!important;box-shadow:none!important}
-  #years .identity-year-list>a.identity-year-current strong {color:var(--identity-accent)!important}
-  #years .identity-year-list>a.identity-year-current small {color:var(--identity-muted)!important}
+  html #years .identity-year-list>a.identity-year-row.identity-year-current {background:var(--identity-surface)!important;border:2px solid var(--identity-accent)!important;color:var(--identity-ink)!important;box-shadow:none!important}
+  #years .identity-year-list>a.identity-year-row.identity-year-current strong {color:var(--identity-accent)!important}
+  #years .identity-year-list>a.identity-year-row.identity-year-current small {color:var(--identity-muted)!important}
   #years .identity-year-current .identity-year-icon {background:var(--identity-subtle);color:var(--identity-accent)}
-  #years .identity-year-list>a.identity-year-current>svg {color:var(--identity-accent)}
+  #years .identity-year-list>a.identity-year-row.identity-year-current>svg {color:var(--identity-accent)}
   .identity-home .identity-service-list {display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--identity-border);border-radius:10px;background:var(--identity-surface)}
   .identity-home .identity-service-list a {border:0;border-radius:0;min-height:49px;padding:11px 13px;font-size:14px}
   .identity-home .identity-service-list a+a {border-block-start:1px solid var(--identity-border)}
@@ -89,6 +89,8 @@ html:not(.dark) {color-scheme:light}
   .app-background .result-official-page .info-tile {border:0!important;border-block-end:1px solid var(--identity-border)!important;border-radius:0!important;min-height:62px!important;padding:10px!important}
   .app-background .result-official-page .info-tile-clickable {background:var(--identity-subtle)!important}
   .app-background .result-official-page .info-tile strong {font-size:14px}
+  [data-bac-subject-grades] article strong {direction:ltr;text-align:end;font-variant-numeric:tabular-nums}
+  [dir="ltr"] [data-bac-subject-grades] article strong {text-align:start}
   .app-background .result-official-page .action-button {min-height:48px;border-radius:8px!important}
   .mauri-unified-route .identity-stage-list button {min-height:84px;border-radius:9px!important}
   .mauri-unified-route .identity-library-title h1,.mauri-unified-route .identity-lesson-heading h1 {font-size:clamp(22px,5vw,30px)!important;line-height:1.5!important}
