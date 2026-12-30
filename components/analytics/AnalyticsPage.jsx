@@ -1,4 +1,5 @@
 "use client";
+import CardGlyph from "../common/CardGlyph";
 
 import { useMemo, useState } from "react";
 
@@ -77,9 +78,10 @@ function buildDonutGradient(rows, isConcours) {
   return `conic-gradient(${stops.join(",")})`;
 }
 
-function MetricButton({ label, value, onClick, lang }) {
+function MetricButton({ label, value, onClick, lang, tone, glyph }) {
   return (
-    <button type="button" className="analytics-metric-button" onClick={onClick}>
+    <button type="button" className="analytics-metric-button mr-tinted" data-tone={tone} onClick={onClick}>
+      <CardGlyph glyph={glyph}/>
       <span className="block text-[11px] font-black text-[#2e7655] dark:text-emerald-300">{label}</span>
       <strong className="mt-3 block text-[1.7rem] font-black tabular-nums text-[#135d3c] dark:text-white md:text-3xl">{value}</strong>
       <span className="sr-only">{lang === "fr" ? "Voir le détail" : "اضغط للتفاصيل"}</span>
@@ -289,10 +291,10 @@ export default function AnalyticsPage(props) {
       {selectedExam ? (
         <>
           <section className="identity-metric-grid grid grid-cols-2 gap-2.5 md:grid-cols-4" aria-label={lang === "fr" ? "Résumé des statistiques" : "ملخص الإحصائيات"}>
-            <MetricButton lang={lang} label={stats.isConcours ? text.participants : (lang === "fr" ? "Candidats" : "المترشحون")} value={formatNumber(safeTotal, 0, lang)} onClick={scrollToDetails} />
-            <MetricButton lang={lang} label={stats.isConcours ? text.averageScore : text.passedCount} value={stats.isConcours ? formatNumber(safeAverage, 2, lang) : formatNumber(safePassed, 0, lang)} onClick={scrollToDetails} />
-            <MetricButton lang={lang} label={lang === "fr" ? "Taux de réussite" : "نسبة النجاح"} value={`${formatNumber(successPercent, 1, lang)}%`} onClick={scrollToDetails} />
-            <MetricButton lang={lang} label={stats.isConcours ? text.highestScore : text.highestAverage} value={formatNumber(safeHighest, 2, lang)} onClick={scrollToDetails} />
+            <MetricButton tone="blue" glyph="users" lang={lang} label={stats.isConcours ? text.participants : (lang === "fr" ? "Candidats" : "المترشحون")} value={formatNumber(safeTotal, 0, lang)} onClick={scrollToDetails} />
+            <MetricButton tone="green" glyph="check" lang={lang} label={stats.isConcours ? text.averageScore : text.passedCount} value={stats.isConcours ? formatNumber(safeAverage, 2, lang) : formatNumber(safePassed, 0, lang)} onClick={scrollToDetails} />
+            <MetricButton tone="teal" glyph="chart" lang={lang} label={lang === "fr" ? "Taux de réussite" : "نسبة النجاح"} value={`${formatNumber(successPercent, 1, lang)}%`} onClick={scrollToDetails} />
+            <MetricButton tone="gold" glyph="trend" lang={lang} label={stats.isConcours ? text.highestScore : text.highestAverage} value={formatNumber(safeHighest, 2, lang)} onClick={scrollToDetails} />
           </section>
 
           <ModeButtons modes={analyticsOptions} selectedMode={analyticsMode} onSelect={onSelectAnalyticsMode} />

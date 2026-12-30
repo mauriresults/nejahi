@@ -1,4 +1,6 @@
 "use client";
+import CardGlyph from "../common/CardGlyph";
+import {studyVisual} from "../../lib/cardVisuals.mjs";
 import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
@@ -36,19 +38,12 @@ function yearLabel(year) {
 function branchTitle(value) {
   return BRANCH_LABELS.ar[value] || value;
 }
-function ChoiceCard({ label, count, onClick, icon: Icon = GraduationCap }) {
-  return (
-    <button type="button" onClick={onClick}
-      className="flex min-h-[92px] min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-mauri-green/40 hover:bg-emerald-50/40 active:scale-[.99] dark:border-white/10 dark:bg-[#12231a] dark:hover:bg-emerald-500/10">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mauri-green/10 text-mauri-green dark:text-emerald-300">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <strong className="block break-words text-sm font-black leading-6 text-slate-900 dark:text-white">{label}</strong>
-        <span className="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-300">{count}</span>
-      </span>
-    </button>
-  );
+function ChoiceCard({ label, count, onClick, icon, kind="subject" }) {
+  const visual=studyVisual(label,kind);
+  return <button type="button" onClick={onClick} data-tone={visual.tone} className="mr-choice-card mr-study-choice">
+    <CardGlyph glyph={visual.glyph}/>
+    <span className="mr-card-copy"><strong>{label}</strong><small>{count}</small></span>
+  </button>;
 }
 function ExamDownload({ file, label, subtle = false }) {
   return (
@@ -228,21 +223,21 @@ export default function ExamLibrary() {
       </div>
 
       {step === "competition" ? (
-        <section aria-label="المسابقات" className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {competitions.map(({ name, count }) => <ChoiceCard key={name} label={name} count={count}
+        <section aria-label="المسابقات" className="mr-choice-grid">
+          {competitions.map(({ name, count }) => <ChoiceCard key={name} label={name} kind="exam" count={count}
             onClick={() => chooseCompetition(name)} />)}
         </section>
       ) : step === "branch" ? (
-        <section aria-label="الشعب" className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <section aria-label="الشعب" className="mr-choice-grid">
           {branches.map(value => <ChoiceCard key={value} label={branchTitle(value)}
             icon={Layers3} count={competitionFiles.filter(file => file.branches.includes(value)).length}
             onClick={() => remember({branch:value,year:""})} />)}
         </section>
       ) : step === "year" ? (
-        <section aria-label="السنوات" className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <section aria-label="السنوات" className="mr-choice-grid">
           {years.slice(0, showOlder ? undefined : 8).map(value => (
             <ChoiceCard key={value} label={yearLabel(value)} count={branchFiles.filter(file => file.yearGroup === value).length}
-              icon={BookOpen} onClick={() => remember({year:value})} />
+              kind="year" onClick={() => remember({year:value})} />
           ))}
           {years.length > 8 && <button type="button" onClick={() => setShowOlder(value => !value)}
             className="flex min-h-[92px] items-center justify-center gap-2 rounded-2xl border border-dashed border-mauri-green/40 bg-white p-3 text-sm font-black text-mauri-green dark:bg-[#12231a]">

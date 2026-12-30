@@ -2,6 +2,8 @@
 import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
+import CardGlyph from "../../components/common/CardGlyph";
+import {domainVisual} from "../../lib/cardVisuals.mjs";
 import Link from "next/link";
 import { STUDY_BOOK_FILES } from "../../data/study-library.mjs";
 
@@ -105,14 +107,14 @@ function chooseStage(s){navigateTo(s.id,s.grades[0]);window.scrollTo({top:0,beha
     <section className="app-shell identity-lesson-content py-3 sm:py-6">
       {!stage ? <>
         <div className="identity-lesson-heading"><p className="text-xs font-black text-emerald-100">{tx.library}</p><h1 className="mt-2 text-2xl font-black sm:text-4xl">{tx.chooseStage}</h1><p className="mt-3 max-w-2xl text-sm font-bold leading-7 text-emerald-50">{tx.chooseStageDesc}</p></div>
-        <div className="identity-stage-list mt-3 grid gap-3 sm:grid-cols-3">{STAGES.map(s=><button key={s.id} onClick={()=>chooseStage(s)} className="group rounded-[26px] border border-slate-200 bg-white p-6 text-start shadow-sm transition hover:-translate-y-1 hover:border-mauri-green hover:shadow-xl dark:border-white/10 dark:bg-[#12231a]"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-mauri-green/10 text-xl text-mauri-green">{s.icon}</span><strong className="mt-5 block text-xl font-black">{tx[s.id]}</strong><span className="mt-2 block text-sm font-bold text-slate-500 dark:text-slate-300">{tx[`${s.id}Desc`]}</span><span className="mt-5 block text-xs font-black text-mauri-green">{s.grades.reduce((n,g)=>n+catalogBooks.filter(b=>byGrade(b,g)).length,0)} {tx.books}</span></button>)}</div>
+        <div className="identity-stage-list mt-3 mr-choice-grid">{STAGES.map(s=><button key={s.id} onClick={()=>chooseStage(s)} data-tone={{primary:"teal",middle:"blue",secondary:"green"}[s.id]} className="mr-choice-card mr-stage-choice"><CardGlyph glyph={{primary:"school",middle:"book",secondary:"graduation"}[s.id]}/><strong className="mt-5 block text-xl font-black">{tx[s.id]}</strong><span className="mt-2 block text-sm font-bold text-slate-500 dark:text-slate-300">{tx[`${s.id}Desc`]}</span><span className="mt-5 block text-xs font-black text-mauri-green">{s.grades.reduce((n,g)=>n+catalogBooks.filter(b=>byGrade(b,g)).length,0)} {tx.books}</span></button>)}</div>
       </> : <>
         <button onClick={()=>navigateTo(null,null)} className="mb-4 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-mauri-green dark:border-white/10 dark:bg-[#12231a]">← {tx.backStages}</button>
         <div className="identity-lesson-heading"><p className="text-xs font-black text-emerald-100">{tx.library}</p><h1 className="mt-2 text-2xl font-black">{tx[stage.id]}</h1><p className="mt-2 text-sm font-bold text-emerald-50">{tx.chooseYear}</p></div>
         <div className={`identity-grade-list mt-3 grid gap-2 ${stage.grades.length===3?"grid-cols-3":stage.grades.length===4?"grid-cols-2 sm:grid-cols-4":"grid-cols-3 sm:grid-cols-6"}`}>{stage.grades.map(g=>{const c=catalogBooks.filter(b=>byGrade(b,g)).length;return <button key={g} onClick={()=>navigateTo(stageId,g)} className={`rounded-2xl border p-4 text-center transition ${grade===g?"border-mauri-green bg-mauri-green text-white shadow-lg":"border-slate-200 bg-white dark:border-white/10 dark:bg-[#12231a]"}`}><strong className="block text-sm font-black">{tx.grades[g]}</strong><span className="mt-1 block text-[11px] font-bold opacity-75">{c} {tx.books}</span></button>})}</div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><h2 className="text-xl font-black">{tx.grades[grade]} — {tx[stage.id]}</h2><p className="mt-1 text-sm font-bold text-slate-500 dark:text-slate-300">{books.length} {tx.available}</p></div><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tx.search} className="h-12 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm font-bold outline-none focus:border-mauri-green dark:border-white/10 dark:bg-[#12231a] sm:max-w-xs"/></div>
         <div className="identity-book-list mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{books.map(b=><article key={b.id||`${b.grade}-${b.subject}-${b.type}-${b.url}`}
-          className="flex min-w-0 min-h-44 flex-col rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#12231a]">
+          data-tone={domainVisual(b.subject).tone} className="mr-tinted flex min-w-0 min-h-44 flex-col rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#12231a]">
           <h3 className="break-words text-base font-black leading-7">{b.subject}</h3>
           <p className="mt-1 line-clamp-3 break-words text-sm font-semibold text-slate-500 dark:text-slate-300" title={b.title||b.type}>{b.title ? b.title.replace(/\.(pdf|docx?)$/i,"").replace(/_/g," ") : b.type}</p>
           <div className="mt-auto grid grid-cols-2 gap-2 pt-4">

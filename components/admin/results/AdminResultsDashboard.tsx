@@ -125,7 +125,7 @@ export default function AdminResultsDashboard() {
 
             <div className="admin-task-grid admin-task-grid-three">
               {ACTIONS.map((action) => (
-                <button className={`admin-task-card admin-task-card-${action.id}`} onClick={() => open(action.id)} type="button" key={action.id}>
+                <button data-tone={{publish:"green",manage:"blue",site:"gold"}[action.id]} className={`mr-tinted admin-task-card admin-task-card-${action.id}`} onClick={() => open(action.id)} type="button" key={action.id}>
                   <span className="admin-task-icon">{action.icon}</span>
                   <span className="admin-task-copy">
                     <strong>{action.title}</strong>

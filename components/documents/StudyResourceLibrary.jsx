@@ -1,4 +1,6 @@
 "use client";
+import CardGlyph from "../common/CardGlyph";
+import {studyVisual} from "../../lib/cardVisuals.mjs";
 import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
@@ -45,14 +47,11 @@ function yearName(value, text) {
   if (value.startsWith("school:")) return text.school + " " + value.slice(7);
   return value;
 }
-function ChoiceCard({ label, count, icon: Icon = FolderOpen, onClick }) {
-  return <button type="button" onClick={onClick}
-    className="group flex min-h-[92px] min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-mauri-green/40 hover:bg-emerald-50/40 dark:border-white/10 dark:bg-[#12231a] dark:hover:bg-emerald-500/10">
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mauri-green/10 text-mauri-green dark:text-emerald-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-    <span className="min-w-0 flex-1">
-      <strong className="block break-words text-sm font-black leading-6">{label}</strong>
-      <span className="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-300">{count}</span>
-    </span>
+function ChoiceCard({ label, count, onClick, icon, kind="subject" }) {
+  const visual=studyVisual(label,kind);
+  return <button type="button" onClick={onClick} data-tone={visual.tone} className="mr-choice-card mr-study-choice">
+    <CardGlyph glyph={visual.glyph}/>
+    <span className="mr-card-copy"><strong>{label}</strong><small>{count}</small></span>
   </button>;
 }
 
@@ -158,24 +157,24 @@ export default function StudyResourceLibrary() {
       <h3 className="mb-3 text-sm font-black text-slate-800 dark:text-slate-100">
         {step === "level" ? t.level : step === "branch" ? t.branch : step === "subject" ? t.subject : step === "type" ? t.type : t.files}
       </h3>
-      {step === "level" && <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      {step === "level" && <div className="mr-choice-grid">
         {STUDY_LEVELS.filter(value => STUDY_REFERENCE_FILES.some(file => file.level === value)).map(value =>
-          <ChoiceCard key={value} icon={GraduationCap} label={LEVEL_TITLES[lang][value]}
+          <ChoiceCard key={value} kind="level" label={LEVEL_TITLES[lang][value]}
             count={STUDY_REFERENCE_FILES.filter(file => file.level === value).length + " " + t.book}
             onClick={() => pickLevel(value)} />)}
       </div>}
-      {step === "branch" && <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      {step === "branch" && <div className="mr-choice-grid">
         {branches.map(value => <ChoiceCard key={value} icon={Layers3} label={branchName(value)}
           count={levelFiles.filter(file => file.branches.includes(value)).length + " " + t.book}
           onClick={() => pickBranch(value)} />)}
       </div>}
-      {step === "subject" && <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      {step === "subject" && <div className="mr-choice-grid">
         {subjects.map(value => <ChoiceCard key={value} icon={BookOpen} label={subjectName(value)}
           count={branchFiles.filter(file => file.subject === value).length + " " + t.book}
           onClick={() => pickSubject(value)} />)}
       </div>}
-      {step === "type" && <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {types.map(value => <ChoiceCard key={value} icon={FileText} label={t.types[value]}
+      {step === "type" && <div className="mr-choice-grid">
+        {types.map(value => <ChoiceCard key={value} kind="type" label={t.types[value]}
           count={subjectFiles.filter(file => file.placement === value).length + " " + t.book}
           onClick={() => remember({kind:value,year:"all"})} />)}
       </div>}

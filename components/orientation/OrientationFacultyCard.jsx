@@ -1,5 +1,7 @@
 "use client";
 
+import {domainVisual} from "../../lib/cardVisuals.mjs";
+import CardGlyph from "../common/CardGlyph";
 import { Building2, ChevronLeft, GraduationCap, MapPin } from "lucide-react";
 
 export default function OrientationFacultyCard({ faculty, onSelect }) {
@@ -7,16 +9,15 @@ export default function OrientationFacultyCard({ faculty, onSelect }) {
 
   return (
     <button
-      className="group relative min-w-0 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-4 text-right shadow-[0_12px_38px_rgba(15,23,42,.06)] transition duration-200 hover:-translate-y-1 hover:border-mauri-green/35 hover:shadow-[0_18px_44px_rgba(21,128,61,.12)] active:scale-[.985] dark:border-white/10 dark:bg-white/[.055]"
+      data-tone={domainVisual(faculty.faculty).tone}
+      className="mr-tinted group relative min-w-0 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-4 text-right shadow-[0_12px_38px_rgba(15,23,42,.06)] transition duration-200 hover:-translate-y-1 hover:border-mauri-green/35 hover:shadow-[0_18px_44px_rgba(21,128,61,.12)] active:scale-[.985] dark:border-white/10 dark:bg-white/[.055]"
       onClick={() => onSelect(faculty.key)}
       type="button"
     >
       <span className="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-emerald-100/70 blur-3xl transition group-hover:scale-125 dark:bg-emerald-400/10" aria-hidden="true" />
 
       <span className="relative flex min-w-0 items-start gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[18px] bg-mauri-green text-white shadow-[0_10px_24px_rgba(21,128,61,.24)]">
-          <GraduationCap className="h-6 w-6" />
-        </span>
+        <CardGlyph glyph={domainVisual(faculty.faculty).glyph}/>
         <span className="min-w-0 flex-1">
           <strong className="block text-lg font-black leading-7 text-slate-950 dark:text-white">
             {faculty.faculty}

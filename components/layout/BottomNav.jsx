@@ -63,7 +63,7 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     <nav className="mobile-bottom-nav identity-bottom-nav md:hidden" aria-label={fr?"Navigation principale":"التنقل الرئيسي"}>
       {moreOpen && <section className="identity-more">
         <div className="identity-more-heading"><strong>{fr?"Autres services":"خدمات أخرى"}</strong><button type="button" onClick={()=>setMoreOpen(false, { back: true })} aria-label={fr?"Fermer":"إغلاق"}><X/></button></div>
-        {secondary.map(item=><button type="button" key={item.key} onClick={()=>activate(item)}><span>{item.icon}</span>{item.label}</button>)}
+        {secondary.map(item=><button type="button" key={item.key} className="mr-tinted" data-tone={{lessons:"blue",toppers:"gold",calculator:"plum"}[item.key]} onClick={()=>activate(item)}><span>{item.icon}</span>{item.label}</button>)}
       </section>}
       <div className="identity-nav-track">
         {primary.map(item=><button type="button" key={item.key} onClick={()=>activate(item)} aria-current={isActive(item) ? "page" : undefined} aria-expanded={item.key==="more"?moreOpen:undefined} data-control-key={item.key} data-haptic><span className="identity-tab-icon">{item.icon}</span><span data-control-label>{item.label}</span></button>)}

@@ -1,5 +1,7 @@
 "use client";
 
+import CardGlyph from "../common/CardGlyph";
+import {programmeVisual} from "../../lib/cardVisuals.mjs";
 import Link from "next/link";
 import AcademicProgrammeDetail from "./AcademicProgrammeDetail";
 import { searchProgramme } from "../../lib/academicDirectory.mjs";
@@ -70,10 +72,10 @@ export default function AcademicCatalogue({ catalogue }) {
         {error ? <div className={panel}>تعذر تحميل التفاصيل. <button className={linkClass} onClick={()=>{setError(false);setRetry(x=>x+1);}}>إعادة المحاولة</button> · <button className={linkClass} onClick={close}>إغلاق</button></div> : detail ? <AcademicProgrammeDetail key={selected.institution+":"+selected.id} {...detail} close={close} onSelect={open}/> : <p role="status">جارٍ تحميل تفاصيل البرنامج…</p>}
       </section>}
       <p role="status" className="text-sm font-bold">{filtered.length} نتيجة</p>
-      <section className="academic-programmes grid gap-2 md:grid-cols-2">
-        {filtered.slice(0,limit).map(p=><button key={p.institution+":"+p.id} type="button" aria-pressed={selected?.institution===p.institution&&selected?.id===p.id} onClick={()=>open(p)} className={panel+" academic-programme text-right transition hover:border-mauri-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-mauri-green"}>
-          <span className="text-xs font-bold text-mauri-green dark:text-emerald-300">{DEGREES[p.degree]||p.degree}{p.level && " · "+p.level}</span>
-          <strong className="my-1 block leading-6">{p.ar}</strong><span lang="fr" dir="auto" className="block text-xs text-slate-600 dark:text-slate-300">{p.fr}</span><ChevronLeft className="academic-programme-arrow" aria-hidden="true"/><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
+      <section className="academic-programmes mr-choice-grid mr-programme-grid">
+        {filtered.slice(0,limit).map(p=><button key={p.institution+":"+p.id} type="button" aria-pressed={selected?.institution===p.institution&&selected?.id===p.id} onClick={()=>open(p)} data-tone={programmeVisual(p).tone} className={panel+" academic-programme mr-choice-card mr-programme-card"}>
+          <span className="mr-card-top"><CardGlyph glyph={programmeVisual(p).glyph}/><small className="mr-card-code">{DEGREES[p.degree]||p.degree}{p.level && " · "+p.level}</small><ChevronLeft size={16} aria-hidden="true"/></span>
+          <strong className="my-1 block leading-6">{p.ar}</strong><span lang="fr" dir="auto" className="mr-programme-fr">{p.fr}</span><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
         </button>)}
       </section>
       {!filtered.length && <p className={panel}>لا توجد نتائج مطابقة. غيّر البحث أو عوامل التصفية.</p>}
