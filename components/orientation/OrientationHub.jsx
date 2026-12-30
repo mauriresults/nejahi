@@ -185,6 +185,12 @@ export default function OrientationHub({ institutions, sources }) {
               </div>
             </section>
 
+            <Link href="/orientation/catalogue" prefetch={false} className="flex min-h-16 items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-4 font-black text-mauri-green dark:border-white/15 dark:bg-white/[.055] dark:text-emerald-300">
+              <BookOpen className="h-6 w-6 shrink-0" />
+              <span className="min-w-0 flex-1">دليل البرامج والمواد الجامعية <small className="mt-1 block font-medium text-slate-500 dark:text-slate-300">ليسانس، ماستر، دكتوراه والمقررات حسب الفصل</small></span>
+              <ChevronLeft className="h-5 w-5 shrink-0" />
+            </Link>
+
             <section className="orientation-counts grid grid-cols-3 gap-2.5">
               <Stat label="مؤسسة" value={institutions.length} />
               <Stat label="تخصصاً" value={new Set(institutions.flatMap((item) => item.specialties.map((specialty) => specialty.name))).size} />

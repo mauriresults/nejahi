@@ -1,0 +1,6 @@
+# Academic catalogue snapshot
+Collected on 2026-12-30 from the public academic directory at https://mesar.org/ar and its published catalogue data. Only factual fields are retained: institution and programme names/codes, degree, domain where supplied, semester/year, course titles, source links, numerical weights and units, and academic pathways. No Mesar code, artwork, logos, or editorial descriptions are included.
+- 34 institutions; 272 programme/pathway records, including preparatory and intermediate tracks; 138 with course lists; 4,950 course occurrences (shared courses can occur across paths); 24 domains, with incomplete programme-domain coverage.
+- The official orientation thresholds and the existing student result data are unchanged. Catalogue metadata is not proof of current accreditation, completeness or admission eligibility.
+- Source page links are attached to every programme. 266 have direct programme pages in the sitemap; six use institution landing pages. Original subject language and weight units are retained, and unknown weights are omitted. No course lists are inferred for missing programmes.
+- Static index and institution-specific JSON assets: no runtime dependency on Mesar, database, or external API. Review changes and official documents before refreshing; do not automatically scrape at request time.
