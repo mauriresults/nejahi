@@ -18,6 +18,8 @@ function ProgrammeDetail({ record, institution, close }) {
   const [subjectQuery, setSubjectQuery] = useState("");
   const terms = record.periods || [];
   const query = normalize(subjectQuery);
+  const subjectMatch = s => normalize([s.name, s.nameAr, s.code, s.module].join(" ")).includes(query);
+  const termStatus = t => t.status === "stage" ? "تدريب" : /review|partial|verif/i.test(t.status || "") ? "يحتاج مراجعة" : !t.subjects.length ? "غير متاح" : "";
   return (
     <section className={panel + " grid gap-4"} aria-labelledby="programme-heading">
       <div className="flex items-start justify-between gap-3">
@@ -35,25 +37,25 @@ function ProgrammeDetail({ record, institution, close }) {
       {institution.city?.ar && <p className="text-sm">المدينة: {institution.city.ar}{institution.affiliation?.ar && " · " + institution.affiliation.ar}</p>}
       {institution.documents?.length > 0 && <details><summary className="cursor-pointer font-bold">وثائق المؤسسة</summary><ul className="mt-2 grid gap-2">{institution.documents.map((d,i)=><li key={i}><a className={linkClass} href={d.url} target="_blank" rel="noopener noreferrer">{d.title || "وثيقة"}</a></li>)}</ul></details>}
       {record.language && <p className="text-sm">لغة الدراسة: {record.language}</p>}
-      {institution.degrees?.find(d=>d.type===record.degree)?.duration && <p className="text-sm">المدة: {institution.degrees.find(d=>d.type===record.degree).duration} سنوات</p>}
+      {(record.durationYears || institution.degrees?.find(d=>d.type===record.degree)?.duration) && <p className="text-sm">المدة: {record.durationYears || institution.degrees.find(d=>d.type===record.degree).duration} سنوات</p>}
       {record.previous?.length > 0 && <p className="text-sm">المسارات السابقة: {record.previous.join("، ")}</p>}
       {record.next?.length > 0 && <p className="text-sm">المسارات اللاحقة: {record.next.join("، ")}</p>}
       {record.review && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">بعض معلومات هذا البرنامج تحتاج إلى مراجعة.</p>}
-      <h3 className="font-black">المواد والفصول الدراسية</h3>
+      <div><h3 className="font-black">المواد والفصول الدراسية</h3><p className="text-xs text-slate-500 dark:text-slate-300">{terms.length} فصلًا مدرجًا · {record.subjectCount} مادة/مقرر</p></div>
       {terms.length === 0 ? <p className="text-sm text-slate-500 dark:text-slate-300">لم تتوفر قائمة مواد لهذا البرنامج في البيانات المستخرجة. راجع المؤسسة أو المصدر.</p> : <>
         <input className={control} type="search" aria-label="البحث في المواد" placeholder="ابحث عن مادة أو رمزها" value={subjectQuery} onChange={e=>setSubjectQuery(e.target.value)} />
         {terms.map((term,i)=>{
-          const subjects=term.subjects.filter(s=>normalize(s.name+" "+(s.code||"")).includes(query));
-          if(!subjects.length)return null;
+          const subjects=term.subjects.filter(subjectMatch);
+          if(query && !subjects.length)return null;
           return <details key={i} open={query ? true : undefined} className="rounded-xl border border-slate-200 p-3 dark:border-white/10">
-            <summary className="cursor-pointer font-bold">{term.level} · {term.term} ({subjects.length})</summary>
-            <ul className="mt-3 divide-y divide-slate-100 dark:divide-white/10">{subjects.map((s,j)=><li key={j} className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-sm">
-              <span dir="auto">{s.name}{s.code && <small className="ms-2 text-slate-500 dark:text-slate-300">{s.code}</small>}</span>
+            <summary className="cursor-pointer font-bold">{term.level} · {term.term} ({subjects.length}) {termStatus(term) && <small className="ms-2 text-slate-500 dark:text-slate-300">{termStatus(term)}</small>}</summary>
+            <>{term.note && <p dir="auto" className="mt-2 text-sm text-slate-600 dark:text-slate-300">{term.note}</p>}{!subjects.length && !term.note && <p className="mt-2 text-sm">لم ينشر المصدر المواد لهذا الفصل بعد.</p>}<ul className="mt-3 divide-y divide-slate-100 dark:divide-white/10">{subjects.map((s,j)=><li key={j} className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-sm">
+              <span className="min-w-0 flex-1" dir="auto">{s.nameAr || s.name}{s.nameAr && <small className="block text-slate-500 dark:text-slate-300">{s.name}</small>}{s.code && <small className="ms-2 text-slate-500 dark:text-slate-300">{s.code}</small>}{s.module && <small className="block text-slate-500 dark:text-slate-300">{s.module}</small>}</span>
               {s.weight != null && <span dir="auto" className="text-xs font-bold text-slate-600 dark:text-slate-300">{s.weight} {s.unit}{s.credits!=null && s.unit!=="crédits" && " · "+s.credits+" crédits"}{s.hours!=null && " · "+s.hours+" h/semaine"}</span>}
-            </li>)}</ul>
+            </li>)}</ul></>
           </details>;
         })}
-        {query && !terms.some(t=>t.subjects.some(s=>normalize(s.name+" "+(s.code||"")).includes(query))) && <p>لا توجد مادة مطابقة.</p>}
+        {query && !terms.some(t=>t.subjects.some(subjectMatch)) && <p>لا توجد مادة مطابقة.</p>}
       </>}
     </section>
   );
@@ -82,12 +84,12 @@ export default function AcademicCatalogue({ catalogue }) {
     if(!selected)return;
     detailRef.current?.scrollIntoView({block:"start",behavior:"smooth"});
     const controller=new AbortController();
-    fetch("/academic-catalogue/"+encodeURIComponent(selected.institution)+".json",{signal:controller.signal})
+    fetch("/academic-catalogue/"+encodeURIComponent(selected.institution)+".json?v="+encodeURIComponent(catalogue.sourceRevision),{signal:controller.signal})
       .then(r=>{if(!r.ok)throw Error("unavailable");return r.json();})
       .then(data=>{const p=data.programmes.find(p=>p.id===selected.id);if(!p)throw Error("missing");if(!controller.signal.aborted)setDetail({record:p,institution:data.institution});})
       .catch(()=>{if(!controller.signal.aborted)setError(true);});
     return ()=>controller.abort();
-  },[selected,retry]);
+  },[selected,retry,catalogue.sourceRevision]);
   const change=setter=>e=>{setter(e.target.value);setLimit(24);};
   function open(p){setError(false);setDetail(null);setSelectedKey(p.institution+":"+p.id);}
   function close(){setSelectedKey("",{back:true});setDetail(null);setError(false);}
@@ -99,15 +101,15 @@ export default function AcademicCatalogue({ catalogue }) {
         <h1 className="text-2xl font-black md:text-3xl">دليل البرامج والمواد الجامعية</h1>
         <p className="mt-2 text-sm">{catalogue.institutions.length} مؤسسة · {catalogue.programmes.length} برنامجًا ومسارًا · {catalogue.programmes.filter(p=>p.subjectCount>0).length} برنامجًا بمواد متاحة</p>
       </header>
-      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">بيانات أكاديمية مرجعية من مسار، جُمعت في {catalogue.asOf}. قد تكون بعض المقررات ناقصة أو قديمة؛ لا تمثل شروط القبول أو ضمان التوجيه. <a className={linkClass} href="https://mesar.org/ar" target="_blank" rel="noopener noreferrer">مسار</a> · <Link className={linkClass} href="/orientation/match">معدلات التوجيه السابقة</Link></p>
+      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">آخر مراجعة للمصدر مسار بتاريخ {catalogue.asOf}. بعض الفصول غير منشورة أو قيد التحقق؛ لا تمثل البيانات ضمان القبول. <a className={linkClass} href="https://mesar.org/ar" target="_blank" rel="noopener noreferrer">مسار</a> · <Link className={linkClass} href="/orientation/match">معدلات التوجيه السابقة</Link></p>
       <section className={panel+" academic-filters grid gap-3"}><div className="flex items-center justify-between gap-2"><h2 className="font-black">ابحث في الدليل</h2><button className="academic-reset" type="button" onClick={reset}><FilterX aria-hidden="true"/>إعادة التصفية</button></div>
         <label className="grid gap-1 text-sm font-bold">البحث<input className={control} value={query} onChange={change(setQuery)} type="search" placeholder="اسم التخصص أو المؤسسة بالعربية أو الفرنسية" /></label>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <label className="grid gap-1 text-sm font-bold">الشهادة<select className={control} value={degree} onChange={change(setDegree)}><option value="">جميع الشهادات</option>{Object.entries(DEGREES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
-          <label className="grid gap-1 text-sm font-bold">المؤسسة<select className={control} value={institution} onChange={change(setInstitution)}><option value="">جميع المؤسسات</option>{catalogue.institutions.map(i=><option key={i.id} value={i.id}>{i.ar}</option>)}</select></label>
-          <label className="grid gap-1 text-sm font-bold">المجال (إن توفر)<select className={control} value={domain} onChange={change(setDomain)}><option value="">جميع المجالات</option>{catalogue.domains.map(d=><option key={d.fr} value={d.fr}>{d.ar}</option>)}</select></label>
+        <details className="academic-filter-details"><summary className="cursor-pointer font-bold">تصفية حسب الشهادة والمؤسسة والمجال {(degree||institution||domain||withSubjects) && "• مفعّلة"}</summary><div className="grid gap-3 sm:grid-cols-3">
+          <label className="grid gap-1 text-sm font-bold">الشهادة<select aria-label="الشهادة" className={control} value={degree} onChange={change(setDegree)}><option value="">جميع الشهادات</option>{Object.entries(DEGREES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
+          <label className="grid gap-1 text-sm font-bold">المؤسسة<select aria-label="المؤسسة" className={control} value={institution} onChange={change(setInstitution)}><option value="">جميع المؤسسات</option>{catalogue.institutions.map(i=><option key={i.id} value={i.id}>{i.ar}</option>)}</select></label>
+          <label className="grid gap-1 text-sm font-bold">المجال (إن توفر)<select aria-label="المجال" className={control} value={domain} onChange={change(setDomain)}><option value="">جميع المجالات</option>{catalogue.domains.map(d=><option key={d.fr} value={d.fr}>{d.ar}</option>)}</select></label>
         </div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withSubjects} onChange={e=>{setWithSubjects(e.target.checked);setLimit(24);}}/> البرامج التي تتوفر موادها فقط</label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withSubjects} onChange={e=>{setWithSubjects(e.target.checked);setLimit(24);}}/> البرامج التي تتوفر موادها فقط</label></details>
       </section>
       {selected && <section ref={detailRef} aria-live="polite" className="grid scroll-mt-24 gap-2">
         {error ? <div className={panel}>تعذر تحميل التفاصيل. <button className={linkClass} onClick={()=>{setError(false);setRetry(x=>x+1);}}>إعادة المحاولة</button> · <button className={linkClass} onClick={close}>إغلاق</button></div> : detail ? <ProgrammeDetail key={selected.institution+":"+selected.id} {...detail} close={close}/> : <p role="status">جارٍ تحميل تفاصيل البرنامج…</p>}
@@ -116,7 +118,7 @@ export default function AcademicCatalogue({ catalogue }) {
       <section className="academic-programmes grid gap-2 md:grid-cols-2">
         {filtered.slice(0,limit).map(p=><button key={p.institution+":"+p.id} type="button" aria-pressed={selected?.institution===p.institution&&selected?.id===p.id} onClick={()=>open(p)} className={panel+" academic-programme text-right transition hover:border-mauri-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-mauri-green"}>
           <span className="text-xs font-bold text-mauri-green dark:text-emerald-300">{DEGREES[p.degree]||p.degree}</span>
-          <strong className="my-1 block leading-6">{p.ar}</strong><ChevronLeft className="academic-programme-arrow" aria-hidden="true"/><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
+          <strong className="my-1 block leading-6">{p.ar}</strong><span lang="fr" dir="auto" className="block text-xs text-slate-600 dark:text-slate-300">{p.fr}</span><ChevronLeft className="academic-programme-arrow" aria-hidden="true"/><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
         </button>)}
       </section>
       {!filtered.length && <p className={panel}>لا توجد نتائج مطابقة. غيّر البحث أو عوامل التصفية.</p>}
