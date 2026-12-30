@@ -525,3 +525,11 @@ html.dark .identity-home .identity-search :is(input,select) {border-color:#61776
   .identity-home .identity-service-list a {font-size:12px}
   #years .identity-year-list>a.identity-year-row small {font-size:11px}
 }
+.identity-home .identity-form-error {
+  color:#a23b2b;background:#fdf0eb;border-inline-start:3px solid currentColor;padding:7px 10px;border-radius:6px;
+}
+html.dark .identity-home .identity-form-error {color:#ffb7a1;background:#442d27}
+.identity-home .identity-search :is(input,select)[aria-invalid="true"] {border-color:#b34a38}
+html.dark .identity-home .identity-search :is(input,select)[aria-invalid="true"] {border-color:#ffb7a1}
+.app-background .result-official-page .info-tile>div>span {color:var(--identity-muted)!important;font-size:12px}
+.app-background .result-official-page .info-tile>div>strong {color:var(--identity-ink)!important;font-size:14px}
