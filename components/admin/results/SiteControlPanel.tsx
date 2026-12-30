@@ -63,12 +63,13 @@ export default function SiteControlPanel() {
   const [controls, setControls] = useState<Record<ControlKey, ControlState>>(DEFAULTS);
   const [status, setStatus] = useState("جاري تحميل إعدادات الموقع...");
   const [saving, setSaving] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("mauriresults-admin-secret") || "";
+    const stored = sessionStorage.getItem("mauriresults-admin-secret") || localStorage.getItem("mauriresults-admin-secret") || "";
     setSecret(stored);
     if (!stored) {
-      setStatus("أدخل ADMIN_SECRET في قسم الرفع أولًا، ثم أعد فتح الصفحة.");
+      setStatus("عد إلى لوحة إدارة النتائج وسجل الدخول.");
       return;
     }
 
@@ -77,6 +78,7 @@ export default function SiteControlPanel() {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "تعذر تحميل الإعدادات");
         setControls(fromRows(data.items || []));
+        setLoaded(true);
         setStatus("الإعدادات جاهزة.");
       })
       .catch((error) => setStatus(String(error.message || error)));
@@ -93,7 +95,7 @@ export default function SiteControlPanel() {
   }
 
   async function save() {
-    if (!secret) {
+    if (!secret || !loaded) {
       setStatus("ADMIN_SECRET غير موجود.");
       return;
     }
@@ -151,7 +153,7 @@ export default function SiteControlPanel() {
         <span className="site-control-count">{changedCount} تعديلات</span>
       </header>
 
-      <div className="site-control-grid">
+      <fieldset disabled={!loaded || saving} className="site-control-grid">
         {ITEMS.map((item) => (
           <article className={`site-control-item ${controls[item.key].visible ? "is-visible" : "is-hidden"}`} key={item.key}>
             <div className="site-control-item-head">
@@ -160,7 +162,7 @@ export default function SiteControlPanel() {
                 <small>{item.description}</small>
               </div>
               <label className="site-control-switch">
-                <input type="checkbox" checked={controls[item.key].visible} onChange={(event) => update(item.key, { visible: event.target.checked })} />
+                <input type="checkbox" aria-label={item.title} checked={controls[item.key].visible} onChange={(event) => update(item.key, { visible: event.target.checked })} />
                 <span aria-hidden="true" />
               </label>
             </div>
@@ -175,14 +177,14 @@ export default function SiteControlPanel() {
             <span className="site-control-state">{controls[item.key].visible ? "ظاهر في الموقع" : "مخفي من الموقع"}</span>
           </article>
         ))}
-      </div>
+      </fieldset>
 
       <div className="site-control-actions">
-        <button type="button" className="site-control-reset" onClick={reset} disabled={saving}>استعادة الافتراضي</button>
-        <button type="button" className="site-control-save" onClick={save} disabled={saving}>{saving ? "جاري الحفظ..." : "حفظ وتطبيق"}</button>
+        <button type="button" className="site-control-reset" onClick={reset} disabled={saving || !loaded}>استعادة الافتراضي</button>
+        <button type="button" className="site-control-save" onClick={save} disabled={saving || !loaded}>{saving ? "جاري الحفظ..." : "حفظ وتطبيق"}</button>
       </div>
 
-      <p className="site-control-status">{status}</p>
+      <p className="site-control-status" role="status">{status}</p>
     </section>
   );
 }

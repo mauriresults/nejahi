@@ -152,10 +152,10 @@ export default async function ExamYearPage({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
+    <main dir="rtl" className="min-h-screen bg-[#f5f8f5] px-4 py-8 text-[#17211b] dark:bg-[#0d1712] dark:text-white md:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <article className="mx-auto max-w-4xl rounded-[28px] border border-emerald-900/10 bg-white p-5 shadow-xl shadow-emerald-950/5 dark:border-white/10 dark:bg-[#122019] md:p-9">
+      <article className="mx-auto max-w-4xl rounded-2xl border border-emerald-900/10 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#122019] md:p-9">
         <nav aria-label="مسار الصفحة" className="mb-5 text-xs font-bold text-slate-500 dark:text-slate-400">
           <Link href="/" className="hover:text-[#14633f]">الرئيسية</Link>
           <span className="mx-2">/</span>
@@ -171,11 +171,15 @@ export default async function ExamYearPage({ params }) {
           </span>
         </div>
 
-        <h1 className="mt-3 text-3xl font-black leading-tight md:text-4xl">{page.heading}</h1>
+        <h1 className="mt-3 text-2xl font-black leading-relaxed md:text-4xl">{page.heading}</h1>
         <p className="mt-4 text-sm font-bold leading-8 text-slate-600 dark:text-slate-300">{page.description}</p>
         <p className="mt-2 text-xs font-bold text-slate-500 dark:text-slate-400">
           بالفرنسية: <span dir="ltr">Résultats {page.nameFr} Mauritanie {page.year}</span>
         </p>
+
+        <Link href={searchHref} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#14633f] px-5 text-base font-black text-white transition hover:bg-[#0f4f34]">
+          {ctaLabel}
+        </Link>
 
         <section className={`mt-6 rounded-2xl border p-4 ${isPublished ? "border-emerald-300/60 bg-emerald-50 dark:border-emerald-300/20 dark:bg-emerald-300/5" : "border-amber-300/60 bg-amber-50 dark:border-amber-300/20 dark:bg-amber-300/5"}`}>
           <h2 className="text-base font-black">
@@ -188,9 +192,7 @@ export default async function ExamYearPage({ params }) {
           </p>
         </section>
 
-        <Link href={searchHref} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-[#14633f] px-5 text-sm font-black text-white transition hover:bg-[#0f4f34]">
-          {ctaLabel}
-        </Link>
+
 
         <section className="mt-8 rounded-2xl border border-emerald-900/10 bg-emerald-50/70 p-4 dark:border-white/10 dark:bg-white/5">
           <h2 className="text-lg font-black">طريقة البحث</h2>
@@ -228,7 +230,7 @@ export default async function ExamYearPage({ params }) {
           <h2 className="text-lg font-black">نتائج المسابقات الوطنية 2026</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {relatedLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-full border border-emerald-900/10 px-4 py-2 text-xs font-black text-[#14633f] hover:border-emerald-600 dark:border-white/10 dark:text-emerald-300">
+              <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center rounded-xl border border-emerald-900/10 px-4 py-2 text-sm font-black text-[#14633f] hover:border-emerald-600 dark:border-white/10 dark:text-emerald-300">
                 {item.label}
               </Link>
             ))}
