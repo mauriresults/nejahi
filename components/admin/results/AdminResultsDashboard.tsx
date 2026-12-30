@@ -1,5 +1,6 @@
 "use client";
 
+import { useNavigationState } from "../../../hooks/useNavigationState";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import FastResultsUploadApplication from "./FastResultsUploadApplication";
 import PublishedResultsManager from "./PublishedResultsManager";
@@ -47,7 +48,9 @@ const TITLES: Record<View, string> = {
 };
 
 export default function AdminResultsDashboard() {
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useNavigationState<View>("adminResults", "home");
+  const [visited, setVisited] = useState<View[]>([]);
+  useEffect(() => { if (view !== "home") setVisited(old => old.includes(view) ? old : [...old, view]); }, [view]);
   const [secret, setSecret] = useState("");
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -82,7 +85,8 @@ export default function AdminResultsDashboard() {
     setSecret("");
     setDraft("");
     setError("");
-    setView("home");
+    setView("home", { replace: true });
+    setVisited([]);
   }
 
   function open(next: View) {
@@ -112,7 +116,8 @@ export default function AdminResultsDashboard() {
             {error && <p role="alert" className="mr-admin-error">{error}</p>}
             <button disabled={busy || !draft.trim()} type="submit">{busy ? "جاري التحقق..." : "دخول"}</button>
           </form>
-        ) : view === "home" ? (
+        ) : (<>
+          {view === "home" && (
           <section className="admin-task-home">
             <div className="admin-task-intro">
               <h2>ماذا تريد أن تفعل؟</h2>
@@ -131,22 +136,22 @@ export default function AdminResultsDashboard() {
               ))}
             </div>
           </section>
-        ) : (
-          <section className="admin-workspace">
+        )}
+          <section className="admin-workspace" hidden={view === "home"} style={view === "home" ? { display: "none" } : undefined}>
             <div className="admin-workspace-bar">
-              <button type="button" onClick={() => open("home")} className="admin-workspace-back">→ رجوع</button>
+              <button type="button" onClick={() => setView("home", { back: true })} className="admin-workspace-back">→ رجوع</button>
               <div>
                 <h2>{TITLES[view]}</h2>
               </div>
             </div>
 
             <div className="admin-workspace-content">
-              {view === "publish" && <FastResultsUploadApplication />}
-              {view === "manage" && <PublishedResultsManager />}
-              {view === "site" && <SiteControlPanel />}
+              {(view === "publish" || visited.includes("publish")) && <div hidden={view !== "publish"} style={{ display: view === "publish" ? "contents" : "none" }}><FastResultsUploadApplication /></div>}
+              {(view === "manage" || visited.includes("manage")) && <div hidden={view !== "manage"} style={{ display: view === "manage" ? "contents" : "none" }}><PublishedResultsManager /></div>}
+              {(view === "site" || visited.includes("site")) && <div hidden={view !== "site"} style={{ display: view === "site" ? "contents" : "none" }}><SiteControlPanel /></div>}
             </div>
           </section>
-        )}
+        </>)}
       </section>
     </main>
   );

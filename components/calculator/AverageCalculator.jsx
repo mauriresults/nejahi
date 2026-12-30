@@ -1,4 +1,5 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 
 import { useMemo, useState } from "react";
 
@@ -88,7 +89,7 @@ export default function AverageCalculator() {
   const [track, setTrack] = useState("SN");
   const [scores, setScores] = useState({});
   const [skipSport, setSkipSport] = useState(false);
-  const [showResult, setShowResult] = useState(false);
+  const [showResult, setShowResult] = useNavigationState("calculatorResult", false);
 
   const selected = TRACKS[track];
 
@@ -121,19 +122,19 @@ export default function AverageCalculator() {
   function changeTrack(next) {
     setTrack(next);
     setScores({});
-    setShowResult(false);
+    setShowResult(false, { replace: true });
     setSkipSport(false);
   }
 
   function updateScore(subject, value) {
     if (value === "") {
       setScores((current) => ({ ...current, [subject]: "" }));
-      setShowResult(false);
+      setShowResult(false, { replace: true });
       return;
     }
     const number = Math.min(20, Math.max(0, Number(value)));
     setScores((current) => ({ ...current, [subject]: Number.isFinite(number) ? String(number) : "" }));
-    setShowResult(false);
+    setShowResult(false, { replace: true });
   }
 
   return (
@@ -206,7 +207,7 @@ export default function AverageCalculator() {
               <strong>لم أحضر الرياضة البدنية</strong>
               <small>سيتم حذف معامل الرياضة من الحساب.</small>
             </span>
-            <input type="checkbox" checked={skipSport} onChange={(event) => { setSkipSport(event.target.checked); setShowResult(false); }} />
+            <input type="checkbox" checked={skipSport} onChange={(event) => { setSkipSport(event.target.checked); setShowResult(false, { replace: true }); }} />
           </label>
 
           <div className="calculator-progress" aria-live="polite">
@@ -220,7 +221,7 @@ export default function AverageCalculator() {
             احسب المعدل
           </button>
 
-          <button className="calculator-reset" type="button" onClick={() => { setScores({}); setSkipSport(false); setShowResult(false); }} aria-label="مسح جميع الدرجات المدخلة">مسح الدرجات</button>
+          <button className="calculator-reset" type="button" onClick={() => { setScores({}); setSkipSport(false); setShowResult(false, { replace: true }); }} aria-label="مسح جميع الدرجات المدخلة">مسح الدرجات</button>
           </div>
 
           {showResult && (

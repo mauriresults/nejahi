@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import Link from "next/link";
 import LogoMark from "../common/LogoMark";
@@ -56,6 +57,7 @@ export default function IntegratedSectionShell({ children, section = "general" }
   }, [lang]);
 
   function goBack() {
+    if (backNavigation()) return;
     // The section header must navigate one card level, not leave the lesson area.
     // Unlike ordinary browser history, this also works for a directly shared deep link.
     if (section === "lessons" && window.location.pathname === "/lessons") {
@@ -78,12 +80,12 @@ export default function IntegratedSectionShell({ children, section = "general" }
         clear("stage", "grade"); changed = true;
       }
       if (changed) {
-        window.history.pushState({ ...window.history.state }, "", url.pathname + url.search + url.hash);
+        pushNavigation(url, {}, { replace: true });
         window.dispatchEvent(new PopStateEvent("popstate"));
         return;
       }
     }
-    if (window.history.length > 1) window.history.back();
+    if (document.referrer && new URL(document.referrer).origin === location.origin) window.history.back();
     else window.location.href = "/";
   }
 

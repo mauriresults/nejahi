@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -96,7 +97,7 @@ export default function LessonsExplorer(){
   const tx=T[lang]; const stage=STAGES.find(s=>s.id===stageId);
   const books=useMemo(()=>catalogBooks.filter(b=>byGrade(b,grade)&&(!query.trim()||`${b.subject} ${b.type} ${b.title||""}`.toLowerCase().includes(query.trim().toLowerCase()))),[grade,query]);
   function navigateTo(stage, nextGrade){
-  window.history.pushState({ ...window.history.state }, "", lessonPath(stage, nextGrade));
+  if (!stage) { if (backNavigation()) return; backOrReplace(lessonPath(stage, nextGrade)); } else pushNavigation(lessonPath(stage, nextGrade));
   setStageId(stage);setGrade(nextGrade);setQuery("");
 }
 function chooseStage(s){navigateTo(s.id,s.grades[0]);window.scrollTo({top:0,behavior:"smooth"});}

@@ -1,11 +1,12 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 import { useEffect, useState } from "react";
 import { Compass, MoreHorizontal, X, BookOpen, Calculator, Award } from "lucide-react";
 import { ChartIcon, HomeIcon, SearchIcon } from "../common/icons";
 
 export default function BottomNav({ activeView, onNavigate, text = {}, lang, section }) {
   const fr = lang === "fr" || text.home === "Accueil";
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useNavigationState("bottomMore", false);
   const [quickSearchActive, setQuickSearchActive] = useState(false);
   const primary = [
     { key:"home", label:fr?"Accueil":"الرئيسية", icon:<HomeIcon/>, href:"/", view:"home" },
@@ -24,10 +25,10 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     return () => document.body.classList.remove("has-expanded-bottom-nav");
   }, []);
   useEffect(() => {
-    const close = e => { if(e.key === "Escape") setMoreOpen(false); };
+    const close = e => { if(e.key === "Escape" && moreOpen) setMoreOpen(false, { back: true }); };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
-  }, []);
+  }, [moreOpen, setMoreOpen]);
   useEffect(() => {
     const sync = () => setQuickSearchActive(window.location.pathname === "/" && window.location.hash === "#quick-search");
     sync();
@@ -41,10 +42,15 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     };
   }, []);
   function activate(item) {
-    if (item.key === "more") { setMoreOpen(v => !v); return; }
-    setMoreOpen(false);
-    if (item.view && onNavigate) onNavigate(item.view);
-    else window.location.href = item.href;
+    if (item.key === "more") { setMoreOpen(!moreOpen, { back: moreOpen }); return; }
+    const go = () => {
+      if (item.view && onNavigate) onNavigate(item.view);
+      else window.location.href = item.href;
+    };
+    if (moreOpen) {
+      setMoreOpen(false, { replace: true });
+    }
+    go();
   }
   function isActive(item) {
     if(item.key === "more") return secondary.some(i => i.key === (section || activeView));
@@ -53,10 +59,10 @@ export default function BottomNav({ activeView, onNavigate, text = {}, lang, sec
     return item.key === (section || activeView);
   }
   return <>
-    {moreOpen && <button type="button" className="identity-nav-overlay" aria-label={fr?"Fermer le menu":"إغلاق القائمة"} onClick={()=>setMoreOpen(false)}/>}
+    {moreOpen && <button type="button" className="identity-nav-overlay" aria-label={fr?"Fermer le menu":"إغلاق القائمة"} onClick={()=>setMoreOpen(false, { back: true })}/>}
     <nav className="mobile-bottom-nav identity-bottom-nav md:hidden" aria-label={fr?"Navigation principale":"التنقل الرئيسي"}>
       {moreOpen && <section className="identity-more">
-        <div className="identity-more-heading"><strong>{fr?"Autres services":"خدمات أخرى"}</strong><button type="button" onClick={()=>setMoreOpen(false)} aria-label={fr?"Fermer":"إغلاق"}><X/></button></div>
+        <div className="identity-more-heading"><strong>{fr?"Autres services":"خدمات أخرى"}</strong><button type="button" onClick={()=>setMoreOpen(false, { back: true })} aria-label={fr?"Fermer":"إغلاق"}><X/></button></div>
         {secondary.map(item=><button type="button" key={item.key} onClick={()=>activate(item)}><span>{item.icon}</span>{item.label}</button>)}
       </section>}
       <div className="identity-nav-track">

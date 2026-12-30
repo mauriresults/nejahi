@@ -1,4 +1,5 @@
 "use client";
+import { useNavigationState } from "../../hooks/useNavigationState";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -58,10 +59,10 @@ export default function OrientationExplorer() {
   const [savedIds, setSavedIds] = useState([]);
   const [compareIds, setCompareIds] = useState([]);
   const [hydrated, setHydrated] = useState(false);
-  const [submitted, setSubmitted] = useState(hasInitialData);
+  const [submitted, setSubmitted] = useNavigationState("orientationSubmitted", hasInitialData);
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [formError, setFormError] = useState("");
-  const [selectedFacultyKey, setSelectedFacultyKey] = useState("");
+  const [selectedFacultyKey, setSelectedFacultyKey] = useNavigationState("orientationFaculty", "");
   const [showAmbitious, setShowAmbitious] = useState(false);
   const resultsRef = useRef(null);
 
@@ -177,7 +178,7 @@ export default function OrientationExplorer() {
   );
 
   useEffect(() => {
-    if (selectedFacultyKey && !selectedFaculty) setSelectedFacultyKey("");
+    if (selectedFacultyKey && !selectedFaculty) setSelectedFacultyKey("", { replace: true });
   }, [selectedFaculty, selectedFacultyKey]);
 
   function toggleSaved(id) {
@@ -199,7 +200,7 @@ export default function OrientationExplorer() {
     setQuery("");
     setSort("recommended");
     setSavedOnly(false);
-    setSelectedFacultyKey("");
+    setSelectedFacultyKey("", { replace: true });
     setShowAmbitious(false);
   }
 
@@ -219,16 +220,16 @@ export default function OrientationExplorer() {
     setFormError("");
     setSubmitted(true);
     setAdvancedOpen(false);
-    setSelectedFacultyKey("");
+    setSelectedFacultyKey("", { replace: true });
     setShowAmbitious(false);
     window.setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   }
 
   function editStudentData() {
-    setSubmitted(false);
+    setSubmitted(false, { back: true });
     setAdvancedOpen(false);
     setFormError("");
-    setSelectedFacultyKey("");
+    setSelectedFacultyKey("", { replace: true });
     setShowAmbitious(false);
   }
 
@@ -238,7 +239,7 @@ export default function OrientationExplorer() {
   }
 
   function returnToFaculties() {
-    setSelectedFacultyKey("");
+    setSelectedFacultyKey("", { back: true });
     window.setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }
 

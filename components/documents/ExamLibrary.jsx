@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -180,7 +181,7 @@ export default function ExamLibrary() {
     return result.sort((a, b) => String(a.subject).localeCompare(String(b.subject), "ar"));
   }, [filtered]);
 
-  function remember(next) {
+  function remember(next, replace = false) {
     const state = { competition, branch, year, ...next };
     const url = new URL(window.location.href);
     url.searchParams.set("tab", "exams");
@@ -188,7 +189,7 @@ export default function ExamLibrary() {
       if (state[key]) url.searchParams.set(key, state[key]);
       else url.searchParams.delete(key);
     }
-    window.history.pushState({ ...window.history.state }, "", url.pathname + url.search + url.hash);
+    pushNavigation(url, {}, { replace });
     setCompetition(state.competition);setBranch(state.branch);setYear(state.year);
     setShowOlder(false);setShown(PAGE);setDownloadError("");
   }
@@ -196,9 +197,10 @@ export default function ExamLibrary() {
     remember({ competition:value, branch:"", year:"" });
   }
   function goBack() {
-    if (year) { remember({ year:"" }); return; }
-    if (branch) { remember({ branch:"" }); return; }
-    remember({ competition:"",branch:"",year:"" });
+    if (backNavigation()) return;
+    if (year) { remember({ year:"" }, true); return; }
+    if (branch) { remember({ branch:"" }, true); return; }
+    remember({ competition:"",branch:"",year:"" }, true);
   }
 
   if (loading) return <div role="status" className="flex min-h-32 items-center justify-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-300">

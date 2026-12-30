@@ -1,4 +1,5 @@
 "use client";
+import { pushNavigation, backNavigation, backOrReplace } from "../../lib/navigationHistory.mjs";
 
 import { BookOpen, ClipboardCheck, LibraryBig } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -66,7 +67,7 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
     for (const param of ["stage", "grade", "level", "subject", "kind", "competition", "branch", "year"]) {
       url.searchParams.delete(param);
     }
-    window.history.pushState({ ...window.history.state }, "", `${url.pathname}${url.search}${url.hash}`);
+    pushNavigation(url);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
