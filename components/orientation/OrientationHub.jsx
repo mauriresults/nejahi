@@ -184,7 +184,8 @@ export default function OrientationHub({ institutions, sources, catalogueSummary
                   {[[ "12,856", "طالبًا موجّهًا"],["153","تكوينًا"],["36","مؤسسة"],["6","دول"]].map(([value,label])=><div key={label}><strong dir="ltr">{value}</strong><small>{label}</small></div>)}
                 </div>
                 <p className="orientation-source-note">لقطة من منصة الوزارة بتاريخ 30 ديسمبر 2026 للعام الجامعي 2026–2027 (ليسانس). الرتب التاريخية تختلف عن معدلات الباك ولا تضمن القبول.</p>
-                <a className="orientation-source-link" href="https://etudiants-mesrs.app/affectations-stats" target="_blank" rel="noopener noreferrer">استكشاف السنوات والماستر وحسب الرتبة في منصة الوزارة <ExternalLink aria-hidden="true"/></a>
+                <Link className="orientation-source-link" href="/orientation/stats" prefetch={false}>عرض إحصاءات الليسانس والماستر حسب السنة والشعبة <ChevronLeft aria-hidden="true"/></Link>
+                <a className="orientation-source-link" href="https://etudiants-mesrs.app/affectations-stats" target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي <ExternalLink aria-hidden="true"/></a>
               </div>
             </details>
 
