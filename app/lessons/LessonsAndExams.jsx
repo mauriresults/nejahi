@@ -93,16 +93,16 @@ export default function LessonsAndExams({ initialTab = "lessons" }) {
         </header>
 
         <div className="identity-library-tabs mt-3 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-white/5">
-          <button className={`rounded-xl px-2 py-3 text-start transition ${tab === "lessons" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} onClick={() => selectTab("lessons")} type="button" aria-pressed={tab === "lessons"}>
-            <span className="flex items-center gap-2 text-sm font-black sm:text-base"><BookOpen className="hidden h-5 w-5 sm:block" aria-hidden="true" />{text.lessons}</span>
+          <button className={`rounded-xl px-2 py-3 text-start transition ${tab === "lessons" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} data-tone="green" onClick={() => selectTab("lessons")} type="button" aria-pressed={tab === "lessons"}>
+            <span className="flex items-center gap-2 text-sm font-black sm:text-base"><BookOpen className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />{text.lessons}</span>
             <span className="mt-1 hidden text-xs font-semibold opacity-80 sm:block">{text.lessonsDesc}</span>
           </button>
-          <button className={`rounded-xl px-2 py-3 text-start transition ${tab === "exams" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} onClick={() => selectTab("exams")} type="button" aria-pressed={tab === "exams"}>
-            <span className="flex items-center gap-2 text-sm font-black sm:text-base"><ClipboardCheck className="hidden h-5 w-5 sm:block" aria-hidden="true" />{text.exams}</span>
+          <button className={`rounded-xl px-2 py-3 text-start transition ${tab === "exams" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} data-tone="blue" onClick={() => selectTab("exams")} type="button" aria-pressed={tab === "exams"}>
+            <span className="flex items-center gap-2 text-sm font-black sm:text-base"><ClipboardCheck className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />{text.exams}</span>
             <span className="mt-1 hidden text-xs font-semibold opacity-80 sm:block">{text.examsDesc}</span>
           </button>
-          <button className={`rounded-xl px-2 py-3 text-start transition sm:px-3 ${tab === "resources" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} onClick={() => selectTab("resources")} type="button" aria-pressed={tab === "resources"}>
-            <span className="flex items-center gap-2 text-xs font-black sm:text-base"><LibraryBig className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden="true" />{text.resources}</span>
+          <button className={`rounded-xl px-2 py-3 text-start transition sm:px-3 ${tab === "resources" ? "bg-mauri-green text-white shadow-lg shadow-emerald-900/15" : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"}`} data-tone="plum" onClick={() => selectTab("resources")} type="button" aria-pressed={tab === "resources"}>
+            <span className="flex items-center gap-2 text-xs font-black sm:text-base"><LibraryBig className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />{text.resources}</span>
             <span className="mt-1 hidden text-xs font-semibold opacity-80 sm:block">{text.resourcesDesc}</span>
           </button>
         </div>

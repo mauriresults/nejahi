@@ -1,0 +1,103 @@
+/* A compact academic directory: semantic color and consistent icon families, not decoration. */
+:root {
+ --card-ink:#125a42;--card-fill:#e8f5ec;--card-icon:#d5eddd;--card-line:#a9d5b8;
+}
+[data-tone="green"] {--card-ink:#135e3f;--card-fill:#e8f5ec;--card-icon:#cfeadd;--card-line:#a8d6bc}
+[data-tone="blue"] {--card-ink:#245ba0;--card-fill:#eaf2fd;--card-icon:#d5e5fa;--card-line:#b4cdef}
+[data-tone="teal"] {--card-ink:#126c6b;--card-fill:#e4f5f3;--card-icon:#c5ebe6;--card-line:#a2d6d1}
+[data-tone="gold"] {--card-ink:#8a560f;--card-fill:#fff3da;--card-icon:#f9e3ad;--card-line:#e8ca83}
+[data-tone="plum"] {--card-ink:#65429a;--card-fill:#f2ecfb;--card-icon:#e6d9f8;--card-line:#cebae9}
+[data-tone="rose"] {--card-ink:#98465d;--card-fill:#fcecf0;--card-icon:#f5d7df;--card-line:#e6b4c3}
+[data-tone="slate"] {--card-ink:#456378;--card-fill:#edf3f6;--card-icon:#dbe8ef;--card-line:#bdd1de}
+html.dark [data-tone="green"] {--card-ink:#a7e3bf;--card-fill:#21392d;--card-icon:#2c5140;--card-line:#47735b}
+html.dark [data-tone="blue"] {--card-ink:#b7d5ff;--card-fill:#233449;--card-icon:#314c6e;--card-line:#4e6d94}
+html.dark [data-tone="teal"] {--card-ink:#a1e2de;--card-fill:#1c3838;--card-icon:#285354;--card-line:#447776}
+html.dark [data-tone="gold"] {--card-ink:#f5d796;--card-fill:#3e3424;--card-icon:#58472c;--card-line:#856a3c}
+html.dark [data-tone="plum"] {--card-ink:#d7c3ff;--card-fill:#342b46;--card-icon:#49375f;--card-line:#715c8d}
+html.dark [data-tone="rose"] {--card-ink:#ffc2d1;--card-fill:#402c35;--card-icon:#603c4b;--card-line:#825464}
+html.dark [data-tone="slate"] {--card-ink:#c6dce8;--card-fill:#2b383f;--card-icon:#3d515d;--card-line:#576f7d}
+.mr-choice-grid,.orientation-paths {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+.mr-choice-grid>* {min-width:0}
+:where(.app-background,.mauri-unified-route) .mr-choice-card,
+.mr-choice-card {
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;
+ min-width:0;min-height:116px;padding:12px!important;text-align:start;overflow-wrap:anywhere;
+ border:1px solid var(--card-line)!important;border-radius:14px!important;background:var(--card-fill)!important;color:var(--identity-ink)!important;
+ box-shadow:0 2px 5px #142e2110!important;transition:border-color .16s,box-shadow .16s;position:relative;
+}
+.mr-choice-card:hover,.mr-choice-card:focus-visible {border-color:var(--card-ink)!important;box-shadow:0 3px 9px #142e211c!important}
+.mr-choice-card[aria-pressed="true"] {outline:2px solid var(--card-ink);outline-offset:1px}
+.mr-card-glyph,.mr-choice-card.orientation-path>svg:first-child {
+ display:grid!important;place-items:center;width:40px!important;height:40px!important;flex:none;padding:8px!important;border-radius:11px!important;
+ background:var(--card-icon)!important;color:var(--card-ink)!important;
+}
+.mr-card-glyph svg {width:22px;height:22px;stroke:currentColor}
+.mr-card-top {display:flex;align-items:center;gap:6px;min-width:0;color:var(--card-ink)}
+.mr-card-top>svg:last-child {margin-inline-start:auto;flex:none}
+.mr-card-code {font-size:10px!important;line-height:1.35!important;font-weight:700;color:var(--card-ink);overflow-wrap:anywhere}
+.mr-card-copy {display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;text-align:start}
+.mr-choice-card strong {font-size:14px!important;line-height:1.53!important;font-weight:750!important;color:var(--identity-ink)!important;text-wrap:pretty;overflow-wrap:anywhere}
+.mr-choice-card small {font-size:11px!important;line-height:1.5!important;color:var(--identity-muted)!important;font-weight:500}
+.mr-card-copy>small:last-child {margin-block-start:auto!important;padding-block-start:4px;color:var(--card-ink)!important;font-weight:650}
+.mr-programme-card .mr-programme-fr {display:block;font-size:11px;line-height:1.45;font-weight:400;overflow-wrap:anywhere;color:var(--identity-muted)}
+.mr-programme-card.academic-programme {padding:12px!important;min-height:132px}
+.mr-institution-card .academic-institution-icon {width:46px;height:46px;border-radius:10px;background:var(--card-icon);color:var(--card-ink)}
+.mr-institution-card .academic-institution-mark {background:white;padding:4px}
+.mr-institution-card {min-height:132px}
+.mr-choice-card.orientation-path {min-height:116px;gap:7px!important}
+.mr-choice-card.orientation-path>svg:last-child {position:absolute;inset-inline-end:12px;top:22px;color:var(--card-ink)}
+.mr-choice-card.orientation-path>span {display:grid;gap:2px}
+.app-background .identity-exam-list .exam-card.mr-exam-choice {
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-height:112px!important;padding:12px!important;
+ border:1px solid var(--card-line)!important;border-radius:14px!important;background:var(--card-fill)!important;
+}
+.app-background .identity-exam-list .mr-exam-choice strong {font-size:15px!important;line-height:1.5!important;overflow-wrap:anywhere}
+.app-background .identity-exam-list .mr-exam-choice small {font-size:11px!important;line-height:1.55!important}
+.mr-exam-choice .identity-exam-arrow {position:absolute;inset-inline-end:12px;top:20px;color:var(--card-ink)}
+.mr-exam-choice .identity-exam-description {padding:0!important;width:auto!important}
+.mr-study-choice {min-height:112px}
+.mr-tinted,[data-tone].stats-result {background:var(--card-fill)!important;border-color:var(--card-line)!important}
+.mr-tinted .mr-card-glyph,.mr-tinted .identity-year-icon,.mr-tinted .admin-task-icon,.identity-more>button.mr-tinted span,.mr-tinted.stat-chip>span:first-child {background:var(--card-icon)!important;color:var(--card-ink)!important}
+html #years .identity-year-list>a.identity-year-row.mr-tinted,html.dark #years .identity-year-list>a.identity-year-row.mr-tinted {background:var(--card-fill)!important;border-color:var(--card-line)!important;border-radius:12px!important;box-shadow:none!important}
+html #years .identity-year-list>a.identity-year-row.mr-tinted strong {color:var(--card-ink)!important}
+.app-background .identity-metric-grid .analytics-metric-button.mr-tinted {background:var(--card-fill)!important;border-color:var(--card-line)!important;display:grid;gap:6px;min-height:128px!important}
+.app-background .identity-metric-grid .analytics-metric-button.mr-tinted strong {color:var(--card-ink)!important;margin-top:0!important}
+.identity-metric-grid .mr-card-glyph {width:33px!important;height:33px!important;padding:5px!important}
+.identity-metric-grid .mr-card-glyph svg {color:var(--card-ink)!important}
+.identity-more {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.identity-more-heading {grid-column:1/-1}
+.identity-more>button.mr-tinted {border:1px solid var(--card-line);border-radius:10px;min-height:58px;font-size:12px;padding:8px}
+.mauri-unified-route .identity-stage-list .mr-stage-choice {display:flex!important;flex-direction:column!important;align-items:stretch!important;background:var(--card-fill)!important;border-color:var(--card-line)!important;color:var(--identity-ink)!important;gap:6px!important;min-height:132px!important;padding:12px!important}
+.mauri-unified-route .identity-stage-list .mr-stage-choice strong {font-size:15px!important}
+.mauri-unified-route .identity-stage-list .mr-stage-choice>span:nth-child(n+3) {font-size:11px!important;margin:0!important}
+.identity-library-tabs button[data-tone]:not([aria-pressed="true"]) {background:var(--card-fill)!important;color:var(--card-ink)!important}
+.identity-library-tabs button>span:first-child {justify-content:center;gap:4px;white-space:normal}
+.mr-admin .admin-task-card.mr-tinted {background:var(--card-fill)!important;border-color:var(--card-line)!important;border-block-start:3px solid var(--card-ink)!important}
+.mr-admin .admin-task-card.mr-tinted .admin-task-icon {color:var(--card-ink)!important;background:var(--card-icon)!important}
+@media(min-width:768px) {
+ .mr-choice-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+ .orientation-paths {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .mr-choice-card {padding:16px!important;min-height:128px}
+ .mr-choice-card strong {font-size:16px!important}
+ .mr-choice-card small,.mr-programme-card .mr-programme-fr {font-size:12px!important}
+ .app-background .identity-exam-list .exam-card.mr-exam-choice {padding:16px!important;min-height:150px!important}
+}
+@media(max-width:599px) {
+ .mr-exam-choice .identity-exam-description small {display:none!important}
+ .mr-programme-grid .mr-programme-fr {display:none!important}
+ .mr-programme-card .mr-card-copy strong {font-size:13px!important;line-height:1.55!important}
+ .mr-programme-card .mr-card-code {font-size:10px!important}
+ .mr-programme-card {min-height:116px}
+}
+@media(max-width:330px) {
+ .mr-choice-grid,.orientation-paths {gap:7px!important}
+ .mr-choice-card {padding:9px!important}
+ .mr-card-glyph {width:34px!important;height:34px!important;padding:6px!important}
+}
+@media(prefers-reduced-motion:reduce) {.mr-choice-card {transition:none!important}}
+/* Earlier section-specific rules used !important; respect the new semantic palette. */
+.academic-catalogue .academic-programme.mr-choice-card {background:var(--card-fill)!important;border-color:var(--card-line)!important;border-radius:14px!important}
+.academic-catalogue .academic-programme.mr-choice-card[aria-pressed=true] {border-color:var(--card-ink)!important}
+.mauri-unified-route .academic-path-row.mr-tinted {border-color:var(--card-line)!important;background:var(--card-fill)!important}
+.mr-choice-card .mr-card-code {color:var(--card-ink)!important}
+html[lang="fr"] .mr-programme-grid .mr-programme-fr {display:block!important}

@@ -1,4 +1,6 @@
 "use client";
+import CardGlyph from "../common/CardGlyph";
+import {studyVisual} from "../../lib/cardVisuals.mjs";
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ArrowLeft, BookOpen, Download, Eye, FileText, GraduationCap, Layers3 } from "lucide-react";
@@ -63,19 +65,12 @@ function niceTitle(title) {
 function rank(file) {
   return file.yearKind === "single" || file.yearKind === "academic" ? file.year || 0 : 0;
 }
-function ChoiceCard({ icon: Icon, title, count, onClick }) {
-  return (
-    <button type="button" onClick={onClick}
-      className="group flex min-h-[94px] min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-mauri-green/50 hover:bg-emerald-50/50 active:scale-[.99] dark:border-white/10 dark:bg-[#12231a] dark:hover:bg-emerald-500/10">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mauri-green/10 text-mauri-green dark:text-emerald-300">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <strong className="block break-words text-sm font-black leading-6 text-slate-900 dark:text-white">{title}</strong>
-        <span className="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">{count}</span>
-      </span>
-    </button>
-  );
+function ChoiceCard({ title, count, onClick, icon, kind="subject" }) {
+  const visual=studyVisual(title,kind);
+  return <button type="button" onClick={onClick} data-tone={visual.tone} className="mr-choice-card mr-study-choice">
+    <CardGlyph glyph={visual.glyph}/>
+    <span className="mr-card-copy"><strong>{title}</strong><small>{count}</small></span>
+  </button>;
 }
 
 export default function IndexedStudyFiles() {
@@ -157,16 +152,16 @@ export default function IndexedStudyFiles() {
       </h3>
 
       {step === "grade" && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="mr-choice-grid">
           {GRADES.map(value => (
-            <ChoiceCard key={value} icon={GraduationCap} title={t.grades[value]}
+            <ChoiceCard key={value} kind="level" title={t.grades[value]}
               count={FILES.filter(file => file.level === value).length}
               onClick={() => { setGrade(value); setBranch(""); setSubject(""); setType(""); setShown(PAGE); }} />
           ))}
         </div>
       )}
       {step === "branch" && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="mr-choice-grid">
           {branches.map(value => (
             <ChoiceCard key={value} icon={Layers3} title={BRANCH_LABELS[lang][value]}
               count={gradeFiles.filter(file => file.branches.includes(value)).length}
@@ -175,7 +170,7 @@ export default function IndexedStudyFiles() {
         </div>
       )}
       {step === "subject" && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="mr-choice-grid">
           {subjects.map(value => (
             <ChoiceCard key={value} icon={BookOpen}
               title={lang === "fr" ? FR_SUBJECTS[value] || value : value}
@@ -185,9 +180,9 @@ export default function IndexedStudyFiles() {
         </div>
       )}
       {step === "type" && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="mr-choice-grid">
           {kinds.map(value => (
-            <ChoiceCard key={value} icon={Layers3} title={t.types[value]}
+            <ChoiceCard key={value} kind="type" title={t.types[value]}
               count={subjectFiles.filter(file => file.category === value).length}
               onClick={() => { setType(value); setShown(PAGE); }} />
           ))}

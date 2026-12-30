@@ -3,6 +3,8 @@ import { homeFetch, bootstrap, resetHome } from "../../lib/bootstrap.mjs";
 import { search, locations } from "../../lib/edgeSearch.mjs";
 import { rememberRows } from "../layout/PublicDataFetchBridge";
 
+import CardGlyph from "../common/CardGlyph";
+import {examVisual} from "../../lib/cardVisuals.mjs";
 import LogoMark, { isLegacyBrand } from "../common/LogoMark";
 import PremiumHomeView from "./PremiumHomeView";
 import VerseCard from "../common/VerseCard";
@@ -1955,17 +1957,18 @@ function CompetitionCards({ currentYearId = "year-2025", examCards = [], lang, o
     return <section className="empty-state animate-slide-up"><div><h2>{text.noData}</h2><p>{lang === "fr" ? "Aucun résultat actif n’est publié pour cette année." : "لا توجد نتائج منشورة ومفعلة لهذه السنة حتى الآن."}</p></div></section>;
   }
   return (
-    <section className="identity-exam-list grid gap-2.5 md:grid-cols-2 md:gap-3">
+    <section className="identity-exam-list mr-choice-grid">
       {visibleExamCards.map((exam) => (
         <button
           aria-pressed={selectedExamId === exam.id}
-          className={`exam-card exam-card-${exam.tone} ${selectedExamId === exam.id ? "is-selected" : ""} ${exam.available ? "" : "is-locked"}`}
+          data-tone={examVisual(exam).tone}
+          className={`mr-choice-card mr-exam-choice exam-card exam-card-${exam.tone} ${selectedExamId === exam.id ? "is-selected" : ""} ${exam.available ? "" : "is-locked"}`}
           key={exam.id}
           onClick={() => exam.available && onSelectExam(exam)}
           type="button"
           disabled={!exam.available}
         >
-          <span className="identity-exam-icon">{exam.icon}</span>
+          <CardGlyph glyph={examVisual(exam).glyph}/>
           <span className="identity-exam-description min-w-0 text-start">
             <strong className="block text-base font-black text-slate-950 dark:text-white">{exam.title[lang]}</strong>
             <small className="mt-1 block text-xs font-bold leading-5 text-slate-500 dark:text-slate-400">{exam.description[lang]}</small>
@@ -2504,9 +2507,9 @@ function StatsStrip({ loading, stats, text = UI_TEXT.ar }) {
     ];
 
   return (
-    <section className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 md:grid md:grid-cols-4 md:overflow-visible">
+    <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
       {cards.map((card) => (
-        <article className="stat-chip snap-start" key={card.label}>
+        <article className="stat-chip snap-start mr-tinted" data-tone={["blue","green","gold","plum"][cards.indexOf(card)%4]} key={card.label}>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[12px] bg-mauri-green/10 text-mauri-green dark:bg-emerald-300/10 dark:text-emerald-300">{card.icon}</span>
           <div className="min-w-0">
             {loading ? <span className="skeleton block h-5 w-14" /> : <CountUp decimals={card.decimals || 0} value={card.value} />}

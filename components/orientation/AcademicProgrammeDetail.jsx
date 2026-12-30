@@ -1,4 +1,6 @@
 "use client";
+import CardGlyph from "../common/CardGlyph";
+import {programmeVisual} from "../../lib/cardVisuals.mjs";
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronLeft, BookOpen } from "lucide-react";
@@ -13,8 +15,8 @@ export default function AcademicProgrammeDetail({record,institution,programmes,c
   const terms=active.flatMap(p=>p.periods.map(t=>({...t,owner:p.id})));
   const subjectMatch=s=>normalizeAcademic([s.name,s.nameAr,s.code,s.module].join(" ")).includes(normalizeAcademic(query));
   const related=(ids)=>[...new Set(ids||[])].map(id=>programmes.find(p=>p.id===id&&p.institution===institution.id)).filter(Boolean);
-  const item=(p)=><><div className="min-w-0 flex-1"><strong className="block text-sm">{p.ar}</strong><small className="block text-xs text-slate-500 dark:text-slate-300" dir="auto">{p.id} · {p.fr}</small></div><ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-mauri-green"/></>;
-  const link=(p)=>onSelect?<button key={p.id} type="button" onClick={()=>onSelect(p)} className="academic-path-row">{item(p)}</button>:<Link key={p.id} prefetch={false} href={programmeHref(institution.id,p.id)} className="academic-path-row">{item(p)}</Link>;
+  const item=(p)=><><CardGlyph glyph={programmeVisual(p).glyph}/><div className="min-w-0 flex-1"><strong className="block text-sm">{p.ar}</strong><small className="block text-xs text-slate-500 dark:text-slate-300" dir="auto">{p.id} · {p.fr}</small></div><ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-mauri-green"/></>;
+  const link=(p)=>onSelect?<button key={p.id} type="button" onClick={()=>onSelect(p)} className="academic-path-row mr-tinted" data-tone={programmeVisual(p).tone}>{item(p)}</button>:<Link key={p.id} prefetch={false} href={programmeHref(institution.id,p.id)} className="academic-path-row mr-tinted" data-tone={programmeVisual(p).tone}>{item(p)}</Link>;
   return <section className={panel+" academic-detail grid gap-4"} aria-labelledby="programme-heading">
     <header className="flex items-start justify-between gap-3"><div className="min-w-0"><span className="text-xs font-bold text-mauri-green dark:text-emerald-300">{DEGREES[record.degree]||record.degree}{record.level?" · "+record.level:""}</span><h2 id="programme-heading" className="mt-1 text-xl font-black break-words">{record.ar}</h2><p dir="auto" lang="fr" className="mt-1 text-sm text-slate-500 dark:text-slate-300">{record.fr} · {record.id}</p><p className="mt-1 text-xs">{institution.ar}</p></div>{close&&<button type="button" onClick={close} className="min-h-11 shrink-0 rounded-lg border px-3">إغلاق</button>}</header>
     {(record.language||record.durationYears||institution.degrees?.find(d=>d.type===record.degree)?.duration)&&<div className="flex flex-wrap gap-2 text-sm">{record.language&&<span>لغة الدراسة: {record.language}</span>}{(record.durationYears||institution.degrees?.find(d=>d.type===record.degree)?.duration)&&<span>المدة: {record.durationYears||institution.degrees.find(d=>d.type===record.degree).duration} سنوات</span>}</div>}

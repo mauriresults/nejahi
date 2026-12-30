@@ -1,5 +1,6 @@
 "use client";
 
+import {domainVisual} from "../../lib/cardVisuals.mjs";
 import Link from "next/link";
 import {
   Bookmark,
@@ -24,7 +25,7 @@ export default function OrientationProgramCard({
   const compared = compareIds.includes(program.id);
 
   return (
-    <article className="group flex min-w-0 flex-col rounded-[22px] border border-slate-200/80 bg-white p-4 shadow-[0_10px_34px_rgba(15,23,42,.05)] transition hover:border-mauri-green/35 dark:border-white/10 dark:bg-white/[.055]">
+    <article data-tone={domainVisual([program.name,program.category].join(" ")).tone} className="mr-tinted group flex min-w-0 flex-col rounded-[22px] border border-slate-200/80 bg-white p-4 shadow-[0_10px_34px_rgba(15,23,42,.05)] transition hover:border-mauri-green/35 dark:border-white/10 dark:bg-white/[.055]">
       <div className="flex min-w-0 items-center justify-between gap-3">
         <span className={`rounded-xl border px-2.5 py-1.5 text-xs font-black ${style.className}`}>
           {style.label}
