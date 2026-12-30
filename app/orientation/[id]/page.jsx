@@ -11,10 +11,13 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import {
-  ORIENTATION_SOURCE_URL,
   getOrientationProgram,
   orientationPrograms,
 } from "../../../data/orientation-programs";
+import AcademicProgrammeDetail from "../../../components/orientation/AcademicProgrammeDetail";
+import legacyMap from "../../../data/academic/legacy-map.json";
+import {loadAcademicInstitution} from "../../../lib/academicServer.mjs";
+import {institutionHref, programmeContext} from "../../../lib/academicDirectory.mjs";
 import { getSpecialtyGuide } from "../../../data/orientation-specialty-guides";
 
 export function generateStaticParams() {
@@ -57,6 +60,9 @@ export default async function OrientationProgramPage({ params }) {
   if (!program) notFound();
   const guide = getSpecialtyGuide(program.name, program.category);
 
+  const mapped=legacyMap[id];
+  const academic=mapped?.programme?loadAcademicInstitution(mapped.institution):null;
+  const verified=academic?.programmes.find(p=>p.id===mapped.programme);
   const sameProgramRows = orientationPrograms
     .filter((item) => item.name === program.name)
     .sort((a, b) => b.lastScore - a.lastScore);
@@ -117,7 +123,7 @@ export default async function OrientationProgramPage({ params }) {
           </article>
         </section>
 
-        <InfoList icon={BookOpen} items={guide.subjects} title="مواد تُدرّس عادة" />
+        {verified?<AcademicProgrammeDetail record={verified} institution={academic.institution} programmes={programmeContext(verified,academic.programmes)}/>:<section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[.055]"><h2 className="font-black">المواد والفصول الدراسية</h2><p className="mt-2 text-sm">لا تتوفر خطة دراسية مؤكدة لهذا التكوين بعينه.</p><Link className="academic-back mt-2" href={mapped?institutionHref(mapped.institution):"/orientation/catalogue"}>عرض البرامج والمواد المتاحة</Link></section>}
         <InfoList icon={BriefcaseBusiness} items={guide.careers} title="الآفاق المستقبلية" />
 
         {uniquePlaces.length > 1 && (
@@ -136,7 +142,7 @@ export default async function OrientationProgramPage({ params }) {
         )}
 
         <section className="rounded-[20px] border border-amber-200 bg-amber-50 p-4 text-xs font-bold leading-6 text-amber-900 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-100">
-          <div className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /><p>المواد المذكورة تعريفية وشائعة وقد تختلف حسب المؤسسة والخطة الدراسية. المعدل تاريخي للاستئناس فقط وليس ضماناً للقبول. <a className="font-black underline" href={ORIENTATION_SOURCE_URL} target="_blank" rel="noopener noreferrer">مصدر المعدلات</a></p></div>
+          <div className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /><p>المعدل تاريخي للاستئناس فقط وليس ضماناً للقبول.</p></div>
         </section>
       </div>
     </main>

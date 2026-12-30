@@ -1,3 +1,5 @@
+import catalogue from "../data/academic/index.json";
+import {institutionHref,programmeHref} from "../lib/academicDirectory.mjs";
 import examSeoData from "../data/exam-seo.json";
 import { orientationPrograms } from "../data/orientation-programs";
 
@@ -13,6 +15,8 @@ const staticRoutes = [
   { path: "/terms", changeFrequency: "yearly", priority: 0.22, lastModified: seoRefreshDate },
   { path: "/orientation", changeFrequency: "monthly", priority: 0.82 },
   { path: "/orientation/specialties", changeFrequency: "monthly", priority: 0.8, lastModified: seoRefreshDate },
+  { path: "/orientation/catalogue", changeFrequency: "monthly", priority: 0.82 },
+  { path: "/orientation/stats", changeFrequency: "monthly", priority: 0.78 },
   { path: "/orientation/match", changeFrequency: "monthly", priority: 0.76 },
   { path: "/lessons", changeFrequency: "weekly", priority: 0.8, lastModified: seoRefreshDate },
   { path: "/calculator", changeFrequency: "monthly", priority: 0.7, lastModified: seoRefreshDate },
@@ -35,7 +39,8 @@ const orientationRoutes = orientationPrograms.map((program) => ({
 }));
 
 export default function sitemap() {
-  return [...staticRoutes, ...examRoutes, ...orientationRoutes].map(({ path, changeFrequency, priority, lastModified }) => ({
+  const academicRoutes=[...catalogue.institutions.map(i=>institutionHref(i.id)),...catalogue.programmes.map(p=>programmeHref(p.institution,p.id))].map(path=>({path,changeFrequency:"monthly",priority:0.65}));
+  return [...staticRoutes, ...examRoutes, ...orientationRoutes,...academicRoutes].map(({ path, changeFrequency, priority, lastModified }) => ({
     url: `${siteUrl}${path}`,
     ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
     changeFrequency,

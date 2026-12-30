@@ -420,9 +420,7 @@ export default function OrientationExplorer() {
 
             <section className="rounded-[22px] border border-amber-200 bg-amber-50 p-4 text-sm font-bold leading-6 text-amber-900 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-100">
               المعدلات السابقة للاستئناس فقط، وتتغير حسب المقاعد والمترشحين وترتيب الرغبات.
-              <a className="mr-1 font-black underline underline-offset-4" href={ORIENTATION_SOURCE_URL} target="_blank" rel="noopener noreferrer">
-                المصدر
-              </a>
+
             </section>
           </div>
         )}
