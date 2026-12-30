@@ -34,6 +34,7 @@ html:not(.dark) {color-scheme:light}
   .identity-bottom-nav .identity-nav-track button[aria-current="page"]::after {display:none}
   /* The heading and the form become a single recognizable search desk. */
   .identity-home {gap:20px;align-items:start}
+  .identity-search-desk,.identity-home-sidebar {display:contents}
   .identity-home .identity-intro {
     background:var(--identity-hero)!important;
     border:0!important;border-radius:12px 12px 0 0!important;
@@ -110,10 +111,11 @@ html:not(.dark) {color-scheme:light}
   .mr-reader :is(iframe,video) {border-radius:8px!important;max-width:100%}
   @media(min-width:768px) {
     .identity-home {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 26px;padding-block:24px}
-    .identity-home .identity-intro {grid-column:1;grid-row:1;align-self:stretch}
-    .identity-home .identity-search {grid-column:1;grid-row:2/4;align-self:stretch}
-    .identity-home .identity-years {grid-column:2;grid-row:1;align-self:start}
-    .identity-home .identity-home-services {grid-column:2;grid-row:2/4}
+    .identity-search-desk,.identity-home-sidebar {display:grid;min-width:0;align-content:start}
+    .identity-search-desk {grid-column:1;grid-row:1;gap:0}
+    .identity-home-sidebar {grid-column:2;grid-row:1;gap:24px}
+    .identity-home .identity-intro,.identity-home .identity-search,.identity-home .identity-years,.identity-home .identity-home-services {grid-column:auto;grid-row:auto}
+    .identity-home .identity-search {margin-block-start:0}
     .identity-home .identity-intro h1 {font-size:clamp(26px,2.8vw,36px)}
     .identity-home .identity-service-list a {min-height:65px}
   }
