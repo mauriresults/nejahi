@@ -6,6 +6,8 @@ import OfficialOrientationGuide from "./OfficialOrientationGuide";
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart3,
+  ChevronDown,
   BookOpen,
   Building2,
   ChevronLeft,
@@ -84,7 +86,7 @@ function scoreText(range) {
   return `${range.min.toFixed(2)} – ${range.max.toFixed(2)}`;
 }
 
-export default function OrientationHub({ institutions, sources }) {
+export default function OrientationHub({ institutions, sources, catalogueSummary }) {
   const [query, setQuery] = useState("");
   const [selectedName, setSelectedName] = useNavigationState("orientationSpecialty", "");
   const [visibleCount, setVisibleCount] = useState(6);
@@ -156,42 +158,37 @@ export default function OrientationHub({ institutions, sources }) {
               <div className="flex items-start justify-between gap-4">
                 <div className="max-w-2xl">
                   <h1 className="text-2xl font-black leading-tight md:text-3xl">التوجيه الجامعي</h1>
-                  <p className="mt-2 text-sm leading-6 text-white/85">استكشف التخصصات أو قارنها بمعدلك.</p>
+                  <p className="mt-2 text-sm leading-6 text-white/85">اختر مسارك الجامعي: البرامج والمواد، المؤسسات، ومؤشرات التوجيه السابقة.</p>
                 </div>
                 <span className="hidden h-20 w-20 shrink-0 place-items-center rounded-[26px] bg-white/12 ring-1 ring-white/15 sm:grid">
                   <GraduationCap className="h-10 w-10" />
                 </span>
               </div>
 
-              <div className="orientation-main-actions mt-4 grid grid-cols-2 gap-2.5">
-                <Link
-                  className="flex min-h-14 items-center gap-3 rounded-2xl bg-white px-3 text-sm font-black text-mauri-green shadow-sm transition active:scale-[.985]"
-                  prefetch={false}
-                  href="/orientation/specialties"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mauri-green/10"><BookOpen className="h-5 w-5" /></span>
-                  <span className="min-w-0 flex-1">التخصصات</span>
-                  <ChevronLeft className="h-4 w-4 shrink-0" />
-                </Link>
-                <Link
-                  className="flex min-h-14 items-center gap-3 rounded-2xl bg-white/12 px-3 text-sm font-black text-white ring-1 ring-white/20 transition active:scale-[.985]"
-                  prefetch={false}
-                  href="/orientation/match"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/12"><SlidersHorizontal className="h-5 w-5" /></span>
-                  <span className="min-w-0 flex-1">حسب معدلي</span>
-                  <ChevronLeft className="h-4 w-4 shrink-0" />
-                </Link>
-              </div>
             </section>
+            <nav className="orientation-paths" aria-label="مسارات التوجيه">
+              <Link href="/orientation/catalogue" prefetch={false} className="orientation-path orientation-path-primary">
+                <BookOpen aria-hidden="true"/><span><strong>البرامج والمواد الجامعية</strong><small>{catalogueSummary.programmes} برنامجًا ومسارًا · {catalogueSummary.curricula} بمواد متاحة</small></span><ChevronLeft aria-hidden="true"/>
+              </Link>
+              <Link href="/orientation/specialties" prefetch={false} className="orientation-path">
+                <GraduationCap aria-hidden="true"/><span><strong>دليل التخصصات</strong><small>المجالات والآفاق المهنية</small></span><ChevronLeft aria-hidden="true"/>
+              </Link>
+              <Link href="/orientation/match" prefetch={false} className="orientation-path">
+                <SlidersHorizontal aria-hidden="true"/><span><strong>حسب معدلي وشعبتي</strong><small>مقارنة بالمعدلات السابقة</small></span><ChevronLeft aria-hidden="true"/>
+              </Link>
+            </nav>
+            <details className="orientation-official-stats identity-disclosure">
+              <summary><BarChart3 aria-hidden="true"/><span><strong>إحصاءات التوجيه الرسمية</strong><small>ليسانس · 2026–2027</small></span><ChevronDown className="identity-disclosure-chevron" aria-hidden="true"/></summary>
+              <div className="identity-disclosure-content">
+                <div className="orientation-official-metrics">
+                  {[[ "12,856", "طالبًا موجّهًا"],["153","تكوينًا"],["36","مؤسسة"],["6","دول"]].map(([value,label])=><div key={label}><strong dir="ltr">{value}</strong><small>{label}</small></div>)}
+                </div>
+                <p className="orientation-source-note">لقطة من منصة الوزارة بتاريخ 30 ديسمبر 2026 للعام الجامعي 2026–2027 (ليسانس). الرتب التاريخية تختلف عن معدلات الباك ولا تضمن القبول.</p>
+                <a className="orientation-source-link" href="https://etudiants-mesrs.app/affectations-stats" target="_blank" rel="noopener noreferrer">استكشاف السنوات والماستر وحسب الرتبة في منصة الوزارة <ExternalLink aria-hidden="true"/></a>
+              </div>
+            </details>
 
-            <Link href="/orientation/catalogue" prefetch={false} className="flex min-h-16 items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-4 font-black text-mauri-green dark:border-white/15 dark:bg-white/[.055] dark:text-emerald-300">
-              <BookOpen className="h-6 w-6 shrink-0" />
-              <span className="min-w-0 flex-1">دليل البرامج والمواد الجامعية <small className="mt-1 block font-medium text-slate-500 dark:text-slate-300">ليسانس، ماستر، دكتوراه والمقررات حسب الفصل</small></span>
-              <ChevronLeft className="h-5 w-5 shrink-0" />
-            </Link>
-
-            <section className="orientation-counts grid grid-cols-3 gap-2.5">
+            <section className="orientation-counts grid grid-cols-3 gap-2.5" aria-label="المؤسسات في دليل MauriResults">
               <Stat label="مؤسسة" value={institutions.length} />
               <Stat label="تخصصاً" value={new Set(institutions.flatMap((item) => item.specialties.map((specialty) => specialty.name))).size} />
               <Stat label="مدينة" value={new Set(institutions.map((item) => item.city)).size} />
@@ -201,7 +198,7 @@ export default function OrientationHub({ institutions, sources }) {
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-black">الجامعات والمعاهد</h2>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">{filtered.length} مؤسسة متاحة</p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">{filtered.length} مؤسسة في دليل التوجيه</p>
                 </div>
                 <Building2 className="h-6 w-6 shrink-0 text-mauri-green" />
               </div>

@@ -5,7 +5,7 @@ import BackToTopButton from "../ui/BackToTopButton";
 import PremiumSiteBanner from "./PremiumSiteBanner";
 import YearChoiceCards from "./YearChoiceCards";
 import { sanitizeCandidateNumber } from "../search/searchUtils";
-import { Search, ArrowLeft, ArrowRight, BookOpen, Calculator, Compass, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowLeft, ArrowRight } from "lucide-react";
 import VerseCard from "../common/VerseCard";
 
 export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBanner, lang = "ar", onSelectYear, text, yearCards, examCards = [], catalogStatus, onRetry, onSearch }) {
@@ -42,6 +42,7 @@ export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBan
   }, []);
   return (
     <section className="app-shell identity-home">
+      <div className="identity-search-desk">
       <PremiumHero title={text.heroTitle} description={fr ? "Résultats des concours par numéro de candidat." : "ابحث عن نتيجتك برقم المترشح."} lang={lang}/>
       <form id="quick-search" className="identity-search" aria-label={fr ? "Recherche de résultats" : "البحث عن النتائج"} aria-busy={catalogLoading} noValidate onSubmit={submit}>
         <h2><span className="identity-form-icon"><Search aria-hidden="true"/></span>{fr ? "Rechercher un résultat" : "البحث عن النتيجة"}</h2>
@@ -57,18 +58,13 @@ export default function PremiumHomeView({ quickDraft, setQuickDraft, homepageBan
         {catalogStatus === "ready" && !available.length && <p className="identity-catalog-status" role="status">{fr ? "Aucun concours publié pour le moment." : "لا توجد نتائج منشورة حاليًا."}</p>}
         {catalogStatus === "error" && <div className="identity-catalog-error"><p role="alert">{fr ? "Impossible de charger les concours." : "تعذر تحميل المسابقات."}</p><button className="identity-retry" type="button" onClick={onRetry}>{fr ? "Réessayer" : "إعادة المحاولة"}</button></div>}
       </form>
+      </div>
+      <div className="identity-home-sidebar">
       <section className="identity-years scroll-mt-24" id="years">
         <h2>{fr ? "Résultats par année" : "النتائج حسب السنة"}</h2>
         <YearChoiceCards lang={lang} onSelectYear={onSelectYear} yearCards={yearCards}/>
       </section>
-      <section className="identity-home-services">
-        <h2>{fr ? "Services étudiants" : "خدمات الطالب"}</h2>
-        <div className="identity-service-list">
-          <a href="/lessons"><BookOpen aria-hidden="true"/><span>{fr ? "Cours et examens" : "الدروس والامتحانات"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-          <a href="/calculator"><Calculator aria-hidden="true"/><span>{fr ? "Calculer la moyenne" : "حاسبة المعدل"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-          <a href="/orientation"><Compass aria-hidden="true"/><span>{fr ? "Orientation" : "التوجيه الدراسي"}</span>{fr ? <ChevronRight aria-hidden="true"/> : <ChevronLeft aria-hidden="true"/>}</a>
-        </div>
-      </section>
+      </div>
       <VerseCard />
       <PremiumSiteBanner asset={homepageBanner}/>
       <BackToTopButton/>

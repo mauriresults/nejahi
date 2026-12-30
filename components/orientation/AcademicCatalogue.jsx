@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useNavigationState } from "../../hooks/useNavigationState";
+import { ArrowRight, ChevronLeft, FilterX, Search } from "lucide-react";
 import { useMemo, useState, useEffect, useRef } from "react";
 
 const DEGREES = {
@@ -64,7 +66,8 @@ export default function AcademicCatalogue({ catalogue }) {
   const [domain,setDomain]=useState("");
   const [withSubjects,setWithSubjects]=useState(false);
   const [limit,setLimit]=useState(24);
-  const [selected,setSelected]=useState(null);
+  const [selectedKey,setSelectedKey]=useNavigationState("academicProgramme", "");
+  const selected=useMemo(()=>catalogue.programmes.find(p=>p.institution+":"+p.id===selectedKey)||null,[catalogue,selectedKey]);
   const [detail,setDetail]=useState(null);
   const [error,setError]=useState(false);
   const [retry,setRetry]=useState(0);
@@ -75,6 +78,7 @@ export default function AcademicCatalogue({ catalogue }) {
     return (!degree||p.degree===degree)&&(!institution||p.institution===institution)&&(!domain||p.domains.includes(domain))&&(!withSubjects||p.subjectCount>0)&&normalize([p.ar,p.fr,p.id,i.ar,i.fr,i.acronym].join(" ")).includes(normalize(query));
   }),[catalogue,inst,degree,institution,domain,withSubjects,query]);
   useEffect(()=>{
+    setDetail(null);setError(false);
     if(!selected)return;
     detailRef.current?.scrollIntoView({block:"start",behavior:"smooth"});
     const controller=new AbortController();
@@ -85,17 +89,18 @@ export default function AcademicCatalogue({ catalogue }) {
     return ()=>controller.abort();
   },[selected,retry]);
   const change=setter=>e=>{setter(e.target.value);setLimit(24);};
-  function open(p){setError(false);setDetail(null);setSelected(p);}
-  function close(){setSelected(null);setDetail(null);setError(false);}
-  return <main dir="rtl" className="min-h-screen bg-[#f7faf8] pb-20 text-slate-950 dark:bg-[#06110b] dark:text-white">
+  function open(p){setError(false);setDetail(null);setSelectedKey(p.institution+":"+p.id);}
+  function close(){setSelectedKey("",{back:true});setDetail(null);setError(false);}
+  function reset(){setQuery("");setDegree("");setInstitution("");setDomain("");setWithSubjects(false);setLimit(24);}
+  return <main dir="rtl" className="academic-catalogue min-h-screen bg-[#f7faf8] pb-20 text-slate-950 dark:bg-[#06110b] dark:text-white">
     <div className="app-shell mx-auto grid max-w-5xl gap-4 py-5">
-      <Link href="/orientation" className={linkClass}>العودة إلى التوجيه الجامعي</Link>
-      <header className="rounded-3xl bg-mauri-green p-5 text-white md:p-7">
+      <Link href="/orientation" className="academic-back"><ArrowRight aria-hidden="true"/>العودة إلى التوجيه الجامعي</Link>
+      <header className="orientation-intro rounded-3xl bg-mauri-green p-5 text-white md:p-7">
         <h1 className="text-2xl font-black md:text-3xl">دليل البرامج والمواد الجامعية</h1>
         <p className="mt-2 text-sm">{catalogue.institutions.length} مؤسسة · {catalogue.programmes.length} برنامجًا ومسارًا · {catalogue.programmes.filter(p=>p.subjectCount>0).length} برنامجًا بمواد متاحة</p>
       </header>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">بيانات أكاديمية مرجعية من مسار، جُمعت في {catalogue.asOf}. قد تكون بعض المقررات ناقصة أو قديمة؛ لا تمثل شروط القبول أو ضمان التوجيه. <a className={linkClass} href="https://mesar.org/ar" target="_blank" rel="noopener noreferrer">مسار</a> · <Link className={linkClass} href="/orientation/match">معدلات التوجيه السابقة</Link></p>
-      <section className={panel+" grid gap-3"}>
+      <section className={panel+" academic-filters grid gap-3"}><div className="flex items-center justify-between gap-2"><h2 className="font-black">ابحث في الدليل</h2><button className="academic-reset" type="button" onClick={reset}><FilterX aria-hidden="true"/>إعادة التصفية</button></div>
         <label className="grid gap-1 text-sm font-bold">البحث<input className={control} value={query} onChange={change(setQuery)} type="search" placeholder="اسم التخصص أو المؤسسة بالعربية أو الفرنسية" /></label>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="grid gap-1 text-sm font-bold">الشهادة<select className={control} value={degree} onChange={change(setDegree)}><option value="">جميع الشهادات</option>{Object.entries(DEGREES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
@@ -108,10 +113,10 @@ export default function AcademicCatalogue({ catalogue }) {
         {error ? <div className={panel}>تعذر تحميل التفاصيل. <button className={linkClass} onClick={()=>{setError(false);setRetry(x=>x+1);}}>إعادة المحاولة</button> · <button className={linkClass} onClick={close}>إغلاق</button></div> : detail ? <ProgrammeDetail key={selected.institution+":"+selected.id} {...detail} close={close}/> : <p role="status">جارٍ تحميل تفاصيل البرنامج…</p>}
       </section>}
       <p role="status" className="text-sm font-bold">{filtered.length} نتيجة</p>
-      <section className="grid gap-2 md:grid-cols-2">
-        {filtered.slice(0,limit).map(p=><button key={p.institution+":"+p.id} type="button" aria-pressed={selected?.institution===p.institution&&selected?.id===p.id} onClick={()=>open(p)} className={panel+" text-right transition hover:border-mauri-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-mauri-green"}>
+      <section className="academic-programmes grid gap-2 md:grid-cols-2">
+        {filtered.slice(0,limit).map(p=><button key={p.institution+":"+p.id} type="button" aria-pressed={selected?.institution===p.institution&&selected?.id===p.id} onClick={()=>open(p)} className={panel+" academic-programme text-right transition hover:border-mauri-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-mauri-green"}>
           <span className="text-xs font-bold text-mauri-green dark:text-emerald-300">{DEGREES[p.degree]||p.degree}</span>
-          <strong className="my-1 block leading-6">{p.ar}</strong><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
+          <strong className="my-1 block leading-6">{p.ar}</strong><ChevronLeft className="academic-programme-arrow" aria-hidden="true"/><span className="block text-xs text-slate-500 dark:text-slate-300">{inst.get(p.institution).ar} · {p.subjectCount ? p.subjectCount+" مادة/مقرر" : "المواد غير متاحة"}</span>
         </button>)}
       </section>
       {!filtered.length && <p className={panel}>لا توجد نتائج مطابقة. غيّر البحث أو عوامل التصفية.</p>}

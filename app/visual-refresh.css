@@ -1,0 +1,167 @@
+/* MauriResults — a results desk, not a promotional landing page.
+   Existing logo, local Arabic type, green/gold identity and semantic states. */
+:root {
+  --identity-bg:#f5f5ef;
+  --identity-surface:#fffefa;
+  --identity-ink:#172c24;
+  --identity-muted:#4e6257;
+  --identity-border:#d6e1d7;
+  --identity-radius:12px;
+  --identity-shadow:none;
+  --mr-rule:#c79b28;
+  --mr-field-border:#a6b9ad;
+}
+html.dark {
+  color-scheme:dark;
+  --identity-bg:#122019;
+  --identity-surface:#1c2d24;
+  --identity-border:#3c5145;
+  --identity-muted:#b8ccbf;
+  --mr-field-border:#6e8878;
+}
+html:not(.dark) {color-scheme:light}
+@media screen {
+  :is(.app-background,.mauri-unified-route,.mr-admin,.mr-editorial,.mr-reader) :is(a,button,input,select,textarea,summary):focus-visible {
+    outline:2px solid var(--identity-focus)!important;
+    outline-offset:3px;
+  }
+  :is(.app-background,.mauri-unified-route,.mr-admin) :is(h1,h2,h3) {text-wrap:balance}
+  .identity-header {border-block-end:1px solid var(--identity-border)!important}
+  .identity-header nav {min-height:60px}
+  .identity-header :is(.icon-button,.lang-button) {min-height:44px;min-width:44px;border-radius:8px!important}
+  .identity-bottom-nav .identity-nav-track button {font-size:11px;min-height:52px;border-radius:8px!important}
+  .identity-bottom-nav .identity-nav-track button[aria-current="page"] {box-shadow:inset 0 -2px var(--identity-accent)!important}
+  .identity-bottom-nav .identity-nav-track button[aria-current="page"]::after {display:none}
+  /* The heading and the form become a single recognizable search desk. */
+  .identity-home {gap:20px;align-items:start}
+  .identity-search-desk,.identity-home-sidebar {display:contents}
+  .identity-home .identity-intro {
+    background:var(--identity-hero)!important;
+    border:0!important;border-radius:12px 12px 0 0!important;
+    padding:23px 24px 26px;box-shadow:none;
+  }
+  .identity-home .identity-intro::before,.identity-home .identity-intro::after {display:none}
+  .identity-home .identity-intro h1 {text-wrap:balance;letter-spacing:0;line-height:1.5}
+  .identity-home .identity-hero-rule {width:32px;height:3px}
+  .identity-home .identity-intro p {font-size:14px}
+  .identity-home .identity-search {
+    border-radius:0 0 12px 12px;box-shadow:none;
+    margin-block-start:-20px;border-block-start:3px solid var(--mr-rule);
+    padding:20px;gap:14px;min-width:0;
+  }
+  .identity-home .identity-search h2 {font-size:19px;gap:10px}
+  .identity-home .identity-form-icon {width:35px;height:35px;border-radius:7px}
+  .identity-home .identity-search :is(input,select) {border-color:var(--mr-field-border);min-height:50px;border-radius:7px}
+  .identity-home .identity-search :is(input,select)[aria-invalid="true"] {border-color:#b34a38}
+  html.dark .identity-home .identity-search :is(input,select)[aria-invalid="true"] {border-color:#ffb7a1}
+  .identity-home .identity-primary {min-height:52px;justify-content:center;border-radius:7px}
+  .identity-home .identity-years h2,.identity-home .identity-home-services h2 {font-size:19px;font-weight:750}
+  .identity-home .identity-home-services h2 {border-inline-start:3px solid var(--mr-rule);padding-inline-start:10px}
+  #years .identity-year-list>a.identity-year-row {border-radius:9px!important;min-height:78px;padding:13px!important}
+  html #years .identity-year-list>a.identity-year-row.identity-year-current {background:var(--identity-surface)!important;border:2px solid var(--identity-accent)!important;color:var(--identity-ink)!important;box-shadow:none!important}
+  #years .identity-year-list>a.identity-year-row.identity-year-current strong {color:var(--identity-accent)!important}
+  #years .identity-year-list>a.identity-year-row.identity-year-current small {color:var(--identity-muted)!important}
+  #years .identity-year-current .identity-year-icon {background:var(--identity-subtle);color:var(--identity-accent)}
+  #years .identity-year-list>a.identity-year-row.identity-year-current>svg {color:var(--identity-accent)}
+  .identity-home .identity-service-list {display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--identity-border);border-radius:10px;background:var(--identity-surface)}
+  .identity-home .identity-service-list a {border:0;border-radius:0;min-height:49px;padding:11px 13px;font-size:14px}
+  .identity-home .identity-service-list a+a {border-block-start:1px solid var(--identity-border)}
+  .identity-home .identity-service-list a:first-child {border-radius:9px 9px 0 0}
+  .identity-home .identity-service-list a:last-child {grid-column:auto;border-radius:0 0 9px 9px}
+  .identity-home .identity-service-list a:hover {background:var(--identity-subtle)}
+  .identity-home .identity-service-list a>svg:last-child {display:block!important}
+  /* The same hierarchy in exam selection, services and report pages. */
+  .app-background .page-hero,
+  .mauri-unified-route[data-mauri-section] [data-integrated-content] :is(.calculator-heading,header[class*="bg-gradient-to-bl"],.app-shell>section.bg-mauri-green) {
+    border-radius:10px!important;border-inline-start:4px solid var(--mr-rule)!important;
+    background:var(--identity-hero)!important;
+  }
+  .app-background .identity-exam-list .exam-card {min-height:84px!important;border-radius:9px!important;border-inline-start:1px solid var(--identity-border)!important}
+  .app-background .identity-exam-list .exam-card:hover {border-color:var(--identity-accent)!important}
+  .app-background .identity-exam-list .exam-card strong {font-size:16px!important}
+  .app-background .identity-exam-list .exam-card small {font-size:12px!important}
+  .app-background .search-card {border-block-start:3px solid var(--mr-rule)!important}
+  .app-background .result-official-page .official-result-header {border-radius:10px 10px 0 0!important;border-block-end:3px solid var(--mr-rule)!important;padding:16px!important}
+  .app-background .result-official-page .official-result-header h1 {font-size:clamp(21px,5vw,30px)!important}
+  .app-background .result-official-page .result-modal {border-radius:0 0 12px 12px!important;padding:16px!important}
+  .app-background .result-official-page .student-name-panel {background:var(--identity-subtle)!important;border:0!important;border-radius:8px!important;padding:16px!important}
+  .app-background .result-official-page .result-score {font-size:clamp(35px,9vw,48px)!important;background:transparent!important;padding:0!important;letter-spacing:-.035em}
+  .app-background .result-official-page .result-details-grid {gap:0;border:1px solid var(--identity-border);border-radius:8px;overflow:hidden;margin-block-start:16px}
+  .app-background .result-official-page .info-tile {border:0!important;border-block-end:1px solid var(--identity-border)!important;border-radius:0!important;min-height:62px!important;padding:10px!important}
+  .app-background .result-official-page .info-tile-clickable {background:var(--identity-subtle)!important}
+  .app-background .result-official-page .info-tile strong {font-size:14px}
+  [data-bac-subject-grades] article strong {direction:ltr;text-align:end;font-variant-numeric:tabular-nums}
+  [dir="ltr"] [data-bac-subject-grades] article strong {text-align:start}
+  .app-background .result-official-page .action-button {min-height:48px;border-radius:8px!important}
+  .mauri-unified-route .identity-stage-list button {min-height:84px;border-radius:9px!important}
+  .mauri-unified-route .identity-library-title h1,.mauri-unified-route .identity-lesson-heading h1 {font-size:clamp(22px,5vw,30px)!important;line-height:1.5!important}
+  .mauri-unified-route .identity-grade-list>button,.mauri-unified-route .identity-library-tabs button {min-height:48px!important}
+  .mauri-unified-route .calculator-card {border-radius:12px!important;box-shadow:none!important}
+  .mauri-unified-route .calculator-track-tabs button {border-radius:8px!important;min-height:58px}
+  .mauri-unified-route .calculator-track-tabs small {font-size:11px;white-space:normal}
+  .mauri-unified-route .orientation-institution-row {min-height:76px}
+  .mauri-unified-route .orientation-institution-row strong {font-size:15px}
+  .mauri-unified-route .orientation-intro {background:var(--identity-hero)!important;border-radius:10px!important;border-inline-start:4px solid var(--mr-rule)!important}
+  .identity-metric-grid .analytics-metric-button {border-radius:9px!important;min-height:92px!important}
+  .identity-metric-grid .analytics-metric-button strong {font-variant-numeric:tabular-nums}
+  .mr-editorial {background:var(--identity-bg)!important;color:var(--identity-ink)!important}
+  .mr-editorial>article,.mr-reader :is(header,.mr-reader-head) {background:var(--identity-surface)!important;border:1px solid var(--identity-border)!important;border-block-start:3px solid var(--mr-rule)!important;border-radius:12px!important;box-shadow:none!important}
+  .mr-editorial>article h1 {font-size:clamp(24px,6vw,36px);line-height:1.5}
+  .mr-editorial>article>section {border-block-start:1px solid var(--identity-border);padding-block-start:16px}
+  .mr-reader :is(iframe,video) {border-radius:8px!important;max-width:100%}
+  @media(min-width:768px) {
+    .identity-home {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 26px;padding-block:24px}
+    .identity-search-desk,.identity-home-sidebar {display:grid;min-width:0;align-content:start}
+    .identity-search-desk {grid-column:1;grid-row:1;gap:0}
+    .identity-home-sidebar {grid-column:2;grid-row:1;gap:24px}
+    .identity-home .identity-intro,.identity-home .identity-search,.identity-home .identity-years,.identity-home .identity-home-services {grid-column:auto;grid-row:auto}
+    .identity-home .identity-search {margin-block-start:0}
+    .identity-home .identity-intro h1 {font-size:clamp(26px,2.8vw,36px)}
+    .identity-home .identity-service-list a {min-height:65px}
+  }
+  @media(max-width:767px) {
+    .identity-home {gap:16px;padding-block:12px}
+    .identity-home .identity-intro {padding:17px 17px 18px}
+    .identity-home .identity-intro h1 {font-size:clamp(20px,5.5vw,25px)}
+    .identity-home .identity-intro p {font-size:13px}
+    .identity-home .identity-search {margin-block-start:-16px;padding:15px;gap:11px}
+    .identity-home .identity-search h2 {font-size:17px}
+    .identity-home .identity-years h2,.identity-home .identity-home-services h2 {font-size:17px}
+    #years .identity-year-list>a.identity-year-row {min-height:70px!important;padding:10px!important}
+    .identity-home .identity-service-list {grid-template-columns:1fr}
+    .app-background .result-official-page .result-modal {padding:12px!important}
+    .identity-bottom-nav .identity-nav-track button {font-size:10px}
+  }
+}
+
+/* Orientation desk: local catalogue, historical scores, and ministry data are separate paths. */
+@media screen {
+  .orientation-paths {display:grid;gap:8px}
+  .orientation-path {display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;align-items:center;min-height:72px;padding:12px 14px;background:var(--identity-surface);border:1px solid var(--identity-border);border-radius:9px;color:var(--identity-ink)}
+  .orientation-path>svg:first-child {width:40px;height:40px;padding:9px;border-radius:8px;background:var(--identity-subtle);color:var(--identity-accent)}
+  .orientation-path>svg:last-child {width:18px;color:var(--identity-accent)}
+  .orientation-path strong {display:block;font-size:15px;line-height:1.6}
+  .orientation-path small {display:block;font-size:12px;color:var(--identity-muted);line-height:1.6}
+  .orientation-path:hover,.orientation-path:focus-visible {border-color:var(--identity-accent);background:var(--identity-subtle)}
+  .orientation-path-primary {border-inline-start:4px solid var(--identity-accent)}
+  .orientation-official-stats {border-inline-start:3px solid var(--mr-rule)}
+  .orientation-official-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--identity-border);background:var(--identity-border);border-radius:8px;overflow:hidden}
+  .orientation-official-metrics>div {min-width:0;background:var(--identity-surface);padding:12px 3px;text-align:center}
+  .orientation-official-metrics strong {display:block;font-size:clamp(16px,4vw,22px);color:var(--identity-accent);font-variant-numeric:tabular-nums}
+  .orientation-official-metrics small {display:block;font-size:11px;color:var(--identity-muted);line-height:1.6}
+  .orientation-source-note {font-size:12px;line-height:1.8;color:var(--identity-muted);margin-block:12px}
+  .orientation-source-link,.academic-back {display:flex;align-items:center;gap:8px;min-height:44px;color:var(--identity-accent);font-weight:700;font-size:13px}
+  .orientation-source-link svg,.academic-back svg {width:17px;height:17px;flex:none}
+  .academic-catalogue .orientation-intro {border-radius:10px!important;border-inline-start:4px solid var(--mr-rule)!important;background:var(--identity-hero)!important}
+  .academic-catalogue .academic-filters,.academic-catalogue .academic-programme {border-radius:9px!important;border-color:var(--identity-border)!important;background:var(--identity-surface)!important}
+  .academic-catalogue .academic-filters :is(input:not([type=checkbox]),select) {font-size:16px;min-width:0;color:var(--identity-ink);background:var(--identity-surface);border-color:var(--mr-field-border)}
+  .academic-catalogue .academic-filters label {min-width:0}
+  .academic-reset {display:flex;align-items:center;gap:5px;min-height:44px;padding-inline:6px;color:var(--identity-accent);font-size:12px;font-weight:700}
+  .academic-reset svg {width:16px}
+  .academic-programme {position:relative;min-height:90px;padding-inline-end:36px!important}
+  .academic-programme-arrow {position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);width:18px;color:var(--identity-accent)}
+  .academic-programme[aria-pressed=true] {border-color:var(--identity-accent)!important;background:var(--identity-subtle)!important}
+  .academic-catalogue summary {min-height:44px;align-content:center}
+  @media(min-width:768px) {.orientation-paths {grid-template-columns:repeat(3,minmax(0,1fr))}.orientation-path {align-content:start;min-height:104px}.orientation-path strong {font-size:15px}}
+  @media(max-width:370px) {.orientation-path {grid-template-columns:34px minmax(0,1fr) 16px;padding:10px;gap:9px}.orientation-path>svg:first-child {width:34px;height:34px;padding:7px}}
+}
