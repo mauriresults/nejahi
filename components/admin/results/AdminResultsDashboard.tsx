@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import FastResultsUploadApplication from "./FastResultsUploadApplication";
 import PublishedResultsManager from "./PublishedResultsManager";
 import SiteControlPanel from "./SiteControlPanel";
@@ -11,14 +11,12 @@ const ACTIONS: Array<{
   id: Exclude<View, "home">;
   title: string;
   description: string;
-  badge: string;
   icon: ReactNode;
 }> = [
   {
     id: "publish",
     title: "نشر نتائج جديدة",
     description: "رفع ملف Excel، تحديد الأعمدة ثم نشر النتائج في الموقع.",
-    badge: "رفع ونشر",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
     ),
@@ -27,7 +25,6 @@ const ACTIONS: Array<{
     id: "manage",
     title: "إدارة النتائج المنشورة",
     description: "إخفاء نتيجة وزرها من الموقع أو إعادتها لاحقًا دون حذف البيانات.",
-    badge: "إظهار وإخفاء",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
     ),
@@ -36,7 +33,6 @@ const ACTIONS: Array<{
     id: "site",
     title: "تعديل واجهة الموقع",
     description: "إظهار أو إخفاء الأقسام والأزرار وتعديل الأسماء الظاهرة للزوار.",
-    badge: "تحكم بالموقع",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 5v4"/></svg>
     ),
@@ -52,6 +48,42 @@ const TITLES: Record<View, string> = {
 
 export default function AdminResultsDashboard() {
   const [view, setView] = useState<View>("home");
+  const [secret, setSecret] = useState("");
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setSecret(sessionStorage.getItem("mauriresults-admin-secret") || localStorage.getItem("mauriresults-admin-secret") || "");
+  }, []);
+
+  async function connect(event: FormEvent) {
+    event.preventDefault();
+    if (!draft.trim() || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/published-exams", {
+        headers: { "x-admin-secret": draft.trim() }, cache: "no-store", signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(response.status === 401 ? "كود الإدارة غير صحيح" : "تعذر التحقق. حاول مجددًا.");
+      sessionStorage.setItem("mauriresults-admin-secret", draft.trim());
+      localStorage.setItem("mauriresults-admin-secret", draft.trim());
+      setSecret(draft.trim());
+      setDraft("");
+    } catch (err) {
+      setError(err instanceof Error && err.name === "TimeoutError" ? "انتهت مهلة الاتصال." : err instanceof Error ? err.message : "تعذر الاتصال.");
+    } finally { setBusy(false); }
+  }
+
+  function logout() {
+    sessionStorage.removeItem("mauriresults-admin-secret");
+    localStorage.removeItem("mauriresults-admin-secret");
+    setSecret("");
+    setDraft("");
+    setError("");
+    setView("home");
+  }
 
   function open(next: View) {
     setView(next);
@@ -69,24 +101,28 @@ export default function AdminResultsDashboard() {
               <h1>لوحة إدارة النتائج والموقع</h1>
             </div>
           </div>
-          <a href="/" className="admin-results-site-link">فتح الموقع</a>
+          {secret && view === "home" && <button type="button" onClick={logout} className="admin-results-site-link">خروج</button>}
         </header>
 
-        {view === "home" ? (
+        {!secret ? (
+          <form className="mr-results-login" onSubmit={connect}>
+            <h2>الدخول إلى إدارة النتائج</h2>
+            <label htmlFor="results-admin-secret">كود الإدارة</label>
+            <input id="results-admin-secret" type="password" autoComplete="current-password" dir="ltr" value={draft} onChange={(event) => setDraft(event.target.value)} required />
+            {error && <p role="alert" className="mr-admin-error">{error}</p>}
+            <button disabled={busy || !draft.trim()} type="submit">{busy ? "جاري التحقق..." : "دخول"}</button>
+          </form>
+        ) : view === "home" ? (
           <section className="admin-task-home">
             <div className="admin-task-intro">
-              <span>اختر المهمة</span>
-              <h2>اختر إحدى البطاقات الثلاث</h2>
-              <p>لن يظهر أي قسم قبل اختيار البطاقة المناسبة.</p>
+              <h2>ماذا تريد أن تفعل؟</h2>
             </div>
 
             <div className="admin-task-grid admin-task-grid-three">
-              {ACTIONS.map((action, index) => (
+              {ACTIONS.map((action) => (
                 <button className={`admin-task-card admin-task-card-${action.id}`} onClick={() => open(action.id)} type="button" key={action.id}>
-                  <span className="admin-task-number">0{index + 1}</span>
                   <span className="admin-task-icon">{action.icon}</span>
                   <span className="admin-task-copy">
-                    <small>{action.badge}</small>
                     <strong>{action.title}</strong>
                     <em>{action.description}</em>
                   </span>
@@ -98,12 +134,10 @@ export default function AdminResultsDashboard() {
         ) : (
           <section className="admin-workspace">
             <div className="admin-workspace-bar">
-              <button type="button" onClick={() => open("home")} className="admin-workspace-back">→ البطاقات الثلاث</button>
+              <button type="button" onClick={() => open("home")} className="admin-workspace-back">→ رجوع</button>
               <div>
-                <span>المهمة الحالية</span>
                 <h2>{TITLES[view]}</h2>
               </div>
-              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="admin-workspace-top">أعلى</button>
             </div>
 
             <div className="admin-workspace-content">

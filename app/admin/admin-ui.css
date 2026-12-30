@@ -1,0 +1,84 @@
+/* Shared, compact administrative navigation; no public-page styles. */
+.mr-admin { min-height:100vh; background:#f4f7f5; color:#16271e; }
+.mr-admin-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:10px 12px; background:#124c35; color:#fff; }
+.mr-admin-nav a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 13px; font-weight:700; font-size:14px; border-radius:8px; color:#fff; }
+.mr-admin-nav a:hover,.mr-admin-nav a:focus-visible { background:#28674c; }
+.mr-admin :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #c79b3b; outline-offset:2px; }
+.mr-admin .admin-page { background:#f4f7f5; color:#16271e; min-height:calc(100vh - 64px); }
+.mr-admin .admin-login,.mr-admin .admin-card,.mr-admin .admin-hero,.mr-admin .admin-tabs { border:1px solid #dce5de; border-radius:14px; box-shadow:none; background:#fff; }
+.mr-admin .admin-login { max-width:420px; padding:24px; }
+.mr-admin .admin-login h1 {font-size:1.5rem;}
+.mr-admin .admin-logo { background:#14633f; box-shadow:none; border-radius:12px; }
+.mr-admin .admin-login button,.mr-admin .admin-upload { background:#14633f; box-shadow:none; border-radius:9px; }
+.mr-admin .admin-login button:disabled {opacity:.6;}
+.mr-admin .admin-tabs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:5px; }
+.mr-admin .admin-tabs button {padding:4px; border-radius:8px; min-width:0; white-space:normal; }
+.mr-admin .admin-tabs button.is-active {background:#14633f; box-shadow:none;}
+.mr-admin .admin-preview {border-radius:10px; box-shadow:none;}
+.mr-admin .admin-empty {color:#54665b; text-align:center; padding:8px;}
+.mr-admin .admin-remove {box-shadow:none; border-radius:9px;}
+.mr-admin .admin-field input,.mr-admin .admin-field textarea {border-radius:9px;}
+.mr-admin .mr-admin-error {color:#a21b24!important; background:#fff0f0; border-radius:8px; padding:10px; font-size:14px;}
+.mr-admin .admin-results-dashboard {background:#f4f7f5; color:#17271e; min-height:calc(100vh - 64px); padding:18px 12px 48px;}
+.mr-admin .admin-results-route {background:#f4f7f5; min-height:0;}
+.mr-admin .admin-results-dashboard-header {background:#fff; color:#17271e; border:1px solid #dce5de; border-radius:12px; box-shadow:none; padding:14px; backdrop-filter:none;}
+.mr-admin .admin-results-brand h1 {color:#17271e; font-size:1rem; white-space:normal;}
+.mr-admin .admin-results-brand p {color:#326d50; font-size:.75rem;}
+.mr-admin .admin-results-brand-icon {box-shadow:none; border-radius:8px;}
+.mr-admin .admin-results-site-link {background:#edf4ef; color:#185538; border:1px solid #dce5de; min-height:44px; font-size:.85rem;}
+.mr-admin .admin-task-intro h2 {font-size:1.35rem;}
+.mr-admin .admin-task-card {background:#fff; color:#17271e; border:1px solid #dce5de; box-shadow:none; border-radius:12px; min-height:112px; gap:12px;}
+.mr-admin .admin-task-card:hover {border-color:#14633f;}
+.mr-admin .admin-task-card-publish {border-top:3px solid #14633f;}
+.mr-admin .admin-task-icon,.mr-admin .admin-task-card-manage .admin-task-icon,.mr-admin .admin-task-card-site .admin-task-icon {background:#e8f2eb; color:#14633f; border-radius:10px;}
+.mr-admin .admin-task-copy strong {font-size:1rem;}
+.mr-admin .admin-task-copy em {color:#52645a; font-size:.85rem; line-height:1.65;}
+.mr-admin .admin-task-arrow {color:#14633f;}
+.mr-admin .admin-workspace-bar {position:static; grid-template-columns:auto minmax(0,1fr); background:#fff; color:#17271e; border:1px solid #dce5de; border-radius:12px; box-shadow:none; backdrop-filter:none;}
+.mr-admin .admin-workspace-bar h2 {font-size:1rem;}
+.mr-admin .admin-workspace-back {min-height:44px; background:#e8f2eb; color:#185538; font-size:.85rem;}
+.mr-admin .mr-results-login {max-width:420px; display:grid; gap:12px; margin:24px auto; background:#fff; border:1px solid #dce5de; border-radius:14px; padding:24px;}
+.mr-results-login h2 {font-weight:800;font-size:1.25rem;}
+.mr-results-login label {font-size:.9rem;font-weight:700;}
+.mr-results-login input {min-height:48px; border:1px solid #aebfb3; border-radius:8px; padding:10px; color:#17271e; background:#fff;}
+.mr-results-login button {min-height:48px;background:#14633f;color:white;font-weight:800;border-radius:8px;}
+.mr-results-login button:disabled {opacity:.55;}
+.mr-admin .admin-workspace-content .published-results-manager,.mr-admin .admin-workspace-content .site-control-panel {background:#fff;color:#17271e;border:1px solid #dce5de;border-radius:12px;}
+.mr-admin .published-results-header :is(p,span),.mr-admin .published-results-message,.mr-admin .published-results-empty,.mr-admin .published-result-main :is(small,code),.mr-admin .published-results-hidden-list summary {color:#52645a;font-size:.85rem;}
+.mr-admin .published-results-header button {background:#e8f2eb;color:#185538;min-height:44px;font-size:.85rem;}
+.mr-admin .published-results-summary span {background:#edf4ef;color:#344d3e;font-size:.85rem;}
+.mr-admin .published-results-summary strong {color:#17271e;font-size:1.2rem;}
+.mr-admin .published-result-item {background:#f4f7f5;border:1px solid #dce5de;border-radius:10px;}
+.mr-admin .published-result-item.is-hidden {opacity:1;}
+.mr-admin .published-result-main strong {font-size:1rem;}
+.mr-admin .published-result-status {background:#e2f0e6;color:#185538;font-size:.75rem;}
+.mr-admin .is-hidden .published-result-status {background:#e4e9e6;color:#46554c;}
+.mr-admin .published-result-item button {min-height:44px;font-size:.85rem;}
+.mr-admin .published-results-empty {border-color:#dce5de;}
+.mr-admin .site-control-panel :is(.site-control-header p,.site-control-header span,.site-control-item small,.site-control-label-field span,.site-control-status) {color:#425a4b;font-size:.85rem;}
+.mr-admin .site-control-panel .site-control-item {background:#f4f7f5;color:#17271e;border:1px solid #dce5de;}
+.mr-admin .site-control-panel .site-control-item strong {color:#17271e;font-size:.95rem;}
+.mr-admin .site-control-panel .site-control-label-field input {background:white;color:#17271e;border:1px solid #b8c8bd;min-height:44px;}
+.mr-admin .site-control-panel .site-control-state {color:#175438;}
+.mr-admin .site-control-panel .site-control-reset {background:#e8f2eb;color:#185538;}
+.mr-admin .site-control-panel .site-control-count {color:#185538;background:#e8f2eb;}
+.mr-admin .site-control-panel .site-control-actions button {min-height:44px;}
+.mr-admin .admin-workspace-content fieldset {min-width:0;}
+.mr-admin .admin-workspace-content form input[type=file] {max-width:100%;min-width:0;}
+.mr-admin .admin-workspace-content form select {min-width:0;width:100%;}
+.mr-admin .admin-workspace-content form section,.mr-admin .admin-workspace-content form fieldset {border:1px solid #dce5de;}
+@media(min-width:720px){.mr-admin .admin-task-card{min-height:180px;}}
+@media(max-width:420px){.mr-admin .admin-task-card {padding:12px;}.mr-admin .admin-hero {padding:16px;}.mr-admin .admin-tabs button{font-size:.8rem;}.mr-admin .admin-workspace-content form .grid-cols-2 {grid-template-columns:minmax(0,1fr);}}
+/* The legacy theme declares these fields !important; keep this light workspace readable. */
+.mr-admin .admin-page {background:#f4f7f5!important;color:#16271e!important;}
+.mr-admin .admin-page :is(.admin-login,.admin-card,.admin-hero) {background:#fff!important;border:1px solid #dce5de!important;border-radius:14px!important;box-shadow:none!important;}
+.mr-admin .admin-page :is(.admin-login h1,.admin-hero h1) {color:#17271e!important;}
+.mr-admin .admin-page .admin-login p {color:#52645a!important;}
+.mr-admin .admin-page .admin-login input {background:#fff!important;color:#17271e!important;border-color:#aebfb3!important;}
+.mr-admin .admin-page .admin-login button {background:#14633f!important;}
+.mr-admin .site-control-panel .site-control-label-field input {background:#fff!important;color:#17271e!important;border:1px solid #b8c8bd!important;}
+.mr-admin .site-control-panel .site-control-item.is-hidden {opacity:1;}
+.mr-admin .site-control-switch {min-height:44px;display:flex;align-items:center;}
+.mr-admin .site-control-switch span {inset:9px 0;}
+.mr-admin .site-control-switch input:focus-visible + span {outline:3px solid #c79b3b;outline-offset:2px;}
+.mr-admin .site-control-switch input {inset:0;width:100%;height:100%;z-index:1;cursor:pointer;}

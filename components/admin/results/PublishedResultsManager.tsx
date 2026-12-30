@@ -17,6 +17,7 @@ export default function PublishedResultsManager() {
   const [secret, setSecret] = useState("");
   const [exams, setExams] = useState<Exam[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [workingTable, setWorkingTable] = useState("");
   const [status, setStatus] = useState("جاري تحميل النتائج المنشورة...");
 
@@ -24,8 +25,10 @@ export default function PublishedResultsManager() {
   const hiddenExams = useMemo(() => exams.filter((exam) => !exam.is_active), [exams]);
 
   async function load(nextSecret = secret) {
+    setLoadFailed(false);
     if (!nextSecret) {
-      setStatus("أدخل ADMIN_SECRET في أعلى الصفحة أولًا.");
+      setLoadFailed(true);
+      setStatus("عد إلى لوحة إدارة النتائج وسجل الدخول.");
       setLoading(false);
       return;
     }
@@ -41,6 +44,8 @@ export default function PublishedResultsManager() {
       setExams(data.exams || []);
       setStatus(data.exams?.length ? "يمكنك إزالة أي نتيجة من الموقع أو إعادتها لاحقًا." : "لا توجد نتائج منشورة من لوحة الأدمن.");
     } catch (error) {
+      setLoadFailed(true);
+      setExams([]);
       setStatus(`فشل التحميل: ${String(error)}`);
     } finally {
       setLoading(false);
@@ -48,7 +53,7 @@ export default function PublishedResultsManager() {
   }
 
   useEffect(() => {
-    const stored = localStorage.getItem("mauriresults-admin-secret") || "";
+    const stored = sessionStorage.getItem("mauriresults-admin-secret") || localStorage.getItem("mauriresults-admin-secret") || "";
     setSecret(stored);
     void load(stored);
   }, []);
@@ -93,7 +98,7 @@ export default function PublishedResultsManager() {
         </div>
         <button
           type="button"
-          disabled={busy}
+          disabled={Boolean(workingTable)}
           className={hidden ? "published-result-restore" : "published-result-remove"}
           onClick={() => void setPublished(exam, hidden)}
         >
@@ -116,6 +121,8 @@ export default function PublishedResultsManager() {
 
       {loading ? (
         <div className="published-results-empty">جاري التحميل...</div>
+      ) : loadFailed ? (
+        <div role="alert" className="published-results-empty">تعذر تحميل النتائج. تحقق من الاتصال أو من كود الإدارة.</div>
       ) : (
         <>
           <div className="published-results-summary">
@@ -139,7 +146,7 @@ export default function PublishedResultsManager() {
         </>
       )}
 
-      <p className="published-results-message">{status}</p>
+      <p className="published-results-message" role="status">{status}</p>
     </section>
   );
 }
